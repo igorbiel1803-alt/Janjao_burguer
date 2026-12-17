@@ -76,7 +76,7 @@
         const rows=await response.json();
         if(rows.length){
           burgers=rows.filter(p=>p.category==="burger").map(p=>[p.name,Number(p.price),p.emoji||"🍔",p.image_url,p.description]);
-          combos=rows.filter(p=>p.category==="combo").map(p=>[p.name,Number(p.price),p.emoji||"🍔"]);
+          combos=rows.filter(p=>p.category==="combo").map(p=>[p.name,Number(p.price),p.emoji||"🍔",p.image_url,p.description]);
           drinks=rows.filter(p=>p.category==="drink").map(p=>[p.name,Number(p.price)]);
         }
       }catch(error){console.warn("Usando cardápio de reserva:",error)}
@@ -84,6 +84,18 @@
     }
     renderCatalog();
     loadCatalog();
+    async function loadStoreSettings(){
+      try{
+        const response=await fetch("https://pfibkpwudwjhexxasbac.supabase.co/rest/v1/site_settings?select=key,value",{headers:{apikey:"sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV"}});
+        if(!response.ok)return;
+        const rows=await response.json();const settings=Object.fromEntries(rows.map(x=>[x.key,x.value]));
+        const phone=String(settings.whatsapp||"559484108493").replace(/\\D/g,"");
+        if(/^55\\d{10,11}$/.test(phone))document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href="https://wa.me/"+phone);
+        if(settings.address){const p=document.querySelector("#localizacao .info p");if(p)p.textContent=settings.address;}
+        if(settings.store_name){document.title=settings.store_name+" | Hambúrgueres artesanais";const brand=document.querySelector(".brand");if(brand)brand.firstChild.textContent=String(settings.store_name).toUpperCase()+" ";const footer=document.querySelector("footer strong");if(footer)footer.textContent=String(settings.store_name).toUpperCase()+" 🍔";}
+      }catch(error){console.warn("Configurações da loja indisponíveis:",error)}
+    }
+    loadStoreSettings();
     document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){const item=all.find(x=>x[0]===b.dataset.add);if(item)add(item)}});
     function add(item){const found=cart.find(x=>x[0]===item[0]);if(found)found[3]++;else cart.push([...item,1]);renderCart();openCart()}
     function change(name,delta){const item=cart.find(x=>x[0]===name);if(!item)return;item[3]+=delta;if(item[3]<=0)cart=cart.filter(x=>x[0]!==name);renderCart()}
