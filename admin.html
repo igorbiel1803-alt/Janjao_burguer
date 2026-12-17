@@ -11,6 +11,11 @@
 <header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
 <section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Informe o e-mail autorizado para receber um link seguro de acesso.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="email" required value=""></label><div class="actions"><button type="submit">Enviar link de acesso</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
 <section id="dashboard" class="hidden">
+<div class="panel">
+<div class="top-actions" style="justify-content:space-between"><div><h2>Pedidos recebidos</h2><div class="muted">Consulte os pedidos e atualize o andamento da impressão.</div></div><button id="refreshOrders" class="secondary" type="button">Atualizar pedidos</button></div>
+<div class="tablewrap" style="overflow:auto;margin-top:14px"><table style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th style="text-align:left;padding:10px">Pedido / data</th><th style="text-align:left;padding:10px">Cliente</th><th style="text-align:left;padding:10px">Itens</th><th style="text-align:left;padding:10px">Total</th><th style="text-align:left;padding:10px">Status</th></tr></thead><tbody id="ordersList"><tr><td colspan="5">Carregando pedidos…</td></tr></tbody></table></div>
+<p class="muted" style="font-size:.82rem;margin-bottom:0">Os pedidos permanecem no histórico; este painel não oferece opção para apagá-los.</p>
+</div>
 <div class="panel"><div class="top-actions" style="justify-content:space-between"><div><h2>Produtos do cardápio</h2><div class="muted">Cadastre, altere preços, fotos, disponibilidade e ordem.</div></div><button id="logout" class="secondary">Sair</button></div>
 <form id="productForm" style="margin-top:18px"><input id="productId" type="hidden"><div class="formgrid">
 <label>Nome<input id="name" required maxlength="100"></label>
