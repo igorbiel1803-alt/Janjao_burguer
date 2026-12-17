@@ -48,14 +48,14 @@ def item_lines(item):
 
 def customer_receipt_bytes(order):
     """Via do cliente: identificação, contato, itens e total."""
-    ESC = b"\\x1b"
+    ESC = b"\x1b"
     out = bytearray()
-    out += ESC + b"@" + ESC + b"t" + b"\\x02"
-    out += ESC + b"a" + b"\\x01" + ESC + b"E" + b"\\x01"
-    out += b"JANJAO BURGER\\r\\n"
-    out += ESC + b"E" + b"\\x00" + b"COMPROVANTE DO CLIENTE\\r\\n"
-    out += ESC + b"a" + b"\\x00"
-    rule = ("-" * WIDTH).encode("ascii") + b"\\r\\n"
+    out += ESC + b"@" + ESC + b"t" + b"\x02"
+    out += ESC + b"a" + b"\x01" + ESC + b"E" + b"\x01"
+    out += b"JANJAO BURGER\r\n"
+    out += ESC + b"E" + b"\x00" + b"COMPROVANTE DO CLIENTE\r\n"
+    out += ESC + b"a" + b"\x00"
+    rule = ("-" * WIDTH).encode("ascii") + b"\r\n"
     out += rule
     lines = []
     lines += wrap("Pedido: ", order["id"][:8])
@@ -65,42 +65,42 @@ def customer_receipt_bytes(order):
     lines += wrap("Tipo: ", "ENTREGA" if order["delivery_type"] == "delivery" else "RETIRADA")
     if order.get("delivery_address"):
         lines += wrap("Endereco: ", order["delivery_address"])
-    out += ("\\r\\n".join(lines) + "\\r\\n").encode("cp850", "replace")
-    out += rule + ESC + b"E" + b"\\x01" + b"ITENS\\r\\n" + ESC + b"E" + b"\\x00"
+    out += ("\r\n".join(lines) + "\r\n").encode("cp850", "replace")
+    out += rule + ESC + b"E" + b"\x01" + b"ITENS\r\n" + ESC + b"E" + b"\x00"
     for item in order["items"]:
-        out += ("\\r\\n".join(item_lines(item)) + "\\r\\n").encode("cp850", "replace")
-    out += rule + ESC + b"E" + b"\\x01"
-    out += ("TOTAL: " + money(order["total"])).encode("cp850", "replace") + b"\\r\\n"
-    out += ESC + b"E" + b"\\x00"
+        out += ("\r\n".join(item_lines(item)) + "\r\n").encode("cp850", "replace")
+    out += rule + ESC + b"E" + b"\x01"
+    out += ("TOTAL: " + money(order["total"])).encode("cp850", "replace") + b"\r\n"
+    out += ESC + b"E" + b"\x00"
     if order.get("notes"):
-        out += ("\\r\\n".join(wrap("OBS: ", order["notes"])) + "\\r\\n").encode("cp850", "replace")
-    out += rule + b"Obrigado pela preferencia!\\r\\n\\r\\n\\r\\n"
+        out += ("\r\n".join(wrap("OBS: ", order["notes"])) + "\r\n").encode("cp850", "replace")
+    out += rule + b"Obrigado pela preferencia!\r\n\r\n\r\n"
     return bytes(out)
 
 
 def kitchen_ticket_bytes(order):
     """Via da cozinha: itens e observações, sem telefone, endereço ou valores."""
-    ESC = b"\\x1b"
+    ESC = b"\x1b"
     out = bytearray()
-    out += ESC + b"@" + ESC + b"t" + b"\\x02"
-    out += ESC + b"a" + b"\\x01" + ESC + b"E" + b"\\x01"
-    out += b"JANJAO BURGER\\r\\nVIA DA COZINHA\\r\\n"
-    out += ESC + b"E" + b"\\x00" + ESC + b"a" + b"\\x00"
-    rule = ("-" * WIDTH).encode("ascii") + b"\\r\\n"
+    out += ESC + b"@" + ESC + b"t" + b"\x02"
+    out += ESC + b"a" + b"\x01" + ESC + b"E" + b"\x01"
+    out += b"JANJAO BURGER\r\nVIA DA COZINHA\r\n"
+    out += ESC + b"E" + b"\x00" + ESC + b"a" + b"\x00"
+    rule = ("-" * WIDTH).encode("ascii") + b"\r\n"
     out += rule
     lines = []
     lines += wrap("PEDIDO: #", order["id"][:8])
     lines += wrap("DATA: ", order.get("created_at", ""))
     lines += wrap("CLIENTE: ", order["customer_name"])
     lines += wrap("TIPO: ", "ENTREGA" if order["delivery_type"] == "delivery" else "RETIRADA")
-    out += ("\\r\\n".join(lines) + "\\r\\n").encode("cp850", "replace")
-    out += rule + ESC + b"E" + b"\\x01" + b"ITENS PARA PREPARO\\r\\n" + ESC + b"E" + b"\\x00"
+    out += ("\r\n".join(lines) + "\r\n").encode("cp850", "replace")
+    out += rule + ESC + b"E" + b"\x01" + b"ITENS PARA PREPARO\r\n" + ESC + b"E" + b"\x00"
     for item in order["items"]:
-        out += (str(int(item["quantity"])) + "x " + str(item["name"]) + "\\r\\n").encode("cp850", "replace")
+        out += (str(int(item["quantity"])) + "x " + str(item["name"]) + "\r\n").encode("cp850", "replace")
     if order.get("notes"):
-        out += rule + ESC + b"E" + b"\\x01" + b"OBSERVACOES\\r\\n" + ESC + b"E" + b"\\x00"
-        out += ("\\r\\n".join(wrap(" ", order["notes"])) + "\\r\\n").encode("cp850", "replace")
-    out += rule + b"\\r\\n\\r\\n"
+        out += rule + ESC + b"E" + b"\x01" + b"OBSERVACOES\r\n" + ESC + b"E" + b"\x00"
+        out += ("\r\n".join(wrap(" ", order["notes"])) + "\r\n").encode("cp850", "replace")
+    out += rule + b"\r\n\r\n"
     return bytes(out)
 
 def print_raw(data):
