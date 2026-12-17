@@ -98,7 +98,12 @@
     document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){const item=all.find(x=>x[0]===b.dataset.add);if(item)add(item)}});
     function add(item){const found=cart.find(x=>x[0]===item[0]);if(found)found[3]++;else cart.push([...item,1]);renderCart();openCart()}
     function change(name,delta){const item=cart.find(x=>x[0]===name);if(!item)return;item[3]+=delta;if(item[3]<=0)cart=cart.filter(x=>x[0]!==name);renderCart()}
-    function renderCart(){const count=cart.reduce((s,x)=>s+x[3],0),total=cart.reduce((s,x)=>s+x[1]*x[3],0);document.getElementById("cartCount").textContent=count;document.getElementById("cartTotal").textContent=money(total);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>'<div class="cart-row"><div><strong>'+safeText(x[0])+'</strong><small>'+money(x[1])+' cada</small></div><div class="qty"><button data-change="'+safeText(x[0])+'" data-delta="-1">−</button><b>'+x[3]+'</b><button data-change="'+x[0]+'" data-delta="1">+</button></div></div>').join(""):'<div class="empty">Seu carrinho está vazio.</div>'}
+    function renderCart(){
+      const count=cart.reduce((s,x)=>s+x[3],0),total=cart.reduce((s,x)=>s+x[1]*x[3],0);
+      document.getElementById("cartCount").textContent=count;
+      document.getElementById("cartTotal").textContent=money(total);
+      document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>'<div class="cart-row"><div><strong>'+safeText(x[0])+'</strong><small>'+money(x[1])+' cada</small></div><div class="qty"><button data-change="'+safeText(x[0])+'" data-delta="-1" aria-label="Diminuir quantidade de '+safeText(x[0])+'">−</button><b>'+x[3]+'</b><button data-change="'+safeText(x[0])+'" data-delta="1" aria-label="Aumentar quantidade de '+safeText(x[0])+'">+</button></div></div>').join(""):'<div class="empty">Seu carrinho está vazio.</div>';
+    }
     document.addEventListener("click",e=>{const b=e.target.closest("[data-change]");if(b)change(b.dataset.change,Number(b.dataset.delta))});
     function openCart(){document.getElementById("cartPanel").classList.add("open");document.getElementById("overlay").classList.add("show");document.getElementById("cartPanel").setAttribute("aria-hidden","false")}
     function closeCart(){document.getElementById("cartPanel").classList.remove("open");document.getElementById("overlay").classList.remove("show");document.getElementById("cartPanel").setAttribute("aria-hidden","true")}
