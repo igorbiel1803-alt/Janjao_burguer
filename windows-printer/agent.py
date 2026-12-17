@@ -7,6 +7,7 @@ import urllib.request
 import urllib.error
 
 API = "https://pfibkpwudwjhexxasbac.supabase.co/functions/v1/printer-agent"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV"
 TOKEN = os.environ.get("JANJAO_PRINTER_TOKEN", "")
 PRINTER = os.environ.get("JANJAO_PRINTER_NAME", "ELGIN i8")
 POLL_SECONDS = 5
@@ -19,6 +20,7 @@ def api(payload):
     request = urllib.request.Request(API, data=data, headers={
         "Content-Type": "application/json",
         "Authorization": "Bearer " + TOKEN,
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
     }, method="POST")
     with urllib.request.urlopen(request, timeout=20) as response:
         return json.loads(response.read().decode("utf-8"))
@@ -68,6 +70,7 @@ def print_text(text):
 
 def main():
     print("Agente Janjao iniciado. Impressora: " + PRINTER)
+    print("Conectando ao sistema de pedidos...")
     while True:
         try:
             result = api({"action": "claim"})
