@@ -9,6 +9,7 @@
 </style></head>
 <body><main class="wrap">
 <header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
+<section id="passwordRecovery" class="panel hidden"><h2>Cadastrar nova senha</h2><p class="muted">Defina uma senha para sua conta administrativa.</p><form id="passwordRecoveryForm"><label>Nova senha<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><div class="actions"><button type="submit">Salvar senha</button></div></form><p id="passwordRecoveryStatus" class="status hidden" role="status"></p></section>
 <section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Entre com o e-mail autorizado e a senha cadastrada para sua conta.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required value=""></label><label style="margin-top:12px">Senha<input id="password" type="password" autocomplete="current-password" required></label><div class="actions"><button type="submit">Entrar</button><button id="forgotPassword" class="secondary" type="button">Esqueci minha senha</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
 <section id="dashboard" class="hidden">
 <div class="panel">
@@ -47,7 +48,8 @@ async function verifySession(){
 }
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const password=$("password").value;const {error}=await db.auth.signInWithPassword({email,password});if(error)message("loginStatus","Não foi possível entrar. Confira o e-mail e a senha.");});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("email").value.trim().toLowerCase();if(!email){message("loginStatus","Digite seu e-mail para receber o link de recuperação.");$("email").focus();return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)message("loginStatus","Não foi possível solicitar a recuperação. Tente novamente.");else message("loginStatus","Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.");});
-db.auth.onAuthStateChange((_event)=>{setTimeout(verifySession,0)});
+db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("login").classList.add("hidden");$("dashboard").classList.add("hidden");$("passwordRecovery").classList.remove("hidden");return}if(event==="SIGNED_IN")$("passwordRecovery").classList.add("hidden");setTimeout(verifySession,0)});
+$("passwordRecoveryForm").addEventListener("submit",async e=>{e.preventDefault();const password=$("newPassword").value;if(password.length<8){message("passwordRecoveryStatus","Use uma senha com pelo menos 8 caracteres.");return}const {error}=await db.auth.updateUser({password});if(error)message("passwordRecoveryStatus","Não foi possível salvar a senha. Solicite um novo link de recuperação.");else{message("passwordRecoveryStatus","Senha cadastrada. Acessando o painel…");$("passwordRecovery").classList.add("hidden");await verifySession()}});
 async function loadOrders(){
  const body=$("ordersList");body.innerHTML='<tr><td colspan="5">Carregando pedidos…</td></tr>';
  const {data,error}=await db.from("orders").select("id,customer_name,customer_phone,delivery_type,delivery_address,notes,items,total,status,created_at").order("created_at",{ascending:false}).limit(60);
