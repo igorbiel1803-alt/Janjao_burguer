@@ -1,16 +1,19 @@
+import ctypes
 import json
 import os
-import subprocess
-import tempfile
+import textwrap
 import time
 import urllib.request
 import urllib.error
+from ctypes import wintypes
 
 API = "https://pfibkpwudwjhexxasbac.supabase.co/functions/v1/printer-agent"
 SUPABASE_PUBLISHABLE_KEY = "sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV"
 TOKEN = os.environ.get("JANJAO_PRINTER_TOKEN", "")
 PRINTER = os.environ.get("JANJAO_PRINTER_NAME", "ELGIN i8")
 POLL_SECONDS = 5
+# Bobina de 80 mm: fonte ESC/POS A, aproximadamente 48 colunas.
+WIDTH = 48
 
 if not TOKEN:
     raise SystemExit("Configure a variável JANJAO_PRINTER_TOKEN antes de iniciar.")
@@ -28,48 +31,98 @@ def api(payload):
 def money(value):
     return ("R$ %.2f" % float(value)).replace(".", ",")
 
-def receipt(order):
-    lines = [
-        "          JANJAO BURGER",
-        "          PEDIDO ONLINE",
-        "--------------------------------",
-        "Pedido: " + order["id"][:8],
-        "Data: " + order.get("created_at", ""),
-        "Cliente: " + order["customer_name"],
-        "Telefone: " + order["customer_phone"],
-        "Tipo: " + ("ENTREGA" if order["delivery_type"] == "delivery" else "RETIRADA"),
-    ]
-    if order.get("delivery_address"):
-        lines.append("Endereco: " + order["delivery_address"])
-    lines += ["--------------------------------", "ITENS"]
-    for item in order["items"]:
-        lines.append("%sx %s" % (item["quantity"], item["name"]))
-        lines.append("   " + money(item["unit_price"] * item["quantity"]))
-    lines += ["--------------------------------", "TOTAL: " + money(order["total"])]
-    if order.get("notes"):
-        lines += ["OBS: " + order["notes"]]
-    lines += ["--------------------------------", "Confirmar pedido e pagamento", "", "", ""]
-    return "\r\n".join(lines)
+def wrap(label, value):
+    prefix = label
+    available = WIDTH - len(prefix)
+    parts = textwrap.wrap(str(value), width=max(12, available)) or [""]
+    return [prefix + parts[0]] + [(" " * len(prefix)) + p for p in parts[1:]]
 
-def print_text(text):
-    with tempfile.NamedTemporaryFile("w", encoding="cp1252", errors="replace", suffix=".txt", delete=False) as f:
-        f.write(text)
-        path = f.name
+def item_lines(item):
+    name = "%sx %s" % (item["quantity"], item["name"])
+    price = money(item["unit_price"] * item["quantity"])
+    available = WIDTH - len(price) - 1
+    parts = textwrap.wrap(name, width=available) or [""]
+    rows = [parts[0].ljust(available) + " " + price]
+    rows.extend(parts[1:])
+    return rows
+
+def receipt_bytes(order):
+    ESC = b"\x1b"
+    GS = b"\x1d"
+    out = bytearray()
+    out += ESC + b"@"              # Inicializa a impressora
+    out += ESC + b"t" + b"\x02"   # Página de caracteres PC850
+    out += ESC + b"a" + b"\x01"   # Centralizado
+    out += ESC + b"E" + b"\x01"
+    out += b"JANJAO BURGER\r\n"
+    out += ESC + b"E" + b"\x00"
+    out += b"PEDIDO ONLINE\r\n"
+    out += ESC + b"a" + b"\x00"   # Alinhado à esquerda
+    rule = ("-" * WIDTH).encode("ascii") + b"\r\n"
+    out += rule
+    lines = []
+    lines += wrap("Pedido: ", order["id"][:8])
+    lines += wrap("Data: ", order.get("created_at", ""))
+    lines += wrap("Cliente: ", order["customer_name"])
+    lines += wrap("Telefone: ", order["customer_phone"])
+    lines += wrap("Tipo: ", "ENTREGA" if order["delivery_type"] == "delivery" else "RETIRADA")
+    if order.get("delivery_address"):
+        lines += wrap("Endereco: ", order["delivery_address"])
+    out += ("\r\n".join(lines) + "\r\n").encode("cp850", "replace")
+    out += rule
+    out += ESC + b"E" + b"\x01"
+    out += b"ITENS\r\n"
+    out += ESC + b"E" + b"\x00"
+    for item in order["items"]:
+        out += ("\r\n".join(item_lines(item)) + "\r\n").encode("cp850", "replace")
+    out += rule
+    out += ESC + b"E" + b"\x01"
+    total = "TOTAL: " + money(order["total"])
+    out += total.encode("cp850", "replace") + b"\r\n"
+    out += ESC + b"E" + b"\x00"
+    if order.get("notes"):
+        out += ("\r\n".join(wrap("OBS: ", order["notes"])) + "\r\n").encode("cp850", "replace")
+    out += rule
+    out += b"Confirmar pedido e pagamento\r\n\r\n\r\n"
+    return bytes(out)
+
+def print_raw(data):
+    winspool = ctypes.WinDLL("winspool.drv", use_last_error=True)
+    handle = wintypes.HANDLE()
+    if not winspool.OpenPrinterW(PRINTER, ctypes.byref(handle), None):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    class DOC_INFO_1W(ctypes.Structure):
+        _fields_ = [
+            ("pDocName", wintypes.LPWSTR),
+            ("pOutputFile", wintypes.LPWSTR),
+            ("pDatatype", wintypes.LPWSTR),
+        ]
+
+    doc = DOC_INFO_1W("Janjao Burguer - Pedido", None, "RAW")
+    job = 0
     try:
-        command = (
-            "$p = Get-Content -LiteralPath '" + path.replace("'", "''") + "' -Raw; "
-            "$p | Out-Printer -Name '" + PRINTER.replace("'", "''") + "'"
-        )
-        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
-                       check=True, timeout=30, capture_output=True, text=True)
+        job = winspool.StartDocPrinterW(handle, 1, ctypes.byref(doc))
+        if not job:
+            raise ctypes.WinError(ctypes.get_last_error())
+        if not winspool.StartPagePrinter(handle):
+            raise ctypes.WinError(ctypes.get_last_error())
+        written = wintypes.DWORD()
+        buffer = ctypes.create_string_buffer(data)
+        if not winspool.WritePrinter(handle, buffer, len(data), ctypes.byref(written)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        if written.value != len(data):
+            raise RuntimeError("A impressora recebeu apenas parte do comprovante.")
+        if not winspool.EndPagePrinter(handle):
+            raise ctypes.WinError(ctypes.get_last_error())
     finally:
-        try:
-            os.remove(path)
-        except OSError:
-            pass
+        if job:
+            winspool.EndDocPrinter(handle)
+        winspool.ClosePrinter(handle)
 
 def main():
     print("Agente Janjao iniciado. Impressora: " + PRINTER)
+    print("Formato do comprovante: bobina 80 mm.")
     print("Conectando ao sistema de pedidos...")
     while True:
         try:
@@ -78,7 +131,7 @@ def main():
             if order:
                 print("Imprimindo pedido " + order["id"][:8])
                 try:
-                    print_text(receipt(order))
+                    print_raw(receipt_bytes(order))
                     api({"action": "complete", "order_id": order["id"]})
                     print("Pedido impresso.")
                 except Exception as exc:
