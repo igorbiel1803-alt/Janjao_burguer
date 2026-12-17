@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171412"><title>Painel administrativo | Janjão Burguer</title>
+<style>
+:root{color-scheme:dark;--bg:#14110f;--panel:#201a15;--line:#4a3d30;--gold:#f5b82e;--text:#f6ebd4;--muted:#cdbfa6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui, sans-serif}.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}h1,h2{margin:0 0 8px}h1{font-size:clamp(1.5rem,5vw,2.2rem)}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:5px;font-size:.9rem;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#14110f;color:var(--text);font:inherit}button,.linkbtn{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#14110f;font-weight:800;cursor:pointer;text-decoration:none}.secondary{background:#3a3028;color:var(--text)}.danger{background:#8e3027;color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.product{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.product:last-child{border:0}.product small{display:block;color:var(--muted)}.hidden{display:none!important}.status{padding:10px 12px;border-radius:9px;background:#2b231c;margin:12px 0}.top-actions{display:flex;gap:8px;align-items:center}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.product{grid-template-columns:1fr}.wrap{padding:20px 14px}}
+</style></head>
+<body><main class="wrap">
+<header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
+<section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Informe o e-mail autorizado para receber um link seguro de acesso.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="email" required value="vcladm@gmail.com"></label><div class="actions"><button type="submit">Enviar link de acesso</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="top-actions" style="justify-content:space-between"><div><h2>Produtos do cardápio</h2><div class="muted">Cadastre, altere preços, fotos, disponibilidade e ordem.</div></div><button id="logout" class="secondary">Sair</button></div>
+<form id="productForm" style="margin-top:18px"><input id="productId" type="hidden"><div class="formgrid">
+<label>Nome<input id="name" required maxlength="100"></label>
+<label>Categoria<select id="category"><option value="burger">Hambúrguer</option><option value="combo">Combo</option><option value="drink">Bebida</option></select></label>
+<label>Preço (R$)<input id="price" type="number" min="0" step="0.01" required></label>
+<label>Ícone / emoji<input id="emoji" maxlength="8" value="🍔"></label>
+<label>URL da foto (opcional)<input id="imageUrl" type="url" placeholder="https://..."></label>
+<label>Ordem no cardápio<input id="sortOrder" type="number" step="1" value="0"></label>
+<label style="grid-column:1/-1">Descrição<input id="description" maxlength="250" value="Uma opção deliciosa do cardápio Janjão Burguer."></label>
+</div><div class="actions"><button type="submit" id="saveProduct">Salvar produto</button><button type="button" id="clearForm" class="secondary">Limpar</button></div></form>
+<div id="productStatus" class="status hidden" role="status"></div><div id="products"></div></div>
+<div class="panel"><h2>Informações da loja</h2><p class="muted">Esses dados aparecem no site. O WhatsApp continua configurado para o número oficial.</p><form id="settingsForm"><div class="formgrid"><label>Nome da loja<input id="storeName"></label><label>WhatsApp (somente números)<input id="whatsapp" inputmode="numeric"></label><label style="grid-column:1/-1">Endereço<input id="address"></label></div><div class="actions"><button type="submit">Salvar informações</button></div></form><p id="settingsStatus" class="status hidden"></p></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://pfibkpwudwjhexxasbac.supabase.co";
+const SUPABASE_KEY="sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+function message(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
+function clearForm(){$("productForm").reset();$("productId").value="";$("emoji").value="🍔";$("description").value="Uma opção deliciosa do cardápio Janjão Burguer.";$("sortOrder").value="0";$("saveProduct").textContent="Salvar produto"}
+async function verifySession(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");return}
+ const {data:allowed,error}=await db.rpc("is_janjao_admin");
+ if(error||allowed!==true){await db.auth.signOut();message("loginStatus","Este e-mail não está autorizado para administrar a loja.");return}
+ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.all([loadProducts(),loadSettings()]);
+}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)message("loginStatus","Não foi possível enviar o link: "+error.message);else message("loginStatus","Link enviado. Abra o e-mail neste dispositivo e toque no link para entrar.");});
+db.auth.onAuthStateChange((_event)=>{setTimeout(verifySession,0)});
+async function loadProducts(){const {data,error}=await db.from("products").select("*").order("category").order("sort_order");if(error){message("productStatus","Erro ao carregar produtos: "+error.message);return}$("products").innerHTML=data.map(p=>'<div class="product"><div><strong>'+esc(p.name)+'</strong> — '+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'<small>'+({burger:"Hambúrguer",combo:"Combo",drink:"Bebida"}[p.category])+' · '+(p.active?"Ativo":"Oculto")+(p.image_url?" · Foto cadastrada":"")+'</small></div><div class="actions"><button class="secondary" data-edit="'+p.id+'">Editar</button><button class="secondary" data-toggle="'+p.id+'">'+(p.active?"Ocultar":"Ativar")+'</button><button class="danger" data-delete="'+p.id+'">Excluir</button></div></div>').join("")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("products").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.edit||b.dataset.toggle||b.dataset.delete;if(!id)return;
+ if(b.dataset.edit){const {data:p}=await db.from("products").select("*").eq("id",id).single();if(!p)return;$("productId").value=p.id;$("name").value=p.name;$("category").value=p.category;$("price").value=p.price;$("emoji").value=p.emoji;$("imageUrl").value=p.image_url||"";$("sortOrder").value=p.sort_order;$("description").value=p.description;$("saveProduct").textContent="Atualizar produto";window.scrollTo({top:0,behavior:"smooth"});return}
+ if(b.dataset.toggle){const {data:p}=await db.from("products").select("active").eq("id",id).single();const {error}=await db.from("products").update({active:!p.active,updated_at:new Date().toISOString()}).eq("id",id);if(error)message("productStatus",error.message);else await loadProducts();return}
+ if(b.dataset.delete&&confirm("Excluir este produto do cardápio?")){const {error}=await db.from("products").delete().eq("id",id);if(error)message("productStatus",error.message);else await loadProducts()}
+});
+$("productForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("productId").value;const row={name:$("name").value.trim(),category:$("category").value,price:Number($("price").value),emoji:$("emoji").value.trim()||"🍔",image_url:$("imageUrl").value.trim()||null,sort_order:Number($("sortOrder").value)||0,description:$("description").value.trim(),updated_at:new Date().toISOString()};const q=id?db.from("products").update(row).eq("id",id):db.from("products").insert(row);const {error}=await q;if(error)message("productStatus","Erro ao salvar: "+error.message);else{message("productStatus","Produto salvo.");clearForm();await loadProducts()}});
+$("clearForm").onclick=clearForm;
+async function loadSettings(){const {data,error}=await db.from("site_settings").select("key,value");if(error)return;for(const x of data){if(x.key==="store_name")$("storeName").value=x.value;if(x.key==="whatsapp")$("whatsapp").value=x.value;if(x.key==="address")$("address").value=x.value}}
+$("settingsForm").addEventListener("submit",async e=>{e.preventDefault();const vals=[["store_name",$("storeName").value.trim()],["whatsapp",$("whatsapp").value.replace(/\D/g,"")],["address",$("address").value.trim()]];for(const [key,value] of vals){const {error}=await db.from("site_settings").upsert({key,value:JSON.stringify(value),updated_at:new Date().toISOString()});if(error){message("settingsStatus","Erro ao salvar: "+error.message);return}}message("settingsStatus","Informações salvas.")});
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+verifySession();
+</script></body></html>
