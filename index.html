@@ -60,7 +60,8 @@
     let drinks=[["Coca lata",6],["Fanta lata",6],["Guaraná lata",6],["Refrigerante 1L",11],["Refrigerante 2L",16]];
     let cart=[];
     const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-    function productCard([name,price,emoji="🍟"],dark=false){return '<article class="product"><div class="product-visual">'+emoji+'</div><div class="product-body"><h3>'+name+'</h3><p>Uma opção deliciosa do cardápio Janjão Burguer.</p><div class="product-foot"><span class="price">'+money(price)+'</span><button class="add" data-add="'+name+'">Adicionar</button></div></div></article>'}
+    function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function productCard([name,price,emoji="🍟",imageUrl=null,description=null],dark=false){const visual=imageUrl?'<img src="'+safeText(imageUrl)+'" alt="'+safeText(name)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover">' : emoji;return '<article class="product"><div class="product-visual">'+visual+'</div><div class="product-body"><h3>'+safeText(name)+'</h3><p>'+safeText(description||"Uma opção deliciosa do cardápio Janjão Burguer.")+'</p><div class="product-foot"><span class="price">'+money(price)+'</span><button class="add" data-add="'+safeText(name)+'">Adicionar</button></div></div></article>'}
     let all=[];
     function renderCatalog(){
       document.getElementById("burgerGrid").innerHTML=burgers.map(x=>productCard(x)).join("");
@@ -70,11 +71,11 @@
     }
     async function loadCatalog(){
       try{
-        const response=await fetch("https://pfibkpwudwjhexxasbac.supabase.co/rest/v1/products?select=name,category,price,emoji,active&active=eq.true&order=sort_order.asc",{headers:{apikey:"sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV"}});
+        const response=await fetch("https://pfibkpwudwjhexxasbac.supabase.co/rest/v1/products?select=name,category,price,emoji,image_url,description,active&active=eq.true&order=sort_order.asc",{headers:{apikey:"sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV"}});
         if(!response.ok)throw new Error("Catálogo remoto indisponível");
         const rows=await response.json();
         if(rows.length){
-          burgers=rows.filter(p=>p.category==="burger").map(p=>[p.name,Number(p.price),p.emoji||"🍔"]);
+          burgers=rows.filter(p=>p.category==="burger").map(p=>[p.name,Number(p.price),p.emoji||"🍔",p.image_url,p.description]);
           combos=rows.filter(p=>p.category==="combo").map(p=>[p.name,Number(p.price),p.emoji||"🍔"]);
           drinks=rows.filter(p=>p.category==="drink").map(p=>[p.name,Number(p.price)]);
         }
