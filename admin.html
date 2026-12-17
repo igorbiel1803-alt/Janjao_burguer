@@ -9,7 +9,7 @@
 </style></head>
 <body><main class="wrap">
 <header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
-<section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Informe o e-mail autorizado para receber um link seguro de acesso.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="email" required value=""></label><div class="actions"><button type="submit">Enviar link de acesso</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
+<section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Entre com o e-mail autorizado e a senha cadastrada para sua conta.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required value=""></label><label style="margin-top:12px">Senha<input id="password" type="password" autocomplete="current-password" required></label><div class="actions"><button type="submit">Entrar</button><button id="forgotPassword" class="secondary" type="button">Esqueci minha senha</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
 <section id="dashboard" class="hidden">
 <div class="panel">
 <div class="top-actions" style="justify-content:space-between"><div><h2>Pedidos recebidos</h2><div class="muted">Consulte os pedidos e atualize o andamento da impressão.</div></div><button id="refreshOrders" class="secondary" type="button">Atualizar pedidos</button></div>
@@ -45,7 +45,8 @@ async function verifySession(){
  if(error||allowed!==true){await db.auth.signOut();message("loginStatus","Este e-mail não está autorizado para administrar a loja.");return}
  $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.all([loadOrders(),loadProducts(),loadSettings()]);
 }
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)message("loginStatus","Não foi possível enviar o link: "+error.message);else message("loginStatus","Link enviado. Abra o e-mail neste dispositivo e toque no link para entrar.");});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const password=$("password").value;const {error}=await db.auth.signInWithPassword({email,password});if(error)message("loginStatus","Não foi possível entrar. Confira o e-mail e a senha.");});
+$("forgotPassword").addEventListener("click",async()=>{const email=$("email").value.trim().toLowerCase();if(!email){message("loginStatus","Digite seu e-mail para receber o link de recuperação.");$("email").focus();return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)message("loginStatus","Não foi possível solicitar a recuperação. Tente novamente.");else message("loginStatus","Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.");});
 db.auth.onAuthStateChange((_event)=>{setTimeout(verifySession,0)});
 async function loadOrders(){
  const body=$("ordersList");body.innerHTML='<tr><td colspan="5">Carregando pedidos…</td></tr>';
