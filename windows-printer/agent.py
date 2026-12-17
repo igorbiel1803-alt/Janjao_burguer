@@ -46,19 +46,16 @@ def item_lines(item):
     rows.extend(parts[1:])
     return rows
 
-def receipt_bytes(order):
-    ESC = b"\x1b"
-    GS = b"\x1d"
+def customer_receipt_bytes(order):
+    """Via do cliente: identificação, contato, itens e total."""
+    ESC = b"\\x1b"
     out = bytearray()
-    out += ESC + b"@"              # Inicializa a impressora
-    out += ESC + b"t" + b"\x02"   # Página de caracteres PC850
-    out += ESC + b"a" + b"\x01"   # Centralizado
-    out += ESC + b"E" + b"\x01"
-    out += b"JANJAO BURGER\r\n"
-    out += ESC + b"E" + b"\x00"
-    out += b"PEDIDO ONLINE\r\n"
-    out += ESC + b"a" + b"\x00"   # Alinhado à esquerda
-    rule = ("-" * WIDTH).encode("ascii") + b"\r\n"
+    out += ESC + b"@" + ESC + b"t" + b"\\x02"
+    out += ESC + b"a" + b"\\x01" + ESC + b"E" + b"\\x01"
+    out += b"JANJAO BURGER\\r\\n"
+    out += ESC + b"E" + b"\\x00" + b"COMPROVANTE DO CLIENTE\\r\\n"
+    out += ESC + b"a" + b"\\x00"
+    rule = ("-" * WIDTH).encode("ascii") + b"\\r\\n"
     out += rule
     lines = []
     lines += wrap("Pedido: ", order["id"][:8])
@@ -68,22 +65,42 @@ def receipt_bytes(order):
     lines += wrap("Tipo: ", "ENTREGA" if order["delivery_type"] == "delivery" else "RETIRADA")
     if order.get("delivery_address"):
         lines += wrap("Endereco: ", order["delivery_address"])
-    out += ("\r\n".join(lines) + "\r\n").encode("cp850", "replace")
-    out += rule
-    out += ESC + b"E" + b"\x01"
-    out += b"ITENS\r\n"
-    out += ESC + b"E" + b"\x00"
+    out += ("\\r\\n".join(lines) + "\\r\\n").encode("cp850", "replace")
+    out += rule + ESC + b"E" + b"\\x01" + b"ITENS\\r\\n" + ESC + b"E" + b"\\x00"
     for item in order["items"]:
-        out += ("\r\n".join(item_lines(item)) + "\r\n").encode("cp850", "replace")
-    out += rule
-    out += ESC + b"E" + b"\x01"
-    total = "TOTAL: " + money(order["total"])
-    out += total.encode("cp850", "replace") + b"\r\n"
-    out += ESC + b"E" + b"\x00"
+        out += ("\\r\\n".join(item_lines(item)) + "\\r\\n").encode("cp850", "replace")
+    out += rule + ESC + b"E" + b"\\x01"
+    out += ("TOTAL: " + money(order["total"])).encode("cp850", "replace") + b"\\r\\n"
+    out += ESC + b"E" + b"\\x00"
     if order.get("notes"):
-        out += ("\r\n".join(wrap("OBS: ", order["notes"])) + "\r\n").encode("cp850", "replace")
+        out += ("\\r\\n".join(wrap("OBS: ", order["notes"])) + "\\r\\n").encode("cp850", "replace")
+    out += rule + b"Obrigado pela preferencia!\\r\\n\\r\\n\\r\\n"
+    return bytes(out)
+
+
+def kitchen_ticket_bytes(order):
+    """Via da cozinha: itens e observações, sem telefone, endereço ou valores."""
+    ESC = b"\\x1b"
+    out = bytearray()
+    out += ESC + b"@" + ESC + b"t" + b"\\x02"
+    out += ESC + b"a" + b"\\x01" + ESC + b"E" + b"\\x01"
+    out += b"JANJAO BURGER\\r\\nVIA DA COZINHA\\r\\n"
+    out += ESC + b"E" + b"\\x00" + ESC + b"a" + b"\\x00"
+    rule = ("-" * WIDTH).encode("ascii") + b"\\r\\n"
     out += rule
-    out += b"Confirmar pedido e pagamento\r\n\r\n\r\n"
+    lines = []
+    lines += wrap("PEDIDO: #", order["id"][:8])
+    lines += wrap("DATA: ", order.get("created_at", ""))
+    lines += wrap("CLIENTE: ", order["customer_name"])
+    lines += wrap("TIPO: ", "ENTREGA" if order["delivery_type"] == "delivery" else "RETIRADA")
+    out += ("\\r\\n".join(lines) + "\\r\\n").encode("cp850", "replace")
+    out += rule + ESC + b"E" + b"\\x01" + b"ITENS PARA PREPARO\\r\\n" + ESC + b"E" + b"\\x00"
+    for item in order["items"]:
+        out += (str(int(item["quantity"])) + "x " + str(item["name"]) + "\\r\\n").encode("cp850", "replace")
+    if order.get("notes"):
+        out += rule + ESC + b"E" + b"\\x01" + b"OBSERVACOES\\r\\n" + ESC + b"E" + b"\\x00"
+        out += ("\\r\\n".join(wrap(" ", order["notes"])) + "\\r\\n").encode("cp850", "replace")
+    out += rule + b"\\r\\n\\r\\n"
     return bytes(out)
 
 def print_raw(data):
@@ -131,9 +148,10 @@ def main():
             if order:
                 print("Imprimindo pedido " + order["id"][:8])
                 try:
-                    print_raw(receipt_bytes(order))
+                    print_raw(customer_receipt_bytes(order))
+                    print_raw(kitchen_ticket_bytes(order))
                     api({"action": "complete", "order_id": order["id"]})
-                    print("Pedido impresso.")
+                    print("Comprovante do cliente e via da cozinha impressos.")
                 except Exception as exc:
                     print("Falha ao imprimir:", exc)
                     api({"action": "failed", "order_id": order["id"]})
