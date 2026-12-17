@@ -138,30 +138,36 @@ def print_raw(data):
         winspool.ClosePrinter(handle)
 
 def main():
-    print("Agente Janjao iniciado. Impressora: " + PRINTER)
-    print("Formato do comprovante: bobina 80 mm.")
-    print("Conectando ao sistema de pedidos...")
+    print("Agente Janjao iniciado. Impressora: " + PRINTER, flush=True)
+    print("Formato do comprovante: bobina 80 mm.", flush=True)
+    print("Conectando ao sistema de pedidos...", flush=True)
+    connected = False
     while True:
         try:
             result = api({"action": "claim"})
+            if not connected:
+                print("Conectado ao sistema. Aguardando pedidos...", flush=True)
+                connected = True
             order = result.get("order")
             if order:
-                print("Imprimindo pedido " + order["id"][:8])
+                print("Imprimindo pedido " + order["id"][:8], flush=True)
                 try:
                     print_raw(customer_receipt_bytes(order))
                     print_raw(kitchen_ticket_bytes(order))
                     api({"action": "complete", "order_id": order["id"]})
-                    print("Comprovante do cliente e via da cozinha impressos.")
+                    print("Comprovante do cliente e via da cozinha impressos.", flush=True)
                 except Exception as exc:
-                    print("Falha ao imprimir:", exc)
+                    print("Falha ao imprimir:", exc, flush=True)
                     api({"action": "failed", "order_id": order["id"]})
             else:
                 time.sleep(POLL_SECONDS)
         except urllib.error.HTTPError as exc:
-            print("Erro HTTP:", exc.code, exc.read().decode("utf-8", "replace"))
+            connected = False
+            print("Conexão com o servidor falhou. Erro HTTP:", exc.code, exc.read().decode("utf-8", "replace"), flush=True)
             time.sleep(15)
         except Exception as exc:
-            print("Erro de conexão/impressão:", exc)
+            connected = False
+            print("Erro de conexão/impressão:", exc, flush=True)
             time.sleep(15)
 
 if __name__ == "__main__":
