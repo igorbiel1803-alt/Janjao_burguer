@@ -5,11 +5,11 @@
 <meta name="theme-color" content="#171412"><title>Painel administrativo | Janjão Burguer</title>
 <style>
 :root{color-scheme:dark;--bg:#14110f;--panel:#201a15;--line:#4a3d30;--gold:#f5b82e;--text:#f6ebd4;--muted:#cdbfa6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui, sans-serif}.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}h1,h2{margin:0 0 8px}h1{font-size:clamp(1.5rem,5vw,2.2rem)}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:5px;font-size:.9rem;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#14110f;color:var(--text);font:inherit}button,.linkbtn{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#14110f;font-weight:800;cursor:pointer;text-decoration:none}.secondary{background:#3a3028;color:var(--text)}.danger{background:#8e3027;color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.product{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.product:last-child{border:0}.product small{display:block;color:var(--muted)}.hidden{display:none!important}.status{padding:10px 12px;border-radius:9px;background:#2b231c;margin:12px 0}.top-actions{display:flex;gap:8px;align-items:center}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.product{grid-template-columns:1fr}.wrap{padding:20px 14px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui, sans-serif}.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}h1,h2{margin:0 0 8px}h1{font-size:clamp(1.5rem,5vw,2.2rem)}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:5px;font-size:.9rem;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#14110f;color:var(--text);font:inherit}button,.linkbtn{border:0;border-radius:9px;padding:11px 15px;background:var(--gold);color:#14110f;font-weight:800;cursor:pointer;text-decoration:none}.secondary{background:#3a3028;color:var(--text)}.danger{background:#8e3027;color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.product{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.product:last-child{border:0}.product small{display:block;color:var(--muted)}.hidden{display:none!important}.status{padding:10px 12px;border-radius:9px;background:#2b231c;margin:12px 0}.top-actions{display:flex;gap:8px;align-items:center}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}th{color:var(--muted);font-size:.82rem}.orderstatus{min-width:145px}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#3a3028;font-size:.78rem}.tag.pending{background:#59451b;color:#ffe39a}.tag.printed{background:#24452d;color:#b9efc1}.tag.cancelled,.tag.print_error{background:#542c27;color:#ffc0b7}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.product{grid-template-columns:1fr}.wrap{padding:20px 14px}}
 </style></head>
 <body><main class="wrap">
 <header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
-<section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Informe o e-mail autorizado para receber um link seguro de acesso.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="email" required value="vcladm@gmail.com"></label><div class="actions"><button type="submit">Enviar link de acesso</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
+<section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Informe o e-mail autorizado para receber um link seguro de acesso.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="email" required value=""></label><div class="actions"><button type="submit">Enviar link de acesso</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
 <section id="dashboard" class="hidden">
 <div class="panel"><div class="top-actions" style="justify-content:space-between"><div><h2>Produtos do cardápio</h2><div class="muted">Cadastre, altere preços, fotos, disponibilidade e ordem.</div></div><button id="logout" class="secondary">Sair</button></div>
 <form id="productForm" style="margin-top:18px"><input id="productId" type="hidden"><div class="formgrid">
@@ -38,10 +38,32 @@ async function verifySession(){
  if(!session){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");return}
  const {data:allowed,error}=await db.rpc("is_janjao_admin");
  if(error||allowed!==true){await db.auth.signOut();message("loginStatus","Este e-mail não está autorizado para administrar a loja.");return}
- $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.all([loadProducts(),loadSettings()]);
+ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.all([loadOrders(),loadProducts(),loadSettings()]);
 }
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)message("loginStatus","Não foi possível enviar o link: "+error.message);else message("loginStatus","Link enviado. Abra o e-mail neste dispositivo e toque no link para entrar.");});
 db.auth.onAuthStateChange((_event)=>{setTimeout(verifySession,0)});
+async function loadOrders(){
+ const body=$("ordersList");body.innerHTML='<tr><td colspan="5">Carregando pedidos…</td></tr>';
+ const {data,error}=await db.from("orders").select("id,customer_name,customer_phone,delivery_type,delivery_address,notes,items,total,status,created_at").order("created_at",{ascending:false}).limit(60);
+ if(error){body.innerHTML='<tr><td colspan="5">Não foi possível carregar pedidos. Verifique a autorização administrativa.</td></tr>';return}
+ if(!data?.length){body.innerHTML='<tr><td colspan="5">Nenhum pedido registrado.</td></tr>';return}
+ const labels={pending:"Aguardando",printing:"Imprimindo",printed:"Impresso",print_error:"Falha na impressão",cancelled:"Cancelado"};
+ body.innerHTML=data.map(o=>{
+  const items=Array.isArray(o.items)?o.items.map(i=>esc(i.quantity)+"× "+esc(i.name)).join("<br>"):"—";
+  const date=new Date(o.created_at).toLocaleString("pt-BR");
+  const options=["pending","printing","printed","print_error","cancelled"].map(s=>'<option value="'+s+'" '+(o.status===s?"selected":"")+'>'+labels[s]+'</option>').join("");
+  return '<tr><td><strong>#'+esc(o.id.slice(0,8))+'</strong><br><small>'+esc(date)+'</small></td><td><strong>'+esc(o.customer_name)+'</strong><br><small>'+esc(o.customer_phone)+'</small><br><small>'+(o.delivery_type==="delivery"?"Entrega: "+esc(o.delivery_address):"Retirada no local")+'</small>'+(o.notes?'<br><small>Obs.: '+esc(o.notes)+'</small>':"")+'</td><td>'+items+'</td><td>'+Number(o.total).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'</td><td><select class="orderstatus" data-order-status="'+esc(o.id)+'">'+options+'</select></td></tr>';
+ }).join("");
+}
+$("ordersList").addEventListener("change",async e=>{
+ const id=e.target.dataset.orderStatus;if(!id)return;
+ const status=e.target.value;const patch={status};
+ if(status==="printed")patch.printed_at=new Date().toISOString();
+ const {error}=await db.from("orders").update(patch).eq("id",id);
+ if(error){alert("Não foi possível atualizar o status do pedido.");}
+ await loadOrders();
+});
+$("refreshOrders").addEventListener("click",loadOrders);
 async function loadProducts(){const {data,error}=await db.from("products").select("*").order("category").order("sort_order");if(error){message("productStatus","Erro ao carregar produtos: "+error.message);return}$("products").innerHTML=data.map(p=>'<div class="product"><div><strong>'+esc(p.name)+'</strong> — '+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'<small>'+({burger:"Hambúrguer",combo:"Combo",drink:"Bebida"}[p.category])+' · '+(p.active?"Ativo":"Oculto")+(p.image_url?" · Foto cadastrada":"")+'</small></div><div class="actions"><button class="secondary" data-edit="'+p.id+'">Editar</button><button class="secondary" data-toggle="'+p.id+'">'+(p.active?"Ocultar":"Ativar")+'</button><button class="danger" data-delete="'+p.id+'">Excluir</button></div></div>').join("")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("products").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.edit||b.dataset.toggle||b.dataset.delete;if(!id)return;
