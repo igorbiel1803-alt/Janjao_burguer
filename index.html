@@ -124,7 +124,7 @@ html,body{min-width:1100px}
     <section class="section" id="localizacao"><div class="section-head"><div class="eyebrow">Venha nos visitar</div><h2>Onde estamos</h2><p>Localização e contato do Janjão Burguer.</p></div><div class="location"><div class="location-cards"><div class="info"><h3>ENDEREÇO</h3><p>Av. Teresinha Abreu Vita, Santana do Araguaia - PA, 68560-000, Brasil</p></div><div class="info"><h3>HORÁRIO DE FUNCIONAMENTO</h3><p>Consulte os horários pelo WhatsApp.</p></div><div class="info"><h3>WHATSAPP / TELEFONE</h3><p><a href="https://wa.me/559484108493" target="_blank" rel="noopener">+55 94 8410-8493</a></p></div><div class="info"><h3>INSTAGRAM / E-MAIL</h3><p>Informações não fornecidas.</p></div></div><div class="map-placeholder"><strong>Espaço para o mapa da localização</strong></div></div></section>
     <section class="dark-section" id="contato"><div class="section" style="text-align:center"><div class="eyebrow">Bateu a fome?</div><h2>Faça seu pedido!</h2><p style="color:#c9beb2">Fale com o Janjão Burguer pelo WhatsApp.</p><a class="primary" href="https://wa.me/559484108493" target="_blank" rel="noopener">CHAMAR NO WHATSAPP</a></div></section>
   </main>
-  <footer><strong>JANJÃO HAMBÚRGUER</strong><p>Hambúrgueres · Combos · Acompanhamentos · Santana do Araguaia - PA</p><p> <span id="year"></span> Janjão Burguer. Todos os direitos reservados.</p><a class="admin-link" href="admin.html">Painel do administrador</a></footer>
+  <footer><strong>JANJÃO HAMBÚRGUER</strong><p>Hambúrgueres · Combos · Acompanhamentos · Santana do Araguaia - PA</p><p> <span id="year"></span> Janjão Burguer. Todos os direitos reservados.</p></footer>
   <div class="overlay" id="overlay"></div><aside class="cart-panel" id="cartPanel" aria-label="Carrinho de compras" aria-hidden="true"><div class="cart-head"><h2>Seu carrinho</h2><button class="close" id="closeCart" aria-label="Fechar carrinho">×</button></div><div class="cart-items" id="cartItems"><div class="empty">Seu carrinho está vazio.</div></div><div class="cart-bottom"><div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
     <div class="order-fields"><input id="customerName" type="text" maxlength="120" placeholder="Seu nome" autocomplete="name"><input id="customerPhone" type="tel" maxlength="30" placeholder="Seu telefone com DDD" autocomplete="tel"><select id="deliveryType"><option value="delivery">Entrega</option><option value="pickup">Retirada no local</option></select><input id="deliveryAddress" type="text" maxlength="250" placeholder="Endereço para entrega" autocomplete="street-address"><textarea id="orderNotes" maxlength="500" rows="2" placeholder="Observações (opcional)"></textarea></div>
     <label>Forma de pagamento<select id="paymentMethod"><option value="">Escolha como pagar</option><option>Pix</option><option>Cartão na entrega ou retirada</option><option>Dinheiro</option></select></label><button class="checkout" id="checkout">Finalizar pedido</button><p class="notice">O pedido será registrado para organização e impressão no estabelecimento. O pagamento não é processado neste site.</p></div></aside>
@@ -242,12 +242,13 @@ document.querySelectorAll('.section-head,.product,.product-card,.drink,.location
     close.addEventListener("click",()=>{document.body.style.overflow=""});
   }
   brand.addEventListener("click",function(event){
-    event.preventDefault();
-    taps++;
-    clearTimeout(resetTimer);
-    resetTimer=setTimeout(()=>{taps=0},2200);
-    if(taps>=6){taps=0;openAdminPanel();}
-  });
+     event.preventDefault();
+     event.stopPropagation();
+     taps++;
+     clearTimeout(resetTimer);
+     resetTimer=setTimeout(()=>{taps=0},7000);
+     if(taps>=6){taps=0;clearTimeout(resetTimer);openAdminPanel();}
+   },true);
 })();
 </script></body>
 </html>
