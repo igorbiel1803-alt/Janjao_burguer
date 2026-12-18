@@ -115,7 +115,7 @@ html,body{min-width:1100px}
 <body>
 <div id="intro-jan" aria-hidden="true"><div class="intro-lockup"><div class="intro-mark"></div><div class="intro-name">Janjão <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 7 0 0 1 18 0H3zm0 4 3-2 4 2 4-2 4 2 3-2M3 17h18v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/></svg></div></div></div>
   
-  <header><nav class="nav" aria-label="Navegação principal"><a class="brand" href="#inicio">JANJÃO <span>HAMBÚRGUER</span></a><div class="navlinks"><a href="admin.html">Painel do administrador</a><a href="#hamburgueres">Hambúrgueres</a><a href="#acompanhamentos">Acompanhamentos</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a></div><button class="cart-trigger" id="openCart"> Carrinho <span id="cartCount">0</span></button></nav></header>
+  <header><nav class="nav" aria-label="Navegação principal"><a class="brand" id="brandAccess" href="#inicio" aria-label="Janjão Hambúrguer">JANJÃO <span>HAMBÚRGUER</span></a><div class="navlinks"><a id="adminAccess" class="admin-link hidden" href="admin.html" aria-hidden="true" tabindex="-1">Painel do administrador</a><a href="#hamburgueres">Hambúrgueres</a><a href="#acompanhamentos">Acompanhamentos</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a></div><button class="cart-trigger" id="openCart"> Carrinho <span id="cartCount">0</span></button></nav></header>
   <main>
     <section class="hero" id="inicio"><div class="hero-inner"><div><div class="eyebrow">Sabor que reúne todo mundo</div><h1>O COMBO QUE SUA FAMÍLIA MERECE</h1><p>Hambúrgueres artesanais e combos preparados para compartilhar bons momentos.</p><a class="primary" href="#hamburgueres">VER NOSSO CARDÁPIO</a></div><div class="hero-art"><img src="images/combo-familia.jpg" alt="Combo família Janjão Burguer" fetchpriority="high"></div></div></section>
     <section class="section" id="hamburgueres"><div class="section-head"><div class="eyebrow">NOSSO CARDÁPIO</div><h2>Hambúrgueres da casa</h2><p>Conheça os hambúrgueres da casa.</p></div><div class="grid" id="burgerGrid"></div></section><section class="section burger-secondary" id="hamburgueres-extra"><div class="grid" id="burgerGridExtra"></div></section>
@@ -209,6 +209,26 @@ html,body{min-width:1100px}
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}}),{threshold:0.08});
 document.querySelectorAll('.section-head,.product,.product-card,.drink,.location-cards,.section .grid > *').forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('reveal-ready');observer.observe(el)}});
+})();
+</script>
+<script>
+(function(){
+  const brand=document.getElementById("brandAccess");
+  const access=document.getElementById("adminAccess");
+  if(!brand||!access)return;
+  let taps=0;
+  let resetTimer;
+  brand.addEventListener("click",function(){
+    taps++;
+    clearTimeout(resetTimer);
+    resetTimer=setTimeout(()=>{taps=0},1800);
+    if(taps>=6){
+      access.classList.remove("hidden");
+      access.setAttribute("aria-hidden","false");
+      access.removeAttribute("tabindex");
+      taps=0;
+    }
+  });
 })();
 </script></body>
 </html>
