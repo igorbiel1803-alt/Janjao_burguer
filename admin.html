@@ -9,22 +9,7 @@
 </style></head>
 <body><main class="wrap">
 <header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
-<section id="passwordRecovery" class="panel hidden"><h2>Cadastrar nova senha</h2><p class="muted">Defina uma senha para sua conta administrativa.</p><form id="passwordRecoveryForm"><label>Nova senha<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><div class="actions"><button type="submit">Salvar senha</button></div></form><p id="passwordRecoveryStatus" class="status hidden" role="status"></p></section>
-<section id="login" class="panel"><h2>Acesso do responsável</h2><p class="muted">Informe o e-mail autorizado. Enviaremos um link de acesso; não é necessário digitar senha.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="email" required value="igorbiel1803@gmail.com"></label><div class="actions"><button id="sendMagicLink" type="submit">Enviar link de acesso</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
-<section id="publicAssistant" class="panel hidden">
-<h2>Assistente do painel</h2>
-<p class="muted">Painel aberto. Aqui você pode conhecer os recursos administrativos disponíveis.</p>
-<div class="status"><strong>O que o painel permite fazer:</strong><ul>
-<li>Consultar pedidos e acompanhar o status.</li>
-<li>Cadastrar produtos e editar nome, preço, categoria, descrição e foto.</li>
-<li>Ativar ou ocultar produtos do cardápio.</li>
-<li>Excluir produtos, sempre com confirmação.</li>
-<li>Atualizar nome, WhatsApp e endereço da loja.</li>
-</ul></div>
-<p class="muted">Ações reais e dados de pedidos são restritos à conta autorizada do responsável pela loja. O acesso discreto ao painel não substitui essa proteção.</p>
-<div class="actions"><button id="showAdminLogin" type="button">Acesso do responsável</button></div>
-</section>
-<section id="dashboard" class="hidden">
+<section id="dashboard">
 <section id="aiAssistant" class="panel">
 <h2>Assistente administrativo</h2>
 <p class="muted">Use comandos para cadastrar, consultar, alterar preços, ativar, ocultar ou excluir produtos. As ações importantes pedem confirmação.</p>
@@ -38,12 +23,7 @@
 <div id="aiStatus" class="status" role="status" aria-live="polite">Assistente pronto. Escolha um exemplo ou escreva um comando.</div>
 <p class="muted" style="font-size:.82rem">Ações de exclusão exigem confirmação. Pedidos não são apagados pelo assistente. Para fotos, categorias, descrições e dados da loja, use os formulários existentes.</p>
 </section>
-<div class="panel">
-<div class="top-actions" style="justify-content:space-between"><div><h2>Pedidos recebidos</h2><div class="muted">Consulte os pedidos e atualize o andamento da impressão.</div></div><button id="refreshOrders" class="secondary" type="button">Atualizar pedidos</button></div>
-<div class="tablewrap" style="overflow:auto;margin-top:14px"><table style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th style="text-align:left;padding:10px">Pedido / data</th><th style="text-align:left;padding:10px">Cliente</th><th style="text-align:left;padding:10px">Itens</th><th style="text-align:left;padding:10px">Total</th><th style="text-align:left;padding:10px">Status</th></tr></thead><tbody id="ordersList"><tr><td colspan="5">Carregando pedidos…</td></tr></tbody></table></div>
-<p class="muted" style="font-size:.82rem;margin-bottom:0">Os pedidos permanecem no histórico; este painel não oferece opção para apagá-los.</p>
-</div>
-<div class="panel"><div class="top-actions" style="justify-content:space-between"><div><h2>Produtos do cardápio</h2><div class="muted">Cadastre, altere preços, fotos, disponibilidade e ordem.</div></div><button id="logout" class="secondary">Sair</button></div>
+<div class="panel"><div class="top-actions" style="justify-content:space-between"><div><h2>Produtos do cardápio</h2><div class="muted">Cadastre, altere preços, fotos, disponibilidade e ordem.</div></div><span class="tag">Edição aberta</span></div>
 <form id="productForm" style="margin-top:18px"><input id="productId" type="hidden"><div class="formgrid">
 <label>Nome<input id="name" required maxlength="100"></label>
 <label>Categoria<select id="category"><option value="burger">Hambúrguer</option><option value="combo">Combo</option><option value="drink">Bebida</option></select></label>
@@ -65,39 +45,6 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 function message(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
 function clearForm(){$("productForm").reset();$("productId").value="";$("description").value="Uma opção deliciosa do cardápio Janjão Burguer.";$("sortOrder").value="0";$("saveProduct").textContent="Salvar produto"}
-async function verifySession(){
- const {data:{session}}=await db.auth.getSession();
- if(!session){$("login").classList.add("hidden");$("publicAssistant").classList.remove("hidden");$("dashboard").classList.add("hidden");return}
- const {data:allowed,error}=await db.rpc("is_janjao_admin");
- if(error||allowed!==true){await db.auth.signOut();message("loginStatus","Este e-mail não está autorizado para administrar a loja.");return}
- $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.all([loadOrders(),loadProducts(),loadSettings()]);
-}
-$("showAdminLogin").addEventListener("click",()=>{$("publicAssistant").classList.add("hidden");$("login").classList.remove("hidden")});
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const button=$("sendMagicLink");button.disabled=true;button.textContent="Enviando...";try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:"https://igorbiel1803-alt.github.io/Janjao_burguer/admin.html",shouldCreateUser:true}});if(error)message("loginStatus","Não foi possível enviar o link: "+error.message);else message("loginStatus","Solicitação enviada. Confira a caixa de entrada e o spam. O link abrirá diretamente a área de edição.");}catch(error){message("loginStatus","Erro ao solicitar acesso. Verifique a conexão e tente novamente.");}finally{button.disabled=false;button.textContent="Enviar link de acesso";}});
-db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("login").classList.add("hidden");$("dashboard").classList.add("hidden");$("passwordRecovery").classList.remove("hidden");return}if(event==="SIGNED_IN")$("passwordRecovery").classList.add("hidden");setTimeout(verifySession,0)});
-$("passwordRecoveryForm").addEventListener("submit",async e=>{e.preventDefault();const password=$("newPassword").value;if(password.length<8){message("passwordRecoveryStatus","Use uma senha com pelo menos 8 caracteres.");return}const {error}=await db.auth.updateUser({password});if(error)message("passwordRecoveryStatus","Não foi possível salvar a senha. Solicite um novo link de recuperação.");else{message("passwordRecoveryStatus","Senha cadastrada. Acessando o painel…");$("passwordRecovery").classList.add("hidden");await verifySession()}});
-async function loadOrders(){
- const body=$("ordersList");body.innerHTML='<tr><td colspan="5">Carregando pedidos…</td></tr>';
- const {data,error}=await db.from("orders").select("id,customer_name,customer_phone,delivery_type,delivery_address,notes,items,total,status,created_at").order("created_at",{ascending:false}).limit(60);
- if(error){body.innerHTML='<tr><td colspan="5">Não foi possível carregar pedidos. Verifique a autorização administrativa.</td></tr>';return}
- if(!data?.length){body.innerHTML='<tr><td colspan="5">Nenhum pedido registrado.</td></tr>';return}
- const labels={pending:"Aguardando",printing:"Imprimindo",printed:"Impresso",print_error:"Falha na impressão",cancelled:"Cancelado"};
- body.innerHTML=data.map(o=>{
-  const items=Array.isArray(o.items)?o.items.map(i=>esc(i.quantity)+"× "+esc(i.name)).join("<br>"):"—";
-  const date=new Date(o.created_at).toLocaleString("pt-BR");
-  const options=["pending","printing","printed","print_error","cancelled"].map(s=>'<option value="'+s+'" '+(o.status===s?"selected":"")+'>'+labels[s]+'</option>').join("");
-  return '<tr><td><strong>#'+esc(o.id.slice(0,8))+'</strong><br><small>'+esc(date)+'</small></td><td><strong>'+esc(o.customer_name)+'</strong><br><small>'+esc(o.customer_phone)+'</small><br><small>'+(o.delivery_type==="delivery"?"Entrega: "+esc(o.delivery_address):"Retirada no local")+'</small>'+(o.notes?'<br><small>Obs.: '+esc(o.notes)+'</small>':"")+'</td><td>'+items+'</td><td>'+Number(o.total).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'</td><td><select class="orderstatus" data-order-status="'+esc(o.id)+'">'+options+'</select></td></tr>';
- }).join("");
-}
-$("ordersList").addEventListener("change",async e=>{
- const id=e.target.dataset.orderStatus;if(!id)return;
- const status=e.target.value;const patch={status};
- if(status==="printed")patch.printed_at=new Date().toISOString();
- const {error}=await db.from("orders").update(patch).eq("id",id);
- if(error){alert("Não foi possível atualizar o status do pedido.");}
- await loadOrders();
-});
-$("refreshOrders").addEventListener("click",loadOrders);
 async function loadProducts(){const {data,error}=await db.from("products").select("*").order("category").order("sort_order");if(error){message("productStatus","Erro ao carregar produtos: "+error.message);return}$("products").innerHTML=data.map(p=>'<div class="product"><div><strong>'+esc(p.name)+'</strong> — '+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'<small>'+({burger:"Hambúrguer",combo:"Combo",drink:"Bebida"}[p.category])+' · '+(p.active?"Ativo":"Oculto")+(p.image_url?" · Foto cadastrada":"")+'</small></div><div class="actions"><button class="secondary" data-edit="'+p.id+'">Editar</button><button class="secondary" data-toggle="'+p.id+'">'+(p.active?"Ocultar":"Ativar")+'</button><button class="danger" data-delete="'+p.id+'">Excluir</button></div></div>').join("")}
 
 function aiReply(t){$("aiStatus").textContent=t}
@@ -158,6 +105,5 @@ $("productForm").addEventListener("submit",async e=>{e.preventDefault();const id
 $("clearForm").onclick=clearForm;
 async function loadSettings(){const {data,error}=await db.from("site_settings").select("key,value");if(error)return;for(const x of data){if(x.key==="store_name")$("storeName").value=x.value;if(x.key==="whatsapp")$("whatsapp").value=x.value;if(x.key==="address")$("address").value=x.value}}
 $("settingsForm").addEventListener("submit",async e=>{e.preventDefault();const vals=[["store_name",$("storeName").value.trim()],["whatsapp",$("whatsapp").value.replace(/\D/g,"")],["address",$("address").value.trim()]];for(const [key,value] of vals){const {error}=await db.from("site_settings").upsert({key,value:JSON.stringify(value),updated_at:new Date().toISOString()});if(error){message("settingsStatus","Erro ao salvar: "+error.message);return}}message("settingsStatus","Informações salvas.")});
-$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
-verifySession();
+Promise.all([loadProducts(),loadSettings()]);
 </script></body></html>
