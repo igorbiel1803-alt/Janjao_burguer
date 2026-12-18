@@ -89,7 +89,7 @@ async function loadProducts(){const {data,error}=await db.from("products").selec
 
 function aiReply(t){$("aiStatus").textContent=t}
 function aiPrice(s){const m=s.match(/(?:r\$\s*)?(\d+(?:[.,]\d{1,2})?)/i);return m?Number(m[1].replace(",",".")):NaN}
-function aiName(s){return s.replace(/^(?:adicionar|cadastrar|criar|incluir)\s+(?:o\s+|a\s+)?(?:produto\s+)?/i,"").replace(/\s+(?:por|a|no valor de)\s+r?\$?\s*\d+(?:[.,]\d{1,2})?.*$/i,"").replace(/^(?:mudar|alterar|atualizar|editar|aumentar|diminuir)\s+(?:o\s+)?(?:preço|valor)\s+(?:do|da)\s+/i,"").replace(/^(?:ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\s+(?:o\s+|a\s+)?/i,"").replace(/[“”"]/g,"").trim()}
+function aiName(s){return s.replace(/^(?:adicionar|cadastrar|criar|incluir)\s+(?:o\s+|a\s+)?(?:produto\s+)?/i,"").replace(/\s+(?:por|para|a|no valor de)\s+r?\$?\s*\d+(?:[.,]\d{1,2})?.*$/i,"").replace(/^(?:mudar|alterar|atualizar|editar|aumentar|diminuir)\s+(?:o\s+)?(?:preço|valor)\s+(?:do|da)\s+/i,"").replace(/^(?:ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\s+(?:o\s+|a\s+)?/i,"").replace(/[“”"]/g,"").trim()}
 async function runAiCommand(raw){
  const s=raw.trim(),low=s.toLocaleLowerCase("pt-BR");
  if(/^(mostrar|listar|ver)\s+(?:todos\s+)?produtos/.test(low)){
