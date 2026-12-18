@@ -88,16 +88,16 @@ $("refreshOrders").addEventListener("click",loadOrders);
 async function loadProducts(){const {data,error}=await db.from("products").select("*").order("category").order("sort_order");if(error){message("productStatus","Erro ao carregar produtos: "+error.message);return}$("products").innerHTML=data.map(p=>'<div class="product"><div><strong>'+esc(p.name)+'</strong> — '+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'<small>'+({burger:"Hambúrguer",combo:"Combo",drink:"Bebida"}[p.category])+' · '+(p.active?"Ativo":"Oculto")+(p.image_url?" · Foto cadastrada":"")+'</small></div><div class="actions"><button class="secondary" data-edit="'+p.id+'">Editar</button><button class="secondary" data-toggle="'+p.id+'">'+(p.active?"Ocultar":"Ativar")+'</button><button class="danger" data-delete="'+p.id+'">Excluir</button></div></div>').join("")}
 
 function aiReply(t){$("aiStatus").textContent=t}
-function aiPrice(s){const m=s.match(/(?:r\\$\\s*)?(\\d+(?:[.,]\\d{1,2})?)/i);return m?Number(m[1].replace(",",".")):NaN}
-function aiName(s){return s.replace(/^(?:adicionar|cadastrar|criar|incluir)\\s+(?:o\\s+|a\\s+)?(?:produto\\s+)?/i,"").replace(/\\s+(?:por|a|no valor de)\\s+r?\\$?\\s*\\d+(?:[.,]\\d{1,2})?.*$/i,"").replace(/^(?:mudar|alterar|atualizar|editar|aumentar|diminuir)\\s+(?:o\\s+)?(?:preço|valor)\\s+(?:do|da)\\s+/i,"").replace(/^(?:ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\\s+(?:o\\s+|a\\s+)?/i,"").replace(/[“”"]/g,"").trim()}
+function aiPrice(s){const m=s.match(/(?:r\$\s*)?(\d+(?:[.,]\d{1,2})?)/i);return m?Number(m[1].replace(",",".")):NaN}
+function aiName(s){return s.replace(/^(?:adicionar|cadastrar|criar|incluir)\s+(?:o\s+|a\s+)?(?:produto\s+)?/i,"").replace(/\s+(?:por|a|no valor de)\s+r?\$?\s*\d+(?:[.,]\d{1,2})?.*$/i,"").replace(/^(?:mudar|alterar|atualizar|editar|aumentar|diminuir)\s+(?:o\s+)?(?:preço|valor)\s+(?:do|da)\s+/i,"").replace(/^(?:ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\s+(?:o\s+|a\s+)?/i,"").replace(/[“”"]/g,"").trim()}
 async function runAiCommand(raw){
  const s=raw.trim(),low=s.toLocaleLowerCase("pt-BR");
- if(/^(mostrar|listar|ver)\\s+(?:todos\\s+)?produtos/.test(low)){
+ if(/^(mostrar|listar|ver)\s+(?:todos\s+)?produtos/.test(low)){
   const {data,error}=await db.from("products").select("name,price,active").order("name");
   if(error){aiReply("Erro ao consultar: "+error.message);return}
-  aiReply(data.map(p=>p.name+" — "+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+" — "+(p.active?"Ativo":"Oculto")).join("\\n")||"Nenhum produto cadastrado.");return;
+  aiReply(data.map(p=>p.name+" — "+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+" — "+(p.active?"Ativo":"Oculto")).join("\n")||"Nenhum produto cadastrado.");return;
  }
- if(/^(adicionar|cadastrar|criar|incluir)\\s+/.test(low)){
+ if(/^(adicionar|cadastrar|criar|incluir)\s+/.test(low)){
   const price=aiPrice(s),name=aiName(s);
   if(!name||!Number.isFinite(price)||price<0){aiReply("Use: Adicionar produto X-Bacon por 25 reais.");return}
   if(!confirm('Cadastrar "'+name+'" por '+price.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+"?")){aiReply("Cadastro cancelado.");return}
@@ -105,7 +105,7 @@ async function runAiCommand(raw){
   if(error){aiReply("Não foi possível cadastrar: "+error.message);return}
   await loadProducts();aiReply('Produto "'+name+'" cadastrado. Confira a categoria, descrição e foto no formulário.');return;
  }
- const m=low.match(/^(mudar|alterar|atualizar|editar|aumentar|diminuir|ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\\b/);
+ const m=low.match(/^(mudar|alterar|atualizar|editar|aumentar|diminuir|ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\b/);
  if(m){
   const name=aiName(s);if(!name){aiReply("Informe o nome do produto.");return}
   const {data,error}=await db.from("products").select("*").ilike("name","%"+name+"%");
