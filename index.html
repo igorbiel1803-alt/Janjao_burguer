@@ -79,6 +79,12 @@ html,body{min-width:1100px}
 .nav{flex-wrap:nowrap}.navlinks{flex-wrap:nowrap;width:auto}
 .section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hero-art img{width:100%;height:auto;object-fit:contain}
+/* Entrada suave ao abrir a página */
+@keyframes janEntry {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.nav{animation:janEntry .45s ease-out both}
+.hero-inner>div:first-child{animation:janEntry .65s .08s ease-out both}
+.hero-art{animation:janEntry .8s .16s ease-out both}
+@media(prefers-reduced-motion:reduce){.nav,.hero-inner>div:first-child,.hero-art{animation:none}}
 </style>
 </head>
 <body>
