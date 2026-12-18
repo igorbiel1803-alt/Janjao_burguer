@@ -102,9 +102,15 @@ html,body{min-width:1100px}
 </style><style>
 #intro-jan .intro-emblem{width:min(180px,30vw);aspect-ratio:160/220;background-image:url('images/combo-familia.jpg');background-size:421.25% 306.36%;background-position:6% 3%;background-repeat:no-repeat;clip-path:ellipse(50% 50% at 50% 50%);transform:translateY(20px);font-size:0}
 @keyframes janFrontIn{from{opacity:0;transform:translateY(36px) scale(.9)}to{opacity:1;transform:translateY(20px) scale(1)}}
+</style><style>
+.reveal-ready,.reveal-ready.is-visible{opacity:1!important;transform:none!important;transition:none!important}
+.hero-inner>div:first-child,.hero-art,.nav,.section-head,.hero .primary{animation:none!important}
+header{backdrop-filter:none!important}
+.product-visual{overflow:hidden;background:#e9d6b8!important}
+.product-visual img{display:block;width:100%;height:100%;object-fit:cover}
 </style></head>
 <body>
-<div id="intro-jan" aria-hidden="true"><div class="intro-logo intro-emblem" role="img" aria-label="Logo Janjão Burguer"></div></div>
+
   
   <header><nav class="nav" aria-label="Navegação principal"><a class="brand" href="#inicio">JANJÃO <span>HAMBÚRGUER</span></a><div class="navlinks"><a href="admin.html">Painel do administrador</a><a href="#hamburgueres">Hambúrgueres</a><a href="#acompanhamentos">Acompanhamentos</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a></div><button class="cart-trigger" id="openCart"> Carrinho <span id="cartCount">0</span></button></nav></header>
   <main>
@@ -131,7 +137,7 @@ html,body{min-width:1100px}
     function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     function productCard([name,price,imageUrl=null,description=null]){
       imageUrl=imageUrl||photoFor(name);
-      const visual=imageUrl?'<img src="'+safeText(imageUrl)+'" alt="'+safeText(name)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover">':'<span class="photo-placeholder" aria-hidden="true"></span>';
+      const visual=imageUrl?'<img src="'+safeText(imageUrl)+'" alt="'+safeText(name)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('image-missing')" style="width:100%;height:100%;object-fit:cover">':'<span class="photo-placeholder" aria-hidden="true"></span>';
       return '<article class="product"><div class="product-visual">'+visual+'</div><div class="product-body"><h3>'+safeText(name)+'</h3><p>'+safeText(description||"Uma opção deliciosa do cardápio Janjão Burguer.")+'</p><div class="product-foot"><span class="price">'+money(price)+'</span><button class="add" data-add="'+safeText(name)+'" aria-label="Adicionar '+safeText(name)+' ao carrinho">+</button></div></div></article>';
     }
     let all=[];
@@ -195,11 +201,5 @@ html,body{min-width:1100px}
       finally{button.disabled=false;button.textContent="Finalizar pedido";}
     };
   </script>
-<script>
-(function(){
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}}),{threshold:0.08});
-document.querySelectorAll('.section-head,.product,.product-card,.drink,.location-cards,.section .grid > *').forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('reveal-ready');observer.observe(el)}});
-})();
-</script></body>
+</body>
 </html>
