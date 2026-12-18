@@ -11,6 +11,19 @@
 <header><div><h1>Janjão Burguer</h1><div class="muted">Painel administrativo</div></div><a class="linkbtn secondary" href="./">Ver site</a></header>
 <section id="passwordRecovery" class="panel hidden"><h2>Cadastrar nova senha</h2><p class="muted">Defina uma senha para sua conta administrativa.</p><form id="passwordRecoveryForm"><label>Nova senha<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><div class="actions"><button type="submit">Salvar senha</button></div></form><p id="passwordRecoveryStatus" class="status hidden" role="status"></p></section>
 <section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Entre com o e-mail autorizado e a senha cadastrada para sua conta.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required value=""></label><label style="margin-top:12px">Senha<input id="password" type="password" autocomplete="current-password" required></label><div class="actions"><button type="submit">Entrar</button><button id="forgotPassword" class="secondary" type="button">Esqueci minha senha</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
+<section id="publicAssistant" class="panel hidden">
+<h2>Assistente do painel</h2>
+<p class="muted">Painel aberto. Aqui você pode conhecer os recursos administrativos disponíveis.</p>
+<div class="status"><strong>O que o painel permite fazer:</strong><ul>
+<li>Consultar pedidos e acompanhar o status.</li>
+<li>Cadastrar produtos e editar nome, preço, categoria, descrição e foto.</li>
+<li>Ativar ou ocultar produtos do cardápio.</li>
+<li>Excluir produtos, sempre com confirmação.</li>
+<li>Atualizar nome, WhatsApp e endereço da loja.</li>
+</ul></div>
+<p class="muted">Ações reais e dados de pedidos são restritos à conta autorizada do responsável pela loja. O acesso discreto ao painel não substitui essa proteção.</p>
+<div class="actions"><button id="showAdminLogin" type="button">Acesso do responsável</button></div>
+</section>
 <section id="dashboard" class="hidden">
 <section id="aiAssistant" class="panel">
 <h2>Assistente administrativo</h2>
@@ -54,11 +67,12 @@ function message(id,text){$(id).textContent=text;$(id).classList.remove("hidden"
 function clearForm(){$("productForm").reset();$("productId").value="";$("description").value="Uma opção deliciosa do cardápio Janjão Burguer.";$("sortOrder").value="0";$("saveProduct").textContent="Salvar produto"}
 async function verifySession(){
  const {data:{session}}=await db.auth.getSession();
- if(!session){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");return}
+ if(!session){$("login").classList.add("hidden");$("publicAssistant").classList.remove("hidden");$("dashboard").classList.add("hidden");return}
  const {data:allowed,error}=await db.rpc("is_janjao_admin");
  if(error||allowed!==true){await db.auth.signOut();message("loginStatus","Este e-mail não está autorizado para administrar a loja.");return}
  $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");await Promise.all([loadOrders(),loadProducts(),loadSettings()]);
 }
+$("showAdminLogin").addEventListener("click",()=>{$("publicAssistant").classList.add("hidden");$("login").classList.remove("hidden")});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("email").value.trim().toLowerCase();const password=$("password").value;const {error}=await db.auth.signInWithPassword({email,password});if(error)message("loginStatus","Não foi possível entrar. Confira o e-mail e a senha.");});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("email").value.trim().toLowerCase();if(!email){message("loginStatus","Digite seu e-mail para receber o link de recuperação.");$("email").focus();return}const button=$("forgotPassword");button.disabled=true;button.textContent="Enviando...";try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://igorbiel1803-alt.github.io/Janjao_burguer/admin.html"});if(error)message("loginStatus","Falha ao solicitar recuperação: "+error.message);else message("loginStatus","Solicitação aceita pelo serviço. Se o e-mail estiver cadastrado e o envio SMTP estiver ativo, o link chegará à caixa de entrada ou spam.");}catch(error){message("loginStatus","Erro de conexão ao solicitar recuperação. Verifique a internet e tente novamente.");}finally{button.disabled=false;button.textContent="Esqueci minha senha";}});
 db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){$("login").classList.add("hidden");$("dashboard").classList.add("hidden");$("passwordRecovery").classList.remove("hidden");return}if(event==="SIGNED_IN")$("passwordRecovery").classList.add("hidden");setTimeout(verifySession,0)});
