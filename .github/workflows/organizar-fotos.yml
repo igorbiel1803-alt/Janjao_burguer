@@ -1,0 +1,38 @@
+name: Organizar fotos
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/organizar-fotos.yml'
+      - 'janjao-fotos.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair imagens
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          root = pathlib.Path('images')
+          root.mkdir(exist_ok=True)
+          with zipfile.ZipFile('janjao-fotos.zip') as z:
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  if item.is_dir() or p.suffix.lower() not in ('.jpg','.jpeg','.png','.webp','.gif') or '..' in p.parts:
+                      continue
+                  with z.open(item) as src, (root / p.name).open('wb') as dst:
+                      shutil.copyfileobj(src,dst)
+          PY
+      - name: Salvar imagens
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if ! git diff --cached --quiet; then
+            git commit -m "Organizar fotos do cardapio"
+            git push
+          fi
