@@ -108,8 +108,18 @@ html,body{min-width:1100px}
 header{backdrop-filter:none!important}
 .product-visual{overflow:hidden;background:#e9d6b8!important}
 .product-visual img{display:block;width:100%;height:100%;object-fit:cover}
+</style><style>
+#intro-jan{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:quickIntro 1.6s ease forwards}
+#intro-jan .intro-lockup{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(12px);animation:quickLogo .55s ease both}
+#intro-jan .intro-mark{width:210px;aspect-ratio:160/220;background:url('images/combo-familia.jpg') 6% 3% / 421.25% 306.36% no-repeat;clip-path:ellipse(50% 50% at 50% 50%)}
+#intro-jan .intro-name{display:flex;align-items:center;gap:10px;color:#f5b82e;font:900 32px/1 system-ui,sans-serif;letter-spacing:-1px}
+#intro-jan .intro-name svg{width:32px;height:32px}
+@keyframes quickIntro{0%,72%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes quickLogo{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(12px) scale(1)}}
+@media(prefers-reduced-motion:reduce){#intro-jan{display:none}}
 </style></head>
 <body>
+<div id="intro-jan" aria-hidden="true"><div class="intro-lockup"><div class="intro-mark"></div><div class="intro-name">Janjão <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 7 0 0 1 18 0H3zm0 4 3-2 4 2 4-2 4 2 3-2M3 17h18v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/></svg></div></div></div>
 
   
   <header><nav class="nav" aria-label="Navegação principal"><a class="brand" href="#inicio">JANJÃO <span>HAMBÚRGUER</span></a><div class="navlinks"><a href="admin.html">Painel do administrador</a><a href="#hamburgueres">Hambúrgueres</a><a href="#acompanhamentos">Acompanhamentos</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a></div><button class="cart-trigger" id="openCart"> Carrinho <span id="cartCount">0</span></button></nav></header>
