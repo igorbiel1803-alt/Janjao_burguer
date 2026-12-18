@@ -69,7 +69,7 @@
     let all=[];
     function renderCatalog(){
       document.getElementById("burgerGrid").innerHTML=burgers.map(x=>productCard(x)).join("");
-      document.getElementById("comboGrid").innerHTML=combos.map(x=>productCard([...x,""])).join("");
+      document.getElementById("comboGrid").innerHTML=combos.map(x=>productCard(x)).join("");
       document.getElementById("drinkGrid").innerHTML=drinks.map(([n,p])=>'<div class="drink"><span>'+safeText(n)+'</span><span>'+money(p)+'</span><button class="add" data-add="'+safeText(n)+'">+</button></div>').join("");
       all=[...burgers,...combos.map(x=>[...x,null]),...drinks.map(x=>[...x,null])];
     }
@@ -79,7 +79,7 @@
         if(!response.ok)throw new Error("Catálogo remoto indisponível");
         const rows=await response.json();
         burgers=rows.filter(p=>p.category==="burger").map(p=>[p.name,Number(p.price),p.image_url,p.description]);
-        combos=rows.filter(p=>p.category==="combo").map(p=>[p.name,Number(p.price),p.emoji||"",p.image_url,p.description]);
+        combos=rows.filter(p=>p.category==="combo").map(p=>[p.name,Number(p.price),p.image_url,p.description]);
         drinks=rows.filter(p=>p.category==="drink").map(p=>[p.name,Number(p.price)]);
       }catch(error){console.warn("Usando cardápio de reserva:",error)}
       renderCatalog();
