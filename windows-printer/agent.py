@@ -12,8 +12,8 @@ SUPABASE_PUBLISHABLE_KEY = "sb_publishable_m9X_iP5BopnMH1JaJWuLZQ_gxK-QZVV"
 TOKEN = os.environ.get("JANJAO_PRINTER_TOKEN", "")
 PRINTER = os.environ.get("JANJAO_PRINTER_NAME", "ELGIN i8")
 POLL_SECONDS = 5
-# Bobina de 80 mm: fonte ESC/POS A, aproximadamente 48 colunas.
 WIDTH = 48
+CUT_COMMAND = b"\x1d\x56\x00"  # ESC/POS: corte total
 
 if not TOKEN:
     raise SystemExit("Configure a variável JANJAO_PRINTER_TOKEN antes de iniciar.")
@@ -47,7 +47,6 @@ def item_lines(item):
     return rows
 
 def customer_receipt_bytes(order):
-    """Via do cliente: identificação, contato, itens e total."""
     ESC = b"\x1b"
     out = bytearray()
     out += ESC + b"@" + ESC + b"t" + b"\x02"
@@ -75,11 +74,10 @@ def customer_receipt_bytes(order):
     if order.get("notes"):
         out += ("\r\n".join(wrap("OBS: ", order["notes"])) + "\r\n").encode("cp850", "replace")
     out += rule + b"Obrigado pela preferencia!\r\n\r\n\r\n"
+    out += CUT_COMMAND
     return bytes(out)
 
-
 def kitchen_ticket_bytes(order):
-    """Via da cozinha: itens e observações, sem telefone, endereço ou valores."""
     ESC = b"\x1b"
     out = bytearray()
     out += ESC + b"@" + ESC + b"t" + b"\x02"
@@ -101,6 +99,7 @@ def kitchen_ticket_bytes(order):
         out += rule + ESC + b"E" + b"\x01" + b"OBSERVACOES\r\n" + ESC + b"E" + b"\x00"
         out += ("\r\n".join(wrap(" ", order["notes"])) + "\r\n").encode("cp850", "replace")
     out += rule + b"\r\n\r\n"
+    out += CUT_COMMAND
     return bytes(out)
 
 def print_raw(data):
@@ -140,6 +139,7 @@ def print_raw(data):
 def main():
     print("Agente Janjao iniciado. Impressora: " + PRINTER, flush=True)
     print("Formato do comprovante: bobina 80 mm.", flush=True)
+    print("Corte automático ativado.", flush=True)
     print("Conectando ao sistema de pedidos...", flush=True)
     connected = False
     while True:
