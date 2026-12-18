@@ -85,9 +85,17 @@ html,body{min-width:1100px}
 .hero-inner>div:first-child{animation:janEntry .65s .08s ease-out both}
 .hero-art{animation:janEntry .8s .16s ease-out both}
 @media(prefers-reduced-motion:reduce){.nav,.hero-inner>div:first-child,.hero-art{animation:none}}
+
+#intro-jan{position:fixed;inset:0;background:#000;z-index:99999;display:grid;place-items:center;pointer-events:none;animation:janIntroOut 2.6s ease forwards}
+#intro-jan .intro-logo{font:1000 clamp(36px,7vw,100px)/1.1 system-ui,sans-serif;color:#f6ebd4;letter-spacing:-.06em;text-align:center;animation:janLogoIn 1s ease both}
+#intro-jan .intro-logo span{display:block;color:#ed751c;font-size:.48em;letter-spacing:.12em}
+@keyframes janLogoIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes janIntroOut{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro-jan{display:none}}
 </style>
 </head>
 <body>
+<div id="intro-jan" aria-hidden="true"><div class="intro-logo">JANJÃO<span>HAMBÚRGUER</span></div></div>
   
   <header><nav class="nav" aria-label="Navegação principal"><a class="brand" href="#inicio">JANJÃO <span>HAMBÚRGUER</span></a><div class="navlinks"><a href="admin.html">Painel do administrador</a><a href="#hamburgueres">Hambúrgueres</a><a href="#acompanhamentos">Acompanhamentos</a><a href="#localizacao">Localização</a><a href="#contato">Contato</a></div><button class="cart-trigger" id="openCart"> Carrinho <span id="cartCount">0</span></button></nav></header>
   <main>
