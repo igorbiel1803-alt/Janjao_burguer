@@ -73,8 +73,8 @@ def customer_receipt_bytes(order):
     out += ESC + b"E" + b"\x00"
     if order.get("notes"):
         out += ("\r\n".join(wrap("OBS: ", order["notes"])) + "\r\n").encode("cp850", "replace")
-    out += rule + b"Obrigado pela preferencia!\r\n" + (b"\n" * 6)
-    out += CUT_COMMAND
+    out += rule + b"Obrigado pela preferencia!\r\n"
+    out += FEED_BEFORE_CUT + CUT_COMMAND
     return bytes(out)
 
 def kitchen_ticket_bytes(order):
@@ -98,8 +98,8 @@ def kitchen_ticket_bytes(order):
     if order.get("notes"):
         out += rule + ESC + b"E" + b"\x01" + b"OBSERVACOES\r\n" + ESC + b"E" + b"\x00"
         out += ("\r\n".join(wrap(" ", order["notes"])) + "\r\n").encode("cp850", "replace")
-    out += rule + b"\r\n\r\n"
-    out += CUT_COMMAND
+    out += rule + b"\r\n"
+    out += FEED_BEFORE_CUT + CUT_COMMAND
     return bytes(out)
 
 def print_raw(data):
