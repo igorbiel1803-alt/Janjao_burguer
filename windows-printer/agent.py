@@ -73,7 +73,7 @@ def customer_receipt_bytes(order):
     out += ESC + b"E" + b"\x00"
     if order.get("notes"):
         out += ("\r\n".join(wrap("OBS: ", order["notes"])) + "\r\n").encode("cp850", "replace")
-    out += rule + b"Obrigado pela preferencia!\r\n\r\n\r\n"
+    out += rule + b"Obrigado pela preferencia!\r\n" + (b"\n" * 6)
     out += CUT_COMMAND
     return bytes(out)
 
