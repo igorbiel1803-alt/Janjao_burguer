@@ -13,7 +13,7 @@ TOKEN = os.environ.get("JANJAO_PRINTER_TOKEN", "")
 PRINTER = os.environ.get("JANJAO_PRINTER_NAME", "ELGIN i8")
 POLL_SECONDS = 5
 WIDTH = 48
-CUT_COMMAND = b"\x1d\x56\x00"  # ESC/POS: corte total
+CUT_COMMAND = b"\x1d\x56\x00"  # ESC/POS: corte total\nFEED_BEFORE_CUT = b"\n" * 12  # avanca mais papel antes do corte
 
 if not TOKEN:
     raise SystemExit("Configure a variável JANJAO_PRINTER_TOKEN antes de iniciar.")
