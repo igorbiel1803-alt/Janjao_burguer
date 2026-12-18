@@ -12,6 +12,19 @@
 <section id="passwordRecovery" class="panel hidden"><h2>Cadastrar nova senha</h2><p class="muted">Defina uma senha para sua conta administrativa.</p><form id="passwordRecoveryForm"><label>Nova senha<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><div class="actions"><button type="submit">Salvar senha</button></div></form><p id="passwordRecoveryStatus" class="status hidden" role="status"></p></section>
 <section id="login" class="panel"><h2>Acesso do administrador</h2><p class="muted">Entre com o e-mail autorizado e a senha cadastrada para sua conta.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required value=""></label><label style="margin-top:12px">Senha<input id="password" type="password" autocomplete="current-password" required></label><div class="actions"><button type="submit">Entrar</button><button id="forgotPassword" class="secondary" type="button">Esqueci minha senha</button></div></form><p id="loginStatus" class="status hidden" role="status"></p></section>
 <section id="dashboard" class="hidden">
+<section id="aiAssistant" class="panel">
+<h2>Assistente administrativo</h2>
+<p class="muted">Use comandos para cadastrar, consultar, alterar preços, ativar, ocultar ou excluir produtos. As ações importantes pedem confirmação.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" class="secondary ai-example" data-command="Adicionar produto X-Bacon por 25 reais">Adicionar produto</button>
+<button type="button" class="secondary ai-example" data-command="Mudar o preço do X-Bacon para 27 reais">Alterar preço</button>
+<button type="button" class="secondary ai-example" data-command="Ocultar o X-Bacon">Ocultar produto</button>
+<button type="button" class="secondary ai-example" data-command="Mostrar produtos">Listar produtos</button>
+</div>
+<form id="aiForm"><label for="aiCommand">O que você quer fazer?</label><input id="aiCommand" autocomplete="off" placeholder="Ex.: Mudar o preço do X-Bacon para 27 reais" required><div class="actions"><button id="aiSend" type="submit">Executar comando</button></div></form>
+<div id="aiStatus" class="status" role="status" aria-live="polite">Assistente pronto. Escolha um exemplo ou escreva um comando.</div>
+<p class="muted" style="font-size:.82rem">Ações de exclusão exigem confirmação. Pedidos não são apagados pelo assistente. Para fotos, categorias, descrições e dados da loja, use os formulários existentes.</p>
+</section>
 <div class="panel">
 <div class="top-actions" style="justify-content:space-between"><div><h2>Pedidos recebidos</h2><div class="muted">Consulte os pedidos e atualize o andamento da impressão.</div></div><button id="refreshOrders" class="secondary" type="button">Atualizar pedidos</button></div>
 <div class="tablewrap" style="overflow:auto;margin-top:14px"><table style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th style="text-align:left;padding:10px">Pedido / data</th><th style="text-align:left;padding:10px">Cliente</th><th style="text-align:left;padding:10px">Itens</th><th style="text-align:left;padding:10px">Total</th><th style="text-align:left;padding:10px">Status</th></tr></thead><tbody id="ordersList"><tr><td colspan="5">Carregando pedidos…</td></tr></tbody></table></div>
@@ -73,6 +86,55 @@ $("ordersList").addEventListener("change",async e=>{
 });
 $("refreshOrders").addEventListener("click",loadOrders);
 async function loadProducts(){const {data,error}=await db.from("products").select("*").order("category").order("sort_order");if(error){message("productStatus","Erro ao carregar produtos: "+error.message);return}$("products").innerHTML=data.map(p=>'<div class="product"><div><strong>'+esc(p.name)+'</strong> — '+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'<small>'+({burger:"Hambúrguer",combo:"Combo",drink:"Bebida"}[p.category])+' · '+(p.active?"Ativo":"Oculto")+(p.image_url?" · Foto cadastrada":"")+'</small></div><div class="actions"><button class="secondary" data-edit="'+p.id+'">Editar</button><button class="secondary" data-toggle="'+p.id+'">'+(p.active?"Ocultar":"Ativar")+'</button><button class="danger" data-delete="'+p.id+'">Excluir</button></div></div>').join("")}
+
+function aiReply(t){$("aiStatus").textContent=t}
+function aiPrice(s){const m=s.match(/(?:r\\$\\s*)?(\\d+(?:[.,]\\d{1,2})?)/i);return m?Number(m[1].replace(",",".")):NaN}
+function aiName(s){return s.replace(/^(?:adicionar|cadastrar|criar|incluir)\\s+(?:o\\s+|a\\s+)?(?:produto\\s+)?/i,"").replace(/\\s+(?:por|a|no valor de)\\s+r?\\$?\\s*\\d+(?:[.,]\\d{1,2})?.*$/i,"").replace(/^(?:mudar|alterar|atualizar|editar|aumentar|diminuir)\\s+(?:o\\s+)?(?:preço|valor)\\s+(?:do|da)\\s+/i,"").replace(/^(?:ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\\s+(?:o\\s+|a\\s+)?/i,"").replace(/[“”"]/g,"").trim()}
+async function runAiCommand(raw){
+ const s=raw.trim(),low=s.toLocaleLowerCase("pt-BR");
+ if(/^(mostrar|listar|ver)\\s+(?:todos\\s+)?produtos/.test(low)){
+  const {data,error}=await db.from("products").select("name,price,active").order("name");
+  if(error){aiReply("Erro ao consultar: "+error.message);return}
+  aiReply(data.map(p=>p.name+" — "+Number(p.price).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+" — "+(p.active?"Ativo":"Oculto")).join("\\n")||"Nenhum produto cadastrado.");return;
+ }
+ if(/^(adicionar|cadastrar|criar|incluir)\\s+/.test(low)){
+  const price=aiPrice(s),name=aiName(s);
+  if(!name||!Number.isFinite(price)||price<0){aiReply("Use: Adicionar produto X-Bacon por 25 reais.");return}
+  if(!confirm('Cadastrar "'+name+'" por '+price.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+"?")){aiReply("Cadastro cancelado.");return}
+  const {error}=await db.from("products").insert({name,category:"burger",price,emoji:"🍔",description:"Uma opção deliciosa do cardápio Janjão Burguer.",active:true,sort_order:0});
+  if(error){aiReply("Não foi possível cadastrar: "+error.message);return}
+  await loadProducts();aiReply('Produto "'+name+'" cadastrado. Confira a categoria, descrição e foto no formulário.');return;
+ }
+ const m=low.match(/^(mudar|alterar|atualizar|editar|aumentar|diminuir|ocultar|esconder|ativar|mostrar|excluir|apagar|remover)\\b/);
+ if(m){
+  const name=aiName(s);if(!name){aiReply("Informe o nome do produto.");return}
+  const {data,error}=await db.from("products").select("*").ilike("name","%"+name+"%");
+  if(error){aiReply("Erro ao localizar: "+error.message);return}
+  if(!data?.length){aiReply('Não encontrei "'+name+'".');return}
+  if(data.length>1){aiReply("Encontrei vários produtos: "+data.map(p=>p.name).join(", ")+". Seja mais específico.");return}
+  const p=data[0],verb=m[1];let patch;
+  if(["mudar","alterar","atualizar","editar","aumentar","diminuir"].includes(verb)){
+   if(!/preço|valor/.test(low)){aiReply("Por comando, a edição disponível é de preço. Use os formulários para foto, categoria e descrição.");return}
+   const price=aiPrice(s);if(!Number.isFinite(price)||price<0){aiReply("Informe o novo preço. Ex.: Mudar o preço do X-Bacon para 27 reais.");return}
+   patch={price,updated_at:new Date().toISOString()};
+  }else if(["ocultar","esconder"].includes(verb))patch={active:false,updated_at:new Date().toISOString()};
+  else if(["ativar","mostrar"].includes(verb))patch={active:true,updated_at:new Date().toISOString()};
+  else if(["excluir","apagar","remover"].includes(verb)){
+   if(!confirm('Confirma EXCLUIR definitivamente "'+p.name+'"?')){aiReply("Exclusão cancelada.");return}
+   const {error:e}=await db.from("products").delete().eq("id",p.id);
+   if(e){aiReply("Falha ao excluir: "+e.message);return}
+   await loadProducts();aiReply('Produto "'+p.name+'" excluído.');return;
+  }
+  if(!confirm('Confirmar alteração em "'+p.name+'"?')){aiReply("Alteração cancelada.");return}
+  const {error:e}=await db.from("products").update(patch).eq("id",p.id);
+  if(e){aiReply("Falha ao atualizar: "+e.message);return}
+  await loadProducts();aiReply('Produto "'+p.name+'" atualizado.');return;
+ }
+ if(/pedido|pedidos/.test(low)){aiReply("Consulte os pedidos na tabela acima e altere o status diretamente. O assistente não apaga pedidos.");return}
+ aiReply("Comando não reconhecido. Tente adicionar, listar, mudar preço, ocultar, ativar ou excluir um produto.");
+}
+$("aiForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("aiSend");b.disabled=true;b.textContent="Processando...";try{await runAiCommand($("aiCommand").value)}catch(err){aiReply("Erro ao executar: "+(err?.message||"tente novamente."))}finally{b.disabled=false;b.textContent="Executar comando"}});
+document.querySelectorAll(".ai-example").forEach(b=>b.addEventListener("click",()=>{$("aiCommand").value=b.dataset.command;$("aiCommand").focus()}));
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("products").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.edit||b.dataset.toggle||b.dataset.delete;if(!id)return;
  if(b.dataset.edit){const {data:p}=await db.from("products").select("*").eq("id",id).single();if(!p)return;$("productId").value=p.id;$("name").value=p.name;$("category").value=p.category;$("price").value=p.price;$("imageUrl").value=p.image_url||"";$("sortOrder").value=p.sort_order;$("description").value=p.description;$("saveProduct").textContent="Atualizar produto";window.scrollTo({top:0,behavior:"smooth"});return}
