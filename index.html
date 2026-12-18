@@ -58,11 +58,14 @@
     let burgers=[["Janjão Supremo",38],["Janjão Bacon",25],["Janjão Frango",23],["Misto Quente",17],["Janjão Calabresa",25],["Janjão Egg",25]];
     let combos=[["Combo Clássico",30],["Combo Salada",35],["Combo Frango",32],["Combo Calabresa",33],["Combo Bacon",33],["Combo Egg",34]];
     let drinks=[["Coca lata",6],["Fanta lata",6],["Guaraná lata",6],["Refrigerante 1L",11],["Refrigerante 2L",16]];
+    const photoFiles={"Janjão Supremo":"janjao-supremo","Janjão Bacon":"janjao-bacon","Janjão Frango":"janjao-frango","Misto Quente":"hamburguer-brioche","Janjão Calabresa":"janjao-calabresa","Janjão Egg":"janjao-egg","Combo Clássico":"combo-25058","Combo Salada":"combo-25059","Combo Frango":"combo-25060","Combo Calabresa":"combo-25061","Combo Bacon":"combo-25061","Combo Egg":"combo-25058","Coca lata":"coca-lata","Fanta lata":"fanta-lata","Guaraná lata":"guarana-lata","Refrigerante 1L":"guarana-garrafa","Refrigerante 2L":"coca-garrafa"};
+    const photoFor=name=>{const key=Object.keys(photoFiles).find(k=>k.toLowerCase()===String(name).toLowerCase());return key?"images/"+photoFiles[key]+".jpg":null};
     let cart=[];
     let storeWhatsApp="559484108493";
     const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
     function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     function productCard([name,price,imageUrl=null,description=null]){
+      imageUrl=photoFor(name)||imageUrl;
       const visual=imageUrl?'<img src="'+safeText(imageUrl)+'" alt="'+safeText(name)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover">':'<span class="photo-placeholder" aria-hidden="true"></span>';
       return '<article class="product"><div class="product-visual">'+visual+'</div><div class="product-body"><h3>'+safeText(name)+'</h3><p>'+safeText(description||"Uma opção deliciosa do cardápio Janjão Burguer.")+'</p><div class="product-foot"><span class="price">'+money(price)+'</span><button class="add" data-add="'+safeText(name)+'">Adicionar</button></div></div></article>';
     }
@@ -71,7 +74,7 @@
       document.getElementById("burgerGrid").innerHTML=burgers.slice(0,3).map(x=>productCard(x)).join("");
       document.getElementById("burgerGridExtra").innerHTML=burgers.slice(3).map(x=>productCard(x)).join("");
       document.getElementById("comboGrid").innerHTML=combos.map(x=>productCard(x)).join("");
-      document.getElementById("drinkGrid").innerHTML=drinks.map(([n,p])=>'<div class="drink"><span>'+safeText(n)+'</span><span>'+money(p)+'</span><button class="add" data-add="'+safeText(n)+'">+</button></div>').join("");
+      document.getElementById("drinkGrid").innerHTML=drinks.map(([n,p])=>'<div class="drink"><img alt="" style="width:48px;height:64px;object-fit:contain" src="'+safeText(photoFor(n)||"")+'"><span>'+safeText(n)+'</span><span>'+money(p)+'</span><button class="add" data-add="'+safeText(n)+'">+</button></div>').join("");
       all=[...burgers,...combos.map(x=>[...x,null]),...drinks.map(x=>[...x,null])];
     }
     async function loadCatalog(){
