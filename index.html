@@ -23,6 +23,23 @@
 .offer{background:var(--blue);padding:95px 8vw;display:grid;grid-template-columns:1fr .8fr;gap:8vw;align-items:center}.offer h2{max-width:650px}.offer-copy{font-size:14px;line-height:1.75;max-width:500px}.offer-card{background:var(--paper);border:1px solid var(--ink);padding:30px;box-shadow:9px 9px 0 var(--ink);transform:rotate(1deg)}.offer-card .eyebrow{color:var(--orange)}.price{font:800 clamp(55px,7vw,82px)/1 var(--display);letter-spacing:-.1em;margin:18px 0 6px}.price small{font:11px var(--mono);letter-spacing:0}.offer-card p{font-size:12px;color:var(--muted);line-height:1.6}.offer-card .cta{width:100%;justify-content:space-between;margin-top:14px}
 .notice{background:#d9d4c9;padding:75px 8vw;display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw}.notice h2{font-size:clamp(32px,4vw,52px)}.notice-copy{font-size:13px;line-height:1.8;color:#55544d;max-width:720px}.notice-copy strong{color:var(--ink)}.notice-copy p{margin:0 0 14px}
 .footer{background:var(--ink);color:var(--white);padding:28px 4.8vw;display:flex;justify-content:space-between;gap:20px;align-items:center;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.footer span:last-child{color:#aaa99f}
+
+/* React Bits-inspired details, adapted to the site's plain HTML/CSS build */
+.art-frame{background:radial-gradient(ellipse at 72% 22%,rgba(240,90,40,.24),transparent 34%),linear-gradient(145deg,#d8d4ca,#bcb9af 58%,#d2cec4)}
+.art-frame:after{content:"";position:absolute;inset:-30% -10%;pointer-events:none;opacity:.42;background:repeating-radial-gradient(ellipse at 48% 58%,transparent 0 18px,rgba(245,242,234,.42) 19px 20px,transparent 21px 38px);transform:rotate(-18deg);animation:waveDrift 18s ease-in-out infinite alternate}
+@keyframes waveDrift{to{transform:rotate(-11deg) translate3d(2%, -1%, 0)}}
+.hero-copy h1{animation:headingFocus 1.05s cubic-bezier(.2,.75,.25,1) both}
+@keyframes headingFocus{from{opacity:0;filter:blur(12px);transform:translateY(18px)}to{opacity:1;filter:blur(0);transform:none}}
+.tool{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;transition:background .25s,transform .18s ease-out}
+.tool:before,.lesson:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--px,50%) var(--py,50%),rgba(240,90,40,.16),transparent 72%);z-index:-1}
+.tool:hover:before,.lesson:hover:before{opacity:1}
+.tool>*{transform:translateZ(12px)}
+.lesson{position:relative;isolation:isolate;overflow:hidden}
+.lesson:before{background:radial-gradient(240px circle at var(--px,50%) var(--py,50%),rgba(183,201,255,.16),transparent 72%)}
+.lesson>*{position:relative}
+.art-frame,.tool,.lesson{will-change:transform}
+@media(hover:none){.tool{transform:none!important}}
+
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:75px 7vw 45px}.hero:after{right:0;bottom:27%}.art{min-height:440px;margin-top:10px}.art-frame{inset:4% 9% 8% 4%}.side-note{right:2%}.section-top,.manifesto,.program-grid,.offer,.notice{grid-template-columns:1fr;display:grid}.section-top{gap:12px}.section-note{padding:0}.manifesto{gap:25px}.program-grid{gap:30px}.program-aside strong{font-size:40px}.offer{gap:35px}.offer-card{max-width:480px}.section{padding:85px 7vw}}
 @media(max-width:560px){.top{height:58px;padding:0 6vw}.top-meta{display:none}.wordmark{font-size:14px}.top-link{font-size:9px}.hero{padding:65px 6vw 35px;gap:0}h1{font-size:clamp(63px,17vw,90px);margin:25px 0}.intro{font-size:14px}.art{min-height:350px}.art-frame{inset:3% 7% 9% 2%}.portrait-shape{width:65%;left:19%}.art-stamp{right:0;padding:12px 14px}.art-stamp b{font-size:19px}.side-note{font-size:7px}.section{padding:72px 6vw}.section-top{margin-bottom:35px}h2{font-size:clamp(40px,12vw,58px)}.manifesto{padding:72px 6vw}.manifesto-copy{font-size:17px}.lesson{grid-template-columns:32px 1fr 18px;gap:12px;padding:20px 0}.lesson h3{font-size:16px}.tool-grid{grid-template-columns:1fr 1fr}.tool{min-height:180px;padding:17px}.tool h3{font-size:19px}.offer{padding:72px 6vw}.offer-card{padding:23px}.notice{padding:65px 6vw}.footer{padding:25px 6vw;align-items:flex-start;flex-direction:column;line-height:1.7}}
@@ -91,6 +108,26 @@
 <script>
 const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.tool,.lesson').forEach(card=>{
+  card.addEventListener('pointermove',event=>{
+    const r=card.getBoundingClientRect();
+    const x=event.clientX-r.left, y=event.clientY-r.top;
+    card.style.setProperty('--px',x+'px');
+    card.style.setProperty('--py',y+'px');
+    if(card.classList.contains('tool') && event.pointerType==='mouse'){
+      const rx=((y/r.height)-.5)*-2.2;
+      const ry=((x/r.width)-.5)*2.2;
+      card.style.transform='perspective(850px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)';
+    }
+  });
+  card.addEventListener('pointerleave',()=>{
+    card.style.transform='';
+    card.style.removeProperty('--px');
+    card.style.removeProperty('--py');
+  });
+});
+
 </script>
 </body>
 </html>
