@@ -22,13 +22,43 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#817e76;font-size:1
 @media(max-width:800px){.topnav a:not(.nav-cta){display:none}.hero .wrap{grid-template-columns:1fr;gap:0;padding-top:65px;padding-bottom:35px}.hero-copy{max-width:620px}.visual{min-height:390px;margin-top:10px}.orb{width:290px;height:290px}.orbit{width:380px}.core{width:205px;height:235px}.fc1{right:4%}.fc2{left:3%}.section{padding:75px 0}.section-head{display:block}.section-head p{margin-top:18px}.outcome-grid{grid-template-columns:1fr;gap:25px}.method-grid{grid-template-columns:1fr}.offer-card{padding:35px 22px}}
 @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 32px))}.top .wrap{height:64px}.brand{font-size:13px}.nav-cta{padding:10px 12px;font-size:11px}.hero h1{font-size:51px}.hero-lead{font-size:14px}.visual{min-height:340px}.orb{width:245px;height:245px}.orbit{width:320px;height:150px}.orbit.two{height:210px}.core{width:180px;height:215px;padding:17px}.core h3{font-size:24px}.fc1{top:28px}.fc2{bottom:28px}.fc3{bottom:0;right:0}.ticker .wrap{justify-content:flex-start;gap:12px 20px}.modules{grid-template-columns:1fr}.module{min-height:220px}.section-head h2{font-size:39px}.outcome h2{font-size:43px}.price strong{font-size:62px}.foot{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+
+/* Camada visual inspirada em Aurora, Split Text e Motion — leve e sem WebGL. */
+.hero{isolation:isolate;--px:72%;--py:42%}
+.hero:after{content:"";position:absolute;z-index:-1;inset:-18%;pointer-events:none;opacity:.72;
+ background:radial-gradient(ellipse 34% 28% at var(--px) var(--py),#ff78384a,transparent 72%),
+ radial-gradient(ellipse 28% 38% at 72% 26%,#e9a34b25,transparent 75%),
+ radial-gradient(ellipse 35% 30% at 55% 82%,#a83c2922,transparent 75%);
+ filter:blur(34px);animation:aurora-drift 13s ease-in-out infinite alternate;will-change:transform}
+@keyframes aurora-drift{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}100%{transform:translate3d(2%,1.5%,0) scale(1.07)}}
+.split-title .word{display:inline-block;opacity:0;transform:translateY(24px) rotateX(-22deg);animation:word-in .72s cubic-bezier(.2,.75,.2,1) forwards}
+.split-title .word:nth-child(1){animation-delay:.08s}.split-title .word:nth-child(2){animation-delay:.16s}
+.split-title .word:nth-child(3){animation-delay:.24s}.split-title .word:nth-child(4){animation-delay:.32s}
+.split-title .word:nth-child(5){animation-delay:.4s}
+.split-title .accent-word{color:var(--orange)}
+@keyframes word-in{to{opacity:1;transform:translateY(0) rotateX(0)}}
+.core.interactive-card{background:linear-gradient(145deg,#383027 0%,#1b1916 48%,#11110f 100%);border-color:#ffb17a88;
+ box-shadow:0 30px 85px #0009,inset 0 1px 0 #ffffff30;overflow:hidden}
+.core.interactive-card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(circle at var(--glare-x,50%) var(--glare-y,30%),#ffffff38,transparent 38%);
+ opacity:.85;mix-blend-mode:screen}
+.core-icon{background:linear-gradient(145deg,#ffc17a,var(--orange));color:#21130d}
+.float-card{backdrop-filter:blur(12px);animation:float-soft 5s ease-in-out infinite}
+.fc2{animation-delay:-2.4s}.fc3{animation-delay:-1.2s}
+@keyframes float-soft{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.module,.method,.offer-card{transform:translateZ(0);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.module:hover,.method:hover{box-shadow:0 18px 45px #0003}
+.reveal{transform:translateY(25px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:560px){.hero:after{filter:blur(24px);opacity:.5}.float-card{animation:none}.split-title .word{animation-duration:.5s}}
+@media(prefers-reduced-motion:reduce){.hero:after,.split-title .word,.float-card{animation:none!important}.split-title .word{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#inicio"><span class="brand-mark">✳</span><span>CRIADOR <b>360°</b></span></a><nav class="topnav"><a href="#metodo">O método</a><a href="#conteudo">Conteúdo</a><a href="#duvidas">Dúvidas</a><a class="nav-cta" href="#oferta">Ver oferta <span>↗</span></a></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap">
-<div class="hero-copy"><div class="mono">GUIA PRÁTICO · NÍVEL INICIANTE</div><h1>Sua ideia pode virar <span>conteúdo.</span></h1><p class="hero-lead">Um caminho direto para aprender a usar inteligência artificial, criar conteúdo e organizar sua presença digital — mesmo começando do zero.</p><div class="hero-actions"><a class="btn" href="#conteudo">Explorar o conteúdo <span>↘</span></a><a class="btn-ghost" href="#oferta">Conhecer o guia <span>→</span></a></div><div class="micro">SEM PROMESSAS MÁGICAS. APRENDIZADO PRÁTICO, PASSO A PASSO.</div></div>
+<div class="hero-copy"><div class="mono">GUIA PRÁTICO · NÍVEL INICIANTE</div><h1 class="split-title"><span class="word">Sua</span> <span class="word">ideia</span> <span class="word">pode</span> <span class="word">virar</span> <span class="word accent-word">conteúdo.</span></h1><p class="hero-lead">Um caminho direto para aprender a usar inteligência artificial, criar conteúdo e organizar sua presença digital — mesmo começando do zero.</p><div class="hero-actions"><a class="btn" href="#conteudo">Explorar o conteúdo <span>↘</span></a><a class="btn-ghost" href="#oferta">Conhecer o guia <span>→</span></a></div><div class="micro">SEM PROMESSAS MÁGICAS. APRENDIZADO PRÁTICO, PASSO A PASSO.</div></div>
 <div class="visual" aria-label="Ilustração abstrata de criação digital"><div class="orb"></div><div class="orbit"></div><div class="orbit two"></div><div class="core interactive-card" role="slider" tabindex="0" aria-label="Card 3D interativo. Arraste para girar ou use as setas do teclado." aria-valuetext="Gire o card"><div class="core-top"><span>PLAYBOOK / 001</span><span>360°</span></div><div class="core-icon">✳</div><h3>IDEIA<br>EM AÇÃO.</h3><p>APRENDER · CRIAR · PUBLICAR</p><div class="core-line"></div></div><div class="float-card fc1">01 / INTELIGÊNCIA<strong>IA aplicada</strong></div><div class="float-card fc2">02 / CONTEÚDO<strong>Criação com método</strong></div><div class="float-card fc3">DIGITAL, DO SEU JEITO ↗</div><div class="drag-hint">↔ ARRASTE PARA GIRAR</div></div>
 </div></section>
 <div class="ticker"><div class="wrap"><span><b>01</b> Inteligência artificial</span><span><b>02</b> Marketing digital</span><span><b>03</b> Vídeos e redes</span><span><b>04</b> Ferramentas práticas</span></div></div>
@@ -55,11 +85,29 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#817e76;font-size:1
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+
+/* Aurora acompanha o ponteiro com movimento amortecido. */
+const heroSurface=document.querySelector('.hero');
+if(heroSurface && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let targetX=72,targetY=42,currentX=72,currentY=42,frame=0;
+ heroSurface.addEventListener('pointermove',e=>{
+  const r=heroSurface.getBoundingClientRect();
+  targetX=((e.clientX-r.left)/r.width)*100;
+  targetY=((e.clientY-r.top)/r.height)*100;
+  if(!frame) frame=requestAnimationFrame(function tick(){
+   currentX+=(targetX-currentX)*.09;currentY+=(targetY-currentY)*.09;
+   heroSurface.style.setProperty('--px',currentX+'%');heroSurface.style.setProperty('--py',currentY+'%');
+   if(Math.abs(targetX-currentX)+Math.abs(targetY-currentY)>.15)frame=requestAnimationFrame(tick);else frame=0;
+  });
+ });
+ heroSurface.addEventListener('pointerleave',()=>{targetX=72;targetY=42;});
+}
+
 // Card central 3D: arraste com mouse ou toque para girar.
 const card3d=document.querySelector('.interactive-card');
 if(card3d){
   let rotX=0,rotY=0,startX=0,startY=0,baseX=0,baseY=0,dragging=false;
-  const paint=()=>{card3d.style.transform=`perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(12px)`;card3d.style.boxShadow=`${-rotY/3}px 28px 75px #0009, inset 0 1px 0 #ffffff24`;};
+  const paint=()=>{card3d.style.setProperty('--glare-x',(50+rotY*1.5)+'%');card3d.style.setProperty('--glare-y',(35-rotX*1.5)+'%');card3d.style.transform=`perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(12px)`;card3d.style.boxShadow=`${-rotY/3}px 28px 75px #0009, inset 0 1px 0 #ffffff24`;};
   card3d.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startY=e.clientY;baseX=rotX;baseY=rotY;card3d.setPointerCapture(e.pointerId);card3d.style.transition='none';});
   card3d.addEventListener('pointermove',e=>{if(!dragging)return;rotY=Math.max(-28,Math.min(28,baseY+(e.clientX-startX)*.32));rotX=Math.max(-22,Math.min(22,baseX-(e.clientY-startY)*.28));paint();});
   const release=()=>{dragging=false;card3d.style.transition='transform .16s ease-out,box-shadow .2s ease';};
