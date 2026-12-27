@@ -173,6 +173,44 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .studio-actions a{border:0;border-bottom:1px solid var(--ink);padding-inline:0}
 @media(max-width:560px){.studio-hub{margin-top:62px;padding-top:48px}.studio-intro{grid-template-columns:1fr;gap:15px}.studio-module{padding:21px 17px}.studio-module-head{font-size:8px}.studio-prompt{font-size:10px;padding:16px}.studio-actions{gap:14px}}
 
+
+/* IA ACADEMY — ATLAS EDITORIAL / identidade visual e narrativa */
+:root{--atlas-black:#10110f;--atlas-paper:#eeeade;--atlas-orange:#ff5738;--atlas-lime:#d9ff55;--atlas-blue:#4c59ff}
+.atlas{background:var(--atlas-black);color:var(--atlas-paper);padding:clamp(76px,10vw,140px) 8vw;position:relative;overflow:hidden}
+.atlas:before{content:"IA / ATLAS";position:absolute;right:-.04em;top:-.2em;font:clamp(100px,22vw,310px)/.8 var(--display);letter-spacing:-.11em;color:rgba(255,255,255,.035);pointer-events:none}
+.atlas-head{display:grid;grid-template-columns:1fr .55fr;gap:8vw;align-items:end;margin-bottom:65px;position:relative}
+.atlas-head .eyebrow{color:var(--atlas-lime)}
+.atlas-head h2{font-size:clamp(48px,8vw,112px);max-width:900px}
+.atlas-head p{font-size:12px;line-height:1.9;color:#aaa99f;max-width:330px;margin:0 0 8px}
+.atlas-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;position:relative}
+.atlas-card{min-height:300px;position:relative;overflow:hidden;border:1px solid rgba(238,234,222,.35);padding:22px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.atlas-card:nth-child(1),.atlas-card:nth-child(4){grid-column:span 7;min-height:390px}
+.atlas-card:nth-child(2),.atlas-card:nth-child(5){grid-column:span 5}
+.atlas-card:nth-child(3),.atlas-card:nth-child(6){grid-column:span 5;min-height:330px}
+.atlas-card:nth-child(7){grid-column:span 7;min-height:330px}
+.atlas-card:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--card-bg,linear-gradient(135deg,#333,#111))}
+.atlas-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.76))}
+.atlas-card:hover{transform:translateY(-6px);border-color:var(--atlas-lime)}
+.atlas-card .atlas-no{font:10px var(--mono);letter-spacing:.14em;color:var(--atlas-lime)}
+.atlas-card h3{font:400 clamp(30px,4.5vw,62px)/.88 var(--display);letter-spacing:-.075em;text-transform:uppercase;max-width:580px;margin:0}
+.atlas-card p{font-size:11px;line-height:1.75;color:#d2d0c6;max-width:390px;margin:12px 0 0}
+.atlas-card .atlas-symbol{position:absolute;right:7%;top:12%;width:clamp(105px,18vw,220px);aspect-ratio:1;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.atlas-card .atlas-symbol:before,.atlas-card .atlas-symbol:after{content:"";position:absolute;inset:12%;border:1px solid var(--atlas-orange);border-radius:50%;transform:rotate(38deg) scaleX(.5)}
+.atlas-card .atlas-symbol:after{transform:rotate(-38deg) scaleY(.5);border-color:var(--atlas-lime)}
+.atlas-card:hover .atlas-symbol{transform:rotate(24deg) scale(1.08)}
+.atlas-card .atlas-symbol b{font:clamp(28px,5vw,58px) var(--display);letter-spacing:-.1em;color:var(--atlas-orange)}
+.atlas-card:nth-child(2) .atlas-symbol{border-radius:28%;transform:rotate(18deg)}
+.atlas-card:nth-child(3) .atlas-symbol{border-radius:0;transform:rotate(45deg) scale(.8)}
+.atlas-card:nth-child(4) .atlas-symbol{border-radius:42% 58% 64% 36%;background:rgba(255,87,56,.13)}
+.atlas-card:nth-child(5) .atlas-symbol{border-style:dashed;border-color:var(--atlas-lime)}
+.atlas-card:nth-child(6) .atlas-symbol{border-radius:12%;transform:rotate(-12deg)}
+.atlas-card:nth-child(7) .atlas-symbol{width:clamp(130px,22vw,270px);border-color:var(--atlas-orange)}
+.atlas-bottom{margin-top:28px;display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(238,234,222,.3);padding-top:17px;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#a9a79d}
+.atlas-bottom strong{color:var(--atlas-orange);font-weight:400}
+@media(max-width:760px){.atlas{padding:78px 7vw}.atlas-head{grid-template-columns:1fr;gap:18px;margin-bottom:38px}.atlas-grid{grid-template-columns:1fr 1fr;gap:9px}.atlas-card,.atlas-card:nth-child(n){grid-column:span 1;min-height:250px;padding:15px}.atlas-card:nth-child(1),.atlas-card:nth-child(4),.atlas-card:nth-child(7){grid-column:span 2;min-height:310px}.atlas-card h3{font-size:clamp(25px,7vw,42px)}.atlas-card p{font-size:10px;max-width:260px}.atlas-card .atlas-symbol{width:105px;right:5%;top:17%}.atlas-bottom{font-size:8px;flex-direction:column}}
+@media(max-width:430px){.atlas-grid{grid-template-columns:1fr}.atlas-card:nth-child(n){grid-column:span 1;min-height:245px}.atlas-card:nth-child(1),.atlas-card:nth-child(4),.atlas-card:nth-child(7){min-height:285px}.atlas-card .atlas-symbol{width:95px}.atlas-card h3{max-width:75%}}
+@media(prefers-reduced-motion:reduce){.atlas-card,.atlas-symbol{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -336,6 +374,21 @@ Liste riscos e correções recomendadas. Não declare conformidade legal definit
   </div>
 </section>
 
+
+
+<section class="atlas" id="atlas-experience">
+  <div class="atlas-head reveal"><div><div class="eyebrow">IA ACADEMY / MAPA DE EXPERIÊNCIAS</div><h2>Sete capítulos.<br>Uma nova linguagem.</h2></div><p>A Academy não é uma coleção de ferramentas soltas. É uma jornada criativa: da primeira ideia à publicação, com intenção visual, narrativa e responsabilidade.</p></div>
+  <div class="atlas-grid">
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 75% 30%,#ff6548 0,#8b291d 20%,#1b1715 66%)"><span class="atlas-no">01 / IMPACTO</span><div class="atlas-symbol"><b>01</b></div><div><h3>Primeiro,<br>o impossível.</h3><p>Uma abertura que apresenta o universo da inteligência artificial como experiência visual, não como um catálogo genérico.</p></div></article>
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 72% 28%,#b8a4ff 0,#34306a 35%,#15151b 78%)"><span class="atlas-no">02 / DESCOBERTA</span><div class="atlas-symbol"><b>02</b></div><div><h3>Entenda<br>o sistema.</h3><p>Explore conceitos, possibilidades e limites das ferramentas.</p></div></article>
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 70% 25%,#d9ff55 0,#59652b 28%,#171a13 76%)"><span class="atlas-no">03 / TRANSFORMAÇÃO</span><div class="atlas-symbol"><b>03</b></div><div><h3>Crie uma<br>presença.</h3><p>Personagens e identidades digitais consistentes.</p></div></article>
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 72% 30%,#4c59ff 0,#202b83 35%,#11121b 78%)"><span class="atlas-no">04 / CONSTRUÇÃO</span><div class="atlas-symbol"><b>04</b></div><div><h3>Da ideia<br>à cena.</h3><p>Roteiro, imagem, vídeo, câmera, luz e continuidade trabalhando juntos.</p></div></article>
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 70% 24%,#9be7d0 0,#285b53 34%,#101a18 78%)"><span class="atlas-no">05 / MOVIMENTO</span><div class="atlas-symbol"><b>05</b></div><div><h3>Inteligência<br>em ação.</h3><p>Agentes, automações e fluxos de trabalho organizados por função.</p></div></article>
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 70% 25%,#ff9d65 0,#713d32 34%,#1c1716 78%)"><span class="atlas-no">06 / ESTRATÉGIA</span><div class="atlas-symbol"><b>06</b></div><div><h3>Crie com<br>intenção.</h3><p>Prompts, linguagem de marca e conteúdo pensado para pessoas.</p></div></article>
+    <article class="atlas-card reveal" style="--card-bg:radial-gradient(circle at 75% 25%,#e9e4d7 0,#6b6a62 28%,#171817 75%)"><span class="atlas-no">07 / FORMAÇÃO</span><div class="atlas-symbol"><b>07</b></div><div><h3>Seu próximo<br>capítulo começa aqui.</h3><p>Reúna repertório, prática e responsabilidade para continuar explorando.</p></div></article>
+  </div>
+  <div class="atlas-bottom"><span>IA ACADEMY / CREATIVE INTELLIGENCE STUDIO</span><strong>IDEIA → IDENTIDADE → HISTÓRIA → EXPERIÊNCIA</strong></div>
+</section>
 
 <section class="faq" id="duvidas">
   <div class="faq-grid">
