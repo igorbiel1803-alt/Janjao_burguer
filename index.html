@@ -29,13 +29,97 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:78px 7vw 48px}.hero:after{right:7vw;top:22px}.art{min-height:460px;margin-top:12px}.art-frame{inset:4% 9% 8% 4%}.side-note{right:2%}.section-top,.manifesto,.program-grid,.notice{grid-template-columns:1fr;display:grid}.section-top{gap:12px}.section-note{padding:0}.manifesto{gap:25px}.program-grid{gap:30px}.program-aside strong{font-size:40px}.section{padding:85px 7vw}}
 @media(max-width:560px){.top{height:60px;padding:0 6vw;grid-template-columns:1fr auto}.top-meta{display:none}.wordmark{font-size:16px}.top-link{font-size:8px;padding:9px}.hero{padding:72px 6vw 36px;gap:0}h1{font-size:clamp(61px,16vw,88px);margin:25px 0}.intro{font-size:13px}.art{min-height:355px}.art-frame{inset:3% 7% 9% 2%}.art-stamp{right:0;padding:12px 14px}.art-stamp b{font-size:19px}.side-note{font-size:7px}.section{padding:72px 6vw}.section-top{margin-bottom:35px}h2{font-size:clamp(39px,11.5vw,56px)}.manifesto{padding:72px 6vw}.manifesto-copy{font-size:16px}.lesson{grid-template-columns:32px 1fr 18px;gap:12px;padding:20px 0}.lesson h3{font-size:15px}.tool-grid{grid-template-columns:1fr 1fr}.tool{min-height:180px;padding:17px}.tool h3{font-size:17px}.notice{padding:65px 6vw}.footer{padding:25px 6vw;align-items:flex-start;flex-direction:column;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* IA ACADEMY — art direction / interaction layer */
+:root{--violet:#b8a4ff;--mint:#b9f4d1;--coral:#ff715b;--paper:#f1eee5}
+html{scroll-padding-top:76px}
+body{background-color:var(--paper);background-image:radial-gradient(rgba(23,24,23,.12) .65px,transparent .65px);background-size:8px 8px}
+.top{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(241,238,229,.94)}
+.top:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--orange);transform:scaleX(var(--scroll-progress,0));transform-origin:left}
+.hero{min-height:min(850px,calc(100svh - 72px));align-items:center}
+.hero-copy{max-width:760px}
+h1{font-size:clamp(64px,9vw,132px);line-height:.79}
+.art{perspective:1100px}
+.art-frame{transform-style:preserve-3d;box-shadow:14px 14px 0 var(--ink);transition:transform .25s ease,box-shadow .25s ease}
+.art-frame svg{transform:translateZ(22px)}
+.art-index,.art-stamp{transform:translateZ(36px)}
+.orbit-line{pointer-events:none;animation:orbit 18s linear infinite}
+.orbit-line.two{animation-direction:reverse;animation-duration:25s}
+@keyframes orbit{to{rotate:360deg}}
+.marquee-track{animation-duration:48s}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.manifesto{position:relative;overflow:hidden}
+.manifesto:after{content:"IA";position:absolute;right:-.04em;bottom:-.45em;font:clamp(220px,38vw,560px)/.8 var(--display);letter-spacing:-.12em;color:rgba(241,238,229,.08);pointer-events:none}
+.manifesto>*{position:relative;z-index:1}
+.lab{background:#d8d5cb;padding:110px 8vw;border-block:1px solid var(--ink)}
+.lab-head{display:flex;justify-content:space-between;gap:36px;align-items:end;margin-bottom:44px}
+.lab-head p{max-width:330px;font-size:12px;line-height:1.8;color:#55574f}
+.lab-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:5vw;align-items:stretch}
+.lab-controls{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.lab-step{border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);text-align:left;padding:22px 10px 22px 0;display:grid;grid-template-columns:42px 1fr 20px;gap:14px;align-items:center;cursor:pointer;font-family:var(--body)}
+.lab-step .step-no{font:10px var(--mono);color:var(--orange)}
+.lab-step strong{font-size:clamp(17px,2vw,24px);letter-spacing:-.05em}
+.lab-step .arrow{font:18px var(--mono);transition:transform .2s}
+.lab-step[aria-pressed=true]{padding-left:14px;background:var(--acid)}
+.lab-step[aria-pressed=true] .arrow{transform:rotate(45deg)}
+.lab-visual{position:relative;min-height:420px;background:var(--ink);color:var(--paper);overflow:hidden;border:1px solid var(--ink);display:grid;place-items:center;isolation:isolate}
+.lab-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(241,238,229,.17) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(241,238,229,.17) 50%,transparent 50.2%);background-size:100% 100%;z-index:-1}
+.lab-orbit{position:absolute;width:65%;aspect-ratio:1;border:1px solid var(--acid);border-radius:50%;transition:transform .7s cubic-bezier(.2,.8,.2,1),border-radius .7s}
+.lab-core{width:34%;aspect-ratio:1;background:var(--orange);border:1px solid var(--paper);border-radius:48% 52% 44% 56%;box-shadow:18px 18px 0 var(--blue);transition:all .7s cubic-bezier(.2,.8,.2,1);position:relative}
+.lab-core:before,.lab-core:after{content:"";position:absolute;background:var(--ink);height:2px;width:28%;top:43%}
+.lab-core:before{left:18%;transform:rotate(-8deg)}
+.lab-core:after{right:18%;transform:rotate(8deg)}
+.lab-visual[data-mode="voice"] .lab-orbit{transform:scaleX(.55) rotate(35deg);border-radius:10%}
+.lab-visual[data-mode="voice"] .lab-core{border-radius:50% 50% 12% 12%;transform:rotate(-8deg) scale(.9);background:var(--violet)}
+.lab-visual[data-mode="scene"] .lab-orbit{transform:scaleY(.45) rotate(-25deg);border-radius:0}
+.lab-visual[data-mode="scene"] .lab-core{transform:translate(34px,-15px) rotate(18deg) scale(.78);border-radius:8%;background:var(--mint)}
+.lab-label{position:absolute;left:20px;top:18px;font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--acid)}
+.lab-coordinate{position:absolute;right:20px;bottom:18px;font:9px var(--mono);letter-spacing:.12em;color:#aaa}
+.lab-caption{padding:25px 0 0;max-width:530px}
+.lab-caption .eyebrow{color:var(--orange)}
+.lab-caption h3{font:400 clamp(26px,3vw,42px)/.95 var(--display);letter-spacing:-.07em;text-transform:uppercase;margin:12px 0}
+.lab-caption p{font-size:12px;line-height:1.8;color:#55574f;margin:0}
+.program{position:relative}
+.program:before{content:"02";position:absolute;right:5vw;top:40px;font:clamp(120px,22vw,300px)/.8 var(--display);letter-spacing:-.1em;color:rgba(241,238,229,.045);pointer-events:none}
+.lesson{transition:background .25s,padding .25s}
+.lesson:hover{background:rgba(230,255,87,.07);padding-left:12px;padding-right:12px}
+.lesson .plus{transition:transform .25s}
+.lesson:hover .plus{transform:rotate(45deg)}
+.tool-grid{border-color:#6f7069}
+.tool{min-height:225px;transition:background .25s,transform .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.tool:before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--px,50%) var(--py,50%),rgba(255,255,255,.65),transparent 70%);opacity:0;transition:opacity .2s;z-index:-1;pointer-events:none}
+.tool:hover:before{opacity:1}
+.tool h3{max-width:250px}
+.notice{position:relative;overflow:hidden}
+.notice:after{content:"NOTE / 04";position:absolute;right:8vw;top:70px;font:9px var(--mono);letter-spacing:.16em;color:#777}
+.faq{background:#c9c5b9;padding:100px 8vw}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw}
+.faq-list{border-top:1px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--ink);padding:0}
+.faq-item summary{list-style:none;cursor:pointer;padding:22px 35px 22px 0;font-size:15px;font-weight:800;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:2px;top:17px;font:22px var(--mono);transition:transform .2s}
+.faq-item[open] summary:after{transform:rotate(45deg)}
+.faq-item p{font-size:12px;line-height:1.85;color:#55574f;max-width:600px;margin:0;padding:0 25px 22px 0}
+.scroll-progress{position:fixed;z-index:30;left:0;top:0;width:100%;height:3px;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;height:100%;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.motion-toggle{position:fixed;z-index:25;right:18px;bottom:18px;border:1px solid var(--paper);background:var(--ink);color:var(--paper);padding:11px 13px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 var(--orange)}
+body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{animation-play-state:paused!important;scroll-behavior:auto!important}
+body.motion-paused .reveal{opacity:1;transform:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:850px){.lab{padding:85px 7vw}.lab-head,.lab-grid,.faq-grid{display:grid;grid-template-columns:1fr}.lab-head{gap:8px}.lab-grid{gap:28px}.lab-visual{min-height:340px}.faq{padding:80px 7vw}.faq-grid{gap:32px}}
+@media(max-width:560px){.hero{min-height:0}.art-frame{box-shadow:8px 8px 0 var(--ink)}.lab{padding:72px 6vw}.lab-visual{min-height:290px}.lab-step{padding:18px 5px 18px 0}.lab-step strong{font-size:16px}.faq{padding:70px 6vw}.faq-item summary{font-size:14px}.motion-toggle{right:10px;bottom:10px;padding:9px 10px}}
+@supports (animation-timeline:scroll()){.scroll-progress span{animation:page-progress linear both;animation-timeline:scroll(root block)}@keyframes page-progress{to{transform:scaleX(1)}}}
+@media(prefers-reduced-motion:reduce){.orbit-line,.orbit-line.two,.marquee-track{animation:none!important}.art-frame,.lab-orbit,.lab-core,.tool,.lab-step .arrow{transition:none!important}.scroll-progress span{transform:scaleX(0)!important;animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 <header class="top">
   <a class="wordmark" href="#inicio">IA<span>•</span>ACADEMY</a>
   <div class="top-meta">ESTÚDIO DE CRIAÇÃO DIGITAL / 2026</div>
-  <a class="top-link" href="#programa">VER A FORMAÇÃO ↗</a>
+  <a class="top-link" href="#laboratorio">EXPLORAR ↗</a>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -43,8 +127,8 @@
     <div class="kicker">FORMAÇÃO CRIATIVA / INTELIGÊNCIA ARTIFICIAL</div>
     <h1>Crie uma<br><span class="outline">presença.</span><br><span class="orange">Não só</span><br>uma imagem.</h1>
     <p class="intro">Aprenda a desenvolver um personagem virtual, construir uma identidade consistente e transformar ideias em roteiros e vídeos com ferramentas de inteligência artificial.</p>
-    <div class="actions"><a class="cta" href="#programa">EXPLORAR A ACADEMY <span>↗</span></a><a class="text-link" href="#conteudo">O QUE VOCÊ VAI ESTUDAR</a></div>
-    <div class="micro">PERSONAGEM / NARRATIVA / IMAGEM / MOVIMENTO</div>
+    <div class="actions"><a class="cta" href="#laboratorio">EXPLORAR A EXPERIÊNCIA <span>↗</span></a><a class="text-link" href="#programa">CONHECER A FORMAÇÃO</a></div>
+    <div class="micro">CONCEITO / IDENTIDADE / NARRATIVA / MOVIMENTO</div>
   </div>
   <div class="art reveal" aria-label="Composição gráfica editorial representando um personagem digital">
     <div class="art-frame"><div class="art-index">PLACA 001 — IDENTIDADE EM CONSTRUÇÃO</div><svg viewBox="0 0 700 760" role="img" aria-label="Ilustração vetorial abstrata de um rosto em perfil"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#171817" opacity=".65"/></pattern><clipPath id="face"><path d="M375 104c-110 0-185 87-185 215v92c0 47 25 79 63 95l18 107h226l-7-113c46-38 75-98 75-173 0-130-74-223-190-223Z"/></clipPath></defs><path d="M0 0h700v760H0z" fill="#e6ff57"/><path d="M-40 610 710 60" stroke="#171817" stroke-width="1" opacity=".3"/><path d="M-30 680 690 130" stroke="#171817" stroke-width="1" opacity=".3"/><circle cx="360" cy="365" r="260" fill="none" stroke="#171817" stroke-width="1.5"/><circle cx="360" cy="365" r="220" fill="none" stroke="#ff4d2e" stroke-width="2"/><path d="M375 104c-110 0-185 87-185 215v92c0 47 25 79 63 95l18 107h226l-7-113c46-38 75-98 75-173 0-130-74-223-190-223Z" fill="#ff4d2e" stroke="#171817" stroke-width="3"/><g clip-path="url(#face)"><path d="M130 260 520 90v540H130Z" fill="url(#dots)"/><path d="M180 470c120-80 225-95 420-45" fill="none" stroke="#171817" stroke-width="3"/><path d="M230 570c100-40 205-40 330 0" fill="none" stroke="#171817" stroke-width="2"/><path d="M250 220c90-75 180-75 260 0" fill="none" stroke="#e6ff57" stroke-width="8"/></g><path d="M400 270c45-18 72-13 98 4" fill="none" stroke="#171817" stroke-width="6" stroke-linecap="round"/><circle cx="471" cy="295" r="7" fill="#171817"/><path d="M500 340 550 360 510 382" fill="none" stroke="#171817" stroke-width="4"/><path d="M335 420c45 26 88 28 126 5" fill="none" stroke="#171817" stroke-width="3"/><path d="M130 120h74M167 83v74M560 630h70M595 595v70" stroke="#171817" stroke-width="2"/><text x="35" y="715" font-family="DM Mono,monospace" font-size="12" letter-spacing="3" fill="#171817">FIG. 01 / VIRTUAL IDENTITY</text></svg><div class="orbit-line"></div><div class="orbit-line two"></div></div>
@@ -57,6 +141,22 @@
   <div class="reveal"><div class="eyebrow">01 / A IDEIA CENTRAL</div><h2>Uma identidade reconhecível começa antes do primeiro post.</h2></div>
   <div class="manifesto-copy reveal"><p>Um personagem virtual não é apenas um rosto gerado. É uma combinação de conceito, referências, linguagem, roteiro e consistência visual.</p><p>A proposta da IA Academy é apresentar esse processo por etapas — da concepção do personagem à produção de conteúdo com ferramentas de IA.</p><small>MENOS RECEITA PRONTA. MAIS PROCESSO CRIATIVO.</small></div>
 </section>
+
+<section class="lab" id="laboratorio">
+  <div class="lab-head reveal"><div><div class="eyebrow">EXPERIMENTO / 01</div><h2>Uma ideia ganha forma em camadas.</h2></div><p>Explore três partes de um personagem virtual. A demonstração é visual e ilustrativa: cada escolha muda a composição, como acontece num processo de direção criativa.</p></div>
+  <div class="lab-grid">
+    <div class="lab-controls" role="group" aria-label="Etapas da demonstração interativa">
+      <button class="lab-step" type="button" data-mode="identity" aria-pressed="true"><span class="step-no">01</span><strong>Identidade visual</strong><span class="arrow">↗</span></button>
+      <button class="lab-step" type="button" data-mode="voice" aria-pressed="false"><span class="step-no">02</span><strong>Voz e personalidade</strong><span class="arrow">↗</span></button>
+      <button class="lab-step" type="button" data-mode="scene" aria-pressed="false"><span class="step-no">03</span><strong>Conteúdo e cena</strong><span class="arrow">↗</span></button>
+      <div class="lab-caption" aria-live="polite"><div class="eyebrow" id="lab-kicker">CAMADA 01 / IDENTIDADE</div><h3 id="lab-title">Um personagem com direção.</h3><p id="lab-copy">Defina referências, traços visuais e elementos consistentes. A identidade não nasce de uma imagem isolada: ela precisa ser reconhecível em diferentes conteúdos.</p></div>
+    </div>
+    <div class="lab-visual" data-mode="identity" aria-label="Composição abstrata que muda conforme a etapa selecionada">
+      <span class="lab-label">ACADEMY / VISUAL STUDY</span><div class="lab-orbit"></div><div class="lab-core"></div><span class="lab-coordinate" id="lab-coordinate">FIG 01 — CHARACTER SYSTEM</span>
+    </div>
+  </div>
+</section>
+
 <section class="section program" id="programa">
   <div class="section-top reveal"><div><div class="eyebrow">02 / A TRILHA</div><h2>Da primeira ideia ao fluxo de produção.</h2></div><p class="section-note">Uma visão organizada dos assuntos apresentados no treinamento. Consulte a plataforma de venda para confirmar aulas, bônus e atualizações disponíveis.</p></div>
   <div class="program-grid">
@@ -84,11 +184,26 @@
   </div>
 </section>
 
+
+<section class="faq" id="duvidas">
+  <div class="faq-grid">
+    <div class="reveal"><div class="eyebrow">05 / PERGUNTAS DIRETAS</div><h2>Antes de continuar, entenda a proposta.</h2></div>
+    <div class="faq-list reveal">
+      <details class="faq-item"><summary>O que é a IA Academy?</summary><p>É uma formação introdutória sobre criação de personagens virtuais, roteiros e produção de conteúdo audiovisual com ferramentas de inteligência artificial.</p></details>
+      <details class="faq-item"><summary>Preciso já saber trabalhar com IA?</summary><p>A proposta é apresentar o processo desde o início. Confira a descrição e os requisitos atualizados na página oficial da formação antes de decidir.</p></details>
+      <details class="faq-item"><summary>O treinamento garante seguidores, vendas ou renda?</summary><p>Não. Aprender ferramentas e processos não garante alcance, monetização, vendas ou aprovação em programas de plataformas.</p></details>
+      <details class="faq-item"><summary>Posso usar qualquer personagem ou imagem?</summary><p>Não necessariamente. É importante respeitar direitos autorais, direitos de imagem, privacidade e as políticas das ferramentas e plataformas utilizadas.</p></details>
+      <details class="faq-item"><summary>Onde confirmo o conteúdo e as condições atuais?</summary><p>Consulte a página oficial de apresentação da formação na plataforma onde ela é oferecida. Os detalhes podem mudar ao longo do tempo.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="notice">
   <div class="reveal"><div class="eyebrow">04 / TRANSPARÊNCIA</div><h2>Criação com IA também exige responsabilidade.</h2></div>
   <div class="notice-copy reveal"><p><strong>Resultados:</strong> o treinamento apresenta ferramentas e processos de criação. Não há garantia de visualizações, vendas, renda ou aprovação em programas de afiliados.</p><p><strong>Plataformas:</strong> recursos comerciais como TikTok Shop possuem requisitos próprios, incluindo idade mínima de 18 anos em determinadas modalidades, além de critérios de conta, região e documentação. Consulte as regras oficiais. Menores de 18 anos não devem tentar se cadastrar ou contornar restrições.</p><p><strong>Conteúdo:</strong> respeite direitos autorais, direitos de imagem, privacidade e as regras de identificação de conteúdo gerado ou alterado por IA.</p></div>
 </section>
 </main>
+<button class="motion-toggle" type="button" aria-pressed="false">Pausar movimento</button>
 <footer class="footer"><span>IA ACADEMY / FORMAÇÃO CRIATIVA</span><span>FORMAÇÃO CRIATIVA / CONTEÚDO INFORMATIVO</span></footer>
 <script>
 const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12});
@@ -112,6 +227,38 @@ document.querySelectorAll('.tool,.lesson').forEach(card=>{
     card.style.removeProperty('--py');
   });
 });
+
+
+const modeContent={
+ identity:{kicker:'CAMADA 01 / IDENTIDADE',title:'Um personagem com direção.',copy:'Defina referências, traços visuais e elementos consistentes. A identidade não nasce de uma imagem isolada: ela precisa ser reconhecível em diferentes conteúdos.',coordinate:'FIG 01 — CHARACTER SYSTEM'},
+ voice:{kicker:'CAMADA 02 / PERSONALIDADE',title:'Uma voz que tem intenção.',copy:'Escolha tom, vocabulário e personalidade. Uma presença digital consistente depende também de como o personagem se comunica.',coordinate:'FIG 02 — VOICE & TONE'},
+ scene:{kicker:'CAMADA 03 / CONTEÚDO',title:'Uma ideia transformada em cena.',copy:'Organize roteiro, enquadramento e contexto. A produção fica mais clara quando cada elemento serve à história que você quer contar.',coordinate:'FIG 03 — STORY & FRAME'}
+};
+const labVisual=document.querySelector('.lab-visual');
+document.querySelectorAll('.lab-step').forEach(button=>button.addEventListener('click',()=>{
+ const mode=button.dataset.mode, data=modeContent[mode];
+ document.querySelectorAll('.lab-step').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ labVisual.dataset.mode=mode;
+ document.querySelector('#lab-kicker').textContent=data.kicker;
+ document.querySelector('#lab-title').textContent=data.title;
+ document.querySelector('#lab-copy').textContent=data.copy;
+ document.querySelector('#lab-coordinate').textContent=data.coordinate;
+}));
+const motionButton=document.querySelector('.motion-toggle');
+motionButton.addEventListener('click',()=>{
+ const paused=document.body.classList.toggle('motion-paused');
+ motionButton.setAttribute('aria-pressed',String(paused));
+ motionButton.textContent=paused?'Retomar movimento':'Pausar movimento';
+});
+const artFrame=document.querySelector('.art-frame');
+const art=document.querySelector('.art');
+if(art && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+ art.addEventListener('pointermove',event=>{
+  const r=art.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+  artFrame.style.transform='rotateX('+(-y*4)+'deg) rotateY('+(x*5)+'deg)';
+ });
+ art.addEventListener('pointerleave',()=>artFrame.style.transform='');
+}
 
 </script>
 </body>
