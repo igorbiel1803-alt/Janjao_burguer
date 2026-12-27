@@ -70,6 +70,50 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#817e76;font-size:1
 .scroll-expand{overflow:hidden;transform-origin:center;transition:transform .7s cubic-bezier(.2,.7,.2,1),border-color .4s}
 .scroll-expand.show{transform:scale(1.012)}
 .core.interactive-card{isolation:isolate;transform-style:preserve-3d}
+/* Tilted Card + Depth Card + acabamento holográfico: volume físico em CSS. */
+.core.interactive-card{
+  border:1px solid #ffd0a0;
+  border-right:2px solid #a94b2b;
+  border-bottom:2px solid #7c321f;
+  box-shadow:
+    1px 1px 0 #e7a06d, 2px 2px 0 #8d452b, 3px 3px 0 #71351f,
+    4px 4px 0 #54291c, 5px 5px 0 #3d2119, 6px 6px 0 #291a15,
+    8px 12px 0 #17110f, 0 34px 75px #000b,
+    0 0 38px #ff71302b, inset 0 1px 0 #fff5d9;
+  background:
+    radial-gradient(ellipse at 12% 8%,#ffbd7a26,transparent 38%),
+    linear-gradient(145deg,#3b3027 0%,#1d1916 46%,#10100f 100%);
+  touch-action:pan-y;
+  transform-origin:50% 50%;
+}
+.core.interactive-card:before{
+  background:
+    radial-gradient(circle at var(--glare-x,50%) var(--glare-y,30%),#ffffff55,transparent 34%),
+    conic-gradient(from 210deg at var(--glare-x,50%) var(--glare-y,30%),#ff8a4b22,#f7c65c10,#ffffff24,#ff6b3528,#ff8a4b22);
+  opacity:.8;
+  mix-blend-mode:screen;
+}
+.core.interactive-card:after{
+  background:linear-gradient(125deg,#ffffff35 0%,transparent 27%,transparent 63%,#ff9a6a25 100%);
+  box-shadow:inset 0 0 0 1px #ffffff12;
+}
+.core.interactive-card .core-icon{
+  box-shadow:0 12px 28px #ff6b3555,0 0 0 5px #ff9b5420;
+}
+.core.interactive-card .core-line{
+  box-shadow:0 0 15px #ff6b3566;
+}
+@media(hover:hover) and (pointer:fine){
+  .core.interactive-card{cursor:grab}
+  .core.interactive-card:hover{filter:brightness(1.08)}
+}
+@media(max-width:560px){
+  .core.interactive-card{box-shadow:1px 1px 0 #e7a06d,2px 2px 0 #8d452b,3px 3px 0 #54291c,0 22px 48px #000b,0 0 25px #ff713026,inset 0 1px 0 #fff5d9}
+}
+@media(prefers-reduced-motion:reduce){
+  .core.interactive-card{transform:none!important;filter:none!important}
+}
+
 .core.interactive-card:after{z-index:2;background:linear-gradient(125deg,#ffffff26,transparent 32%,transparent 65%,#ff9a6a1c);mix-blend-mode:screen}
 .core.interactive-card .core-top,.core.interactive-card .core-icon,.core.interactive-card h3,.core.interactive-card p,.core.interactive-card .core-line{position:relative;z-index:3}
 .core.interactive-card .core-icon{transform:translateZ(42px)}
@@ -137,16 +181,44 @@ if(heroSurface && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
  heroSurface.addEventListener('pointerleave',()=>{targetX=72;targetY=42;});
 }
 
-// Card central 3D: arraste com mouse ou toque para girar.
+// Tilted Card + Depth Card: inclinação, brilho e retorno suave.
 const card3d=document.querySelector('.interactive-card');
 if(card3d){
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rotX=0,rotY=0,startX=0,startY=0,baseX=0,baseY=0,dragging=false;
-  const paint=()=>{card3d.style.setProperty('--glare-x',(50+rotY*1.5)+'%');card3d.style.setProperty('--glare-y',(35-rotX*1.5)+'%');card3d.style.transform=`perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(12px)`;card3d.style.boxShadow=`${-rotY/3}px 28px 75px #0009, inset 0 1px 0 #ffffff24`;};
-  card3d.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startY=e.clientY;baseX=rotX;baseY=rotY;card3d.setPointerCapture(e.pointerId);card3d.style.transition='none';});
-  card3d.addEventListener('pointermove',e=>{if(!dragging)return;rotY=Math.max(-28,Math.min(28,baseY+(e.clientX-startX)*.32));rotX=Math.max(-22,Math.min(22,baseX-(e.clientY-startY)*.28));paint();});
-  const release=()=>{dragging=false;card3d.style.transition='transform .16s ease-out,box-shadow .2s ease';};
-  card3d.addEventListener('pointerup',release);card3d.addEventListener('pointercancel',release);
-  card3d.addEventListener('keydown',e=>{const step=5;if(e.key==='ArrowLeft')rotY-=step;else if(e.key==='ArrowRight')rotY+=step;else if(e.key==='ArrowUp')rotX+=step;else if(e.key==='ArrowDown')rotX-=step;else return;e.preventDefault();rotX=Math.max(-22,Math.min(22,rotX));rotY=Math.max(-28,Math.min(28,rotY));paint();});
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const paint=()=>{
+    card3d.style.setProperty('--glare-x',(50+rotY*1.5)+'%');
+    card3d.style.setProperty('--glare-y',(35-rotX*1.5)+'%');
+    card3d.style.transform=reduceMotion?'none':`perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(12px)`;
+  };
+  const release=()=>{
+    if(!dragging)return;
+    dragging=false;
+    card3d.style.transition='transform .48s cubic-bezier(.2,.75,.2,1)';
+    rotX=clamp(rotX,-16,16);rotY=clamp(rotY,-20,20);paint();
+  };
+  card3d.addEventListener('pointerdown',e=>{
+    if(reduceMotion)return;
+    dragging=true;startX=e.clientX;startY=e.clientY;baseX=rotX;baseY=rotY;
+    card3d.style.transition='none';
+    if(e.pointerType==='mouse')card3d.setPointerCapture(e.pointerId);
+  });
+  card3d.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    rotY=clamp(baseY+(e.clientX-startX)*.32,-28,28);
+    rotX=clamp(baseX-(e.clientY-startY)*.28,-22,22);paint();
+  });
+  card3d.addEventListener('pointerup',release);
+  card3d.addEventListener('pointercancel',release);
+  card3d.addEventListener('lostpointercapture',release);
+  card3d.addEventListener('keydown',e=>{
+    const step=5;
+    if(e.key==='ArrowLeft')rotY-=step;else if(e.key==='ArrowRight')rotY+=step;
+    else if(e.key==='ArrowUp')rotX+=step;else if(e.key==='ArrowDown')rotX-=step;
+    else if(e.key==='Home'){rotX=0;rotY=0;}else return;
+    e.preventDefault();rotX=clamp(rotX,-22,22);rotY=clamp(rotY,-28,28);paint();
+  });
   card3d.addEventListener('dblclick',()=>{rotX=0;rotY=0;paint();});
 }
 </script>
