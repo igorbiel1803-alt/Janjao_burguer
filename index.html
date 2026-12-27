@@ -112,10 +112,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @supports (animation-timeline:scroll()){.scroll-progress span{animation:page-progress linear both;animation-timeline:scroll(root block)}@keyframes page-progress{to{transform:scaleX(1)}}}
 @media(prefers-reduced-motion:reduce){.orbit-line,.orbit-line.two,.marquee-track{animation:none!important}.art-frame,.lab-orbit,.lab-core,.tool,.lab-step .arrow{transition:none!important}.scroll-progress span{transform:scaleX(0)!important;animation:none!important}}
 
+
+/* NAVEGAÇÃO NARRATIVA / RETENÇÃO COM ORIENTAÇÃO */
+.chapter-meter{position:fixed;z-index:24;left:18px;bottom:18px;display:flex;align-items:center;gap:12px;padding:10px 13px;background:var(--paper);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--blue);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+.chapter-meter strong{font:700 11px var(--display);color:var(--orange);white-space:nowrap}
+.chapter-meter span{color:var(--muted);white-space:nowrap}
+.chapter-meter i{display:block;width:44px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.chapter-meter i b{display:block;width:100%;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.section.is-current .eyebrow{color:var(--orange)}
+.lesson,.tool{transition:transform .35s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.lesson:focus-within,.tool:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:640px){.chapter-meter{left:12px;bottom:12px;padding:8px 10px;gap:8px}.chapter-meter i{width:28px}.motion-toggle{right:12px;bottom:56px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.chapter-meter i b{transition:none!important}.lesson,.tool{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="chapter-meter" aria-live="polite" aria-atomic="true"><strong>CAPÍTULO <span id="chapter-number">01</span>/06</strong><i aria-hidden="true"><b id="chapter-progress"></b></i><span id="chapter-name">A ideia central</span></div>
 <header class="top">
   <a class="wordmark" href="#inicio">IA<span>•</span>ACADEMY</a>
   <div class="top-meta">ESTÚDIO DE CRIAÇÃO DIGITAL / 2026</div>
@@ -143,7 +157,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </section>
 
 <section class="lab" id="laboratorio">
-  <div class="lab-head reveal"><div><div class="eyebrow">EXPERIMENTO / 01</div><h2>Uma ideia ganha forma em camadas.</h2></div><p>Explore três partes de um personagem virtual. A demonstração é visual e ilustrativa: cada escolha muda a composição, como acontece num processo de direção criativa.</p></div>
+  <div class="lab-head reveal"><div><div class="eyebrow">02 / EXPERIMENTO</div><h2>Uma ideia ganha forma em camadas.</h2></div><p>Explore três partes de um personagem virtual. A demonstração é visual e ilustrativa: cada escolha muda a composição, como acontece num processo de direção criativa.</p></div>
   <div class="lab-grid">
     <div class="lab-controls" role="group" aria-label="Etapas da demonstração interativa">
       <button class="lab-step" type="button" data-mode="identity" aria-pressed="true"><span class="step-no">01</span><strong>Identidade visual</strong><span class="arrow">↗</span></button>
@@ -158,7 +172,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </section>
 
 <section class="section program" id="programa">
-  <div class="section-top reveal"><div><div class="eyebrow">02 / A TRILHA</div><h2>Da primeira ideia ao fluxo de produção.</h2></div><p class="section-note">Uma visão organizada dos assuntos apresentados no treinamento. Consulte a plataforma de venda para confirmar aulas, bônus e atualizações disponíveis.</p></div>
+  <div class="section-top reveal"><div><div class="eyebrow">03 / A TRILHA</div><h2>Da primeira ideia ao fluxo de produção.</h2></div><p class="section-note">Uma visão organizada dos assuntos apresentados no treinamento. Consulte a plataforma de venda para confirmar aulas, bônus e atualizações disponíveis.</p></div>
   <div class="program-grid">
     <aside class="program-aside reveal">ESTRUTURA DO CONTEÚDO<strong>07<br>ETAPAS</strong>Uma jornada de criação, experimentação e refinamento.</aside>
     <div class="lessons reveal">
@@ -199,7 +213,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </section>
 
 <section class="notice">
-  <div class="reveal"><div class="eyebrow">04 / TRANSPARÊNCIA</div><h2>Criação com IA também exige responsabilidade.</h2></div>
+  <div class="reveal"><div class="eyebrow">06 / TRANSPARÊNCIA</div><h2>Criação com IA também exige responsabilidade.</h2></div>
   <div class="notice-copy reveal"><p><strong>Resultados:</strong> o treinamento apresenta ferramentas e processos de criação. Não há garantia de visualizações, vendas, renda ou aprovação em programas de afiliados.</p><p><strong>Plataformas:</strong> recursos comerciais como TikTok Shop possuem requisitos próprios, incluindo idade mínima de 18 anos em determinadas modalidades, além de critérios de conta, região e documentação. Consulte as regras oficiais. Menores de 18 anos não devem tentar se cadastrar ou contornar restrições.</p><p><strong>Conteúdo:</strong> respeite direitos autorais, direitos de imagem, privacidade e as regras de identificação de conteúdo gerado ou alterado por IA.</p></div>
 </section>
 </main>
@@ -259,6 +273,57 @@ if(art && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia(
  });
  art.addEventListener('pointerleave',()=>artFrame.style.transform='');
 }
+
+
+/* PROGRESSO DE LEITURA E CAPÍTULOS */
+(()=>{
+ const chapters=[
+  {id:'conteudo',name:'A ideia central'},
+  {id:'laboratorio',name:'A descoberta'},
+  {id:'programa',name:'A construção'},
+  {id:'',name:'As ferramentas'},
+  {id:'duvidas',name:'As perguntas'},
+  {id:'',name:'Transparência'}
+ ];
+ const sections=[
+  document.querySelector('#conteudo'),
+  document.querySelector('#laboratorio'),
+  document.querySelector('#programa'),
+  document.querySelector('.toolkit'),
+  document.querySelector('#duvidas'),
+  document.querySelector('.notice')
+ ].filter(Boolean);
+ const number=document.querySelector('#chapter-number');
+ const name=document.querySelector('#chapter-name');
+ const meterProgress=document.querySelector('#chapter-progress');
+ const pageProgress=document.querySelector('.scroll-progress span');
+ let active=0, ticking=false;
+ const setChapter=(index)=>{
+  active=Math.max(0,Math.min(sections.length-1,index));
+  if(number) number.textContent=String(active+1).padStart(2,'0');
+  if(name) name.textContent=chapters[active].name;
+  if(meterProgress) meterProgress.style.transform='scaleX('+((active+1)/sections.length)+')';
+  sections.forEach((section,i)=>section.classList.toggle('is-current',i===active));
+ };
+ const update=()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const progress=max>0?window.scrollY/max:0;
+  if(pageProgress) pageProgress.style.transform='scaleX('+progress+')';
+  let current=0;
+  sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<window.innerHeight*.48)current=i});
+  setChapter(current);
+  ticking=false;
+ };
+ const onScroll=()=>{if(!ticking){window.requestAnimationFrame(update);ticking=true}};
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll,{passive:true});
+ update();
+
+ /* Entrada escalonada para que cada bloco tenha seu próprio ritmo. */
+ document.querySelectorAll('.program-grid .lesson,.tool-grid .tool').forEach((card,index)=>{
+  card.style.transitionDelay=(index%7)*55+'ms';
+ });
+})();
 
 </script>
 </body>
