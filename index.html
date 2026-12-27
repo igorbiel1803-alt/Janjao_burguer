@@ -286,6 +286,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .learning-note{font-size:10px;line-height:1.8;color:#66675f;margin:22px 0 0}
 @media(max-width:680px){.learning-heading{grid-template-columns:1fr;gap:16px}.learning-modules{grid-template-columns:1fr}.learning-progress{grid-template-columns:1fr auto;gap:10px}.learning-track{grid-column:1/-1;grid-row:2}.learning-count{grid-column:2;grid-row:1}.learning-module summary{padding:18px;grid-template-columns:36px 1fr auto}.learning-lessons{padding:8px 17px 16px}.learning-lesson{grid-template-columns:1fr}.learning-done{justify-self:start}}
 
+
+/* IA ACADEMY AI — CINEMATIC POST STUDIO */
+.post-studio{background:#111214;color:#f1eee5;padding:110px 8vw;border-block:1px solid #34363b}
+.post-studio .eyebrow{color:#c1a8ff}.post-studio h2{max-width:850px}
+.post-studio-intro{max-width:650px;color:#b6b6bd;font-size:13px;line-height:1.8;margin:20px 0 42px}
+.post-workspace{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+.post-form{display:grid;gap:15px}
+.post-field{display:grid;gap:7px}.post-field label{font:9px var(--mono);letter-spacing:.13em;color:#b9b9c2;text-transform:uppercase}
+.post-field input,.post-field textarea,.post-field select{width:100%;border:1px solid #45464e;background:#1b1c21;color:#f1eee5;padding:13px 14px;font:12px var(--body);border-radius:0;outline:none}
+.post-field input:focus,.post-field textarea:focus,.post-field select:focus{border-color:#b8a4ff}
+.post-field textarea{min-height:90px;resize:vertical}
+.post-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}
+.post-action{border:1px solid #f1eee5;background:#f1eee5;color:#171817;padding:14px 17px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.post-action.secondary{background:transparent;color:#f1eee5}
+.post-preview-wrap{position:sticky;top:95px}
+.post-preview-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font:9px var(--mono);letter-spacing:.12em;color:#aaaab4}
+.post-canvas{width:100%;aspect-ratio:4/5;max-height:690px;background:#342c50;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:7%;isolation:isolate}
+.post-canvas:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 24%,rgba(255,188,132,.85),transparent 35%),linear-gradient(145deg,#31244b 0%,#10141d 54%,#7b3f43 100%);z-index:-2}
+.post-canvas:after{content:"";position:absolute;width:78%;aspect-ratio:1;border:1px solid rgba(255,255,255,.36);border-radius:50%;right:-20%;top:17%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 54px rgba(255,255,255,.025);z-index:-1}
+.post-canvas[data-theme="noir"]:before{background:radial-gradient(ellipse at 70% 30%,#777 0%,transparent 36%),linear-gradient(145deg,#252525,#070707 65%,#4c332b)}
+.post-canvas[data-theme="desert"]:before{background:radial-gradient(ellipse at 78% 25%,#ffe1a1,transparent 36%),linear-gradient(145deg,#9b4e35,#35242b 65%,#171820)}
+.post-canvas[data-theme="electric"]:before{background:radial-gradient(ellipse at 75% 25%,#a8a0ff,transparent 35%),linear-gradient(145deg,#302e72,#111526 65%,#087d80)}
+.post-canvas .post-meta{font:9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.post-canvas .post-copy{max-width:90%;text-shadow:0 3px 22px rgba(0,0,0,.35)}
+.post-canvas .post-kicker{font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#f7d7ad;margin-bottom:16px}
+.post-canvas h3{font:800 clamp(30px,5.3vw,68px)/.9 var(--display);letter-spacing:-.07em;text-transform:uppercase;margin:0;overflow-wrap:anywhere;color:#fff}
+.post-canvas .post-subtitle{font-size:clamp(11px,1.4vw,16px);line-height:1.5;color:rgba(255,255,255,.88);max-width:85%;margin-top:18px}
+.post-canvas .post-footer{display:flex;justify-content:space-between;align-items:end;gap:15px;border-top:1px solid rgba(255,255,255,.45);padding-top:13px;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.post-caption{background:#1b1c21;border:1px solid #41424a;color:#c7c7d0;padding:16px;margin-top:14px;font-size:11px;line-height:1.7;white-space:pre-wrap;min-height:75px}
+.post-disclaimer{font:9px var(--mono);line-height:1.7;color:#9999a3;margin-top:20px;letter-spacing:.04em}
+@media(max-width:850px){.post-studio{padding:85px 7vw}.post-workspace{grid-template-columns:1fr}.post-preview-wrap{position:relative;top:auto}.post-canvas h3{font-size:clamp(36px,10vw,66px)}}
+@media(max-width:560px){.post-studio{padding:72px 6vw}.post-preview-top{font-size:8px}.post-canvas{aspect-ratio:4/5}.post-canvas .post-kicker{font-size:8px}.post-canvas .post-footer{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -543,6 +576,34 @@ Liste riscos e correções recomendadas. Não declare conformidade legal definit
   <div class="atlas-bottom"><span>IA ACADEMY / CREATIVE INTELLIGENCE STUDIO</span><strong>IDEIA → IDENTIDADE → HISTÓRIA → EXPERIÊNCIA</strong></div>
 </section>
 
+
+<section class="post-studio" id="cinematic-post-studio">
+ <div class="eyebrow reveal">IA ACADEMY AI / MÓDULO 01 — POST STUDIO</div>
+ <h2 class="reveal">Uma ideia.<br>Uma direção visual.</h2>
+ <p class="post-studio-intro reveal">Comece a construir peças com linguagem cinematográfica. Defina a mensagem, escolha a atmosfera e veja uma composição visual nascer ao lado do briefing.</p>
+ <div class="post-workspace">
+  <form class="post-form reveal" id="post-ai-form">
+   <div class="post-field"><label for="post-brand">Marca ou projeto</label><input id="post-brand" name="brand" maxlength="48" placeholder="Ex.: Aurora Studio" value="IA ACADEMY"></div>
+   <div class="post-field"><label for="post-title">Título principal</label><input id="post-title" name="title" maxlength="54" placeholder="Ex.: O futuro começa agora" value="IDEIAS QUE GANHAM FORMA"></div>
+   <div class="post-field"><label for="post-subtitle">Mensagem complementar</label><textarea id="post-subtitle" name="subtitle" maxlength="150" placeholder="Escreva a mensagem que acompanha o título.">Transforme conceitos em conteúdo com intenção, estética e estratégia.</textarea></div>
+   <div class="post-field"><label for="post-platform">Formato</label><select id="post-platform" name="platform"><option value="4:5">Feed vertical — 4:5</option><option value="1:1">Quadrado — 1:1</option><option value="9:16">Story — 9:16</option></select></div>
+   <div class="post-field"><label for="post-theme">Direção de arte</label><select id="post-theme" name="theme"><option value="cinema">Cinematic — luz quente</option><option value="noir">Noir — contraste profundo</option><option value="desert">Editorial — tons terrosos</option><option value="electric">Futurista — luz elétrica</option></select></div>
+   <div class="post-actions"><button class="post-action" type="submit">Atualizar composição ↗</button><button class="post-action secondary" type="button" id="post-download">Exportar PNG</button></div>
+   <div class="post-actions"><button class="post-action secondary" type="button" id="post-copy-caption">Copiar legenda</button></div>
+   <p class="post-disclaimer">VERSÃO EXPERIMENTAL: este compositor organiza texto e direção visual no navegador. A geração de imagens e a criação inteligente por modelo serão conectadas na próxima etapa, por uma API protegida no servidor.</p>
+  </form>
+  <div class="post-preview-wrap reveal">
+   <div class="post-preview-top"><span>LIVE COMPOSITION / 001</span><span id="post-format-label">4:5 — FEED</span></div>
+   <div class="post-canvas" id="post-canvas">
+    <div class="post-meta" id="post-brand-preview">IA ACADEMY / CREATIVE INTELLIGENCE</div>
+    <div class="post-copy"><div class="post-kicker">IDEA / IMAGE / IMPACT</div><h3 id="post-title-preview">IDEIAS QUE GANHAM FORMA</h3><p class="post-subtitle" id="post-subtitle-preview">Transforme conceitos em conteúdo com intenção, estética e estratégia.</p></div>
+    <div class="post-footer"><span>STORIES BECOME EXPERIENCES</span><span>IA / 001</span></div>
+   </div>
+   <div class="post-caption" id="post-caption-preview">Uma ideia merece uma direção. Dê forma ao que você imagina. #Criatividade #IAAcademy</div>
+  </div>
+ </div>
+</section>
+
 <section class="faq" id="duvidas">
   <div class="faq-grid">
     <div class="reveal"><div class="eyebrow">06 / PERGUNTAS DIRETAS</div><h2>Antes de continuar, entenda a proposta.</h2></div>
@@ -768,6 +829,64 @@ document.querySelectorAll('.copy-prompt').forEach(button=>{
   const icon=d.querySelector('.learning-toggle');
   const sync=()=>{if(icon)icon.textContent=d.open?'−':'+'};
   d.addEventListener('toggle',sync);sync();
+ });
+ update();
+})();
+
+
+/* CINEMATIC POST STUDIO — compositor local e exportação PNG */
+(()=>{
+ const form=document.getElementById('post-ai-form');
+ if(!form)return;
+ const $=id=>document.getElementById(id);
+ const canvas=$('post-canvas');
+ const update=()=>{
+  const brand=$('post-brand').value.trim()||'SUA MARCA';
+  const title=$('post-title').value.trim()||'SUA IDEIA';
+  const subtitle=$('post-subtitle').value.trim();
+  const platform=$('post-platform').value;
+  const theme=$('post-theme').value;
+  $('post-brand-preview').textContent=brand.toUpperCase()+' / CREATIVE STUDIO';
+  $('post-title-preview').textContent=title;
+  $('post-subtitle-preview').textContent=subtitle;
+  canvas.dataset.theme=theme==='cinema'?'cinema':theme;
+  canvas.style.aspectRatio=platform.replace(':',' / ');
+  $('post-format-label').textContent=platform+' — '+(platform==='9:16'?'STORY':platform==='1:1'?'SQUARE':'FEED');
+  const caption=title+'. '+subtitle+'\n\nUma ideia merece uma direção. Desenvolva sua próxima criação com intenção.\n\n#Criatividade #ConteudoDigital #IAAcademy';
+  $('post-caption-preview').textContent=caption;
+ };
+ form.addEventListener('submit',e=>{e.preventDefault();update()});
+ ['post-brand','post-title','post-subtitle','post-platform','post-theme'].forEach(id=>$(id).addEventListener('input',update));
+ $('post-copy-caption').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('post-caption-preview').textContent);$('post-copy-caption').textContent='LEGENDA COPIADA ✓';}
+  catch(e){$('post-copy-caption').textContent='SELECIONE A LEGENDA';}
+  setTimeout(()=>$('post-copy-caption').textContent='Copiar legenda',1800);
+ });
+ $('post-download').addEventListener('click',()=>{
+  const rect=canvas.getBoundingClientRect(),ratio=$('post-platform').value;
+  const dims=ratio==='9:16'?[1080,1920]:ratio==='1:1'?[1080,1080]:[1080,1350];
+  const [w,h]=dims,ctx=document.createElement('canvas').getContext('2d');
+  ctx.canvas.width=w;ctx.canvas.height=h;
+  const themes={
+   cinema:['#31244b','#10141d','#7b3f43','#ffbc84'],
+   noir:['#252525','#070707','#4c332b','#999999'],
+   desert:['#9b4e35','#35242b','#171820','#ffe1a1'],
+   electric:['#302e72','#111526','#087d80','#a8a0ff']
+  };
+  const c=themes[$('post-theme').value],g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,c[0]);g.addColorStop(.58,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const glow=ctx.createRadialGradient(w*.78,h*.22,5,w*.78,h*.22,w*.55);glow.addColorStop(0,c[3]+'bb');glow.addColorStop(1,c[3]+'00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;ctx.beginPath();ctx.arc(w*.88,h*.38,w*.35,0,Math.PI*2);ctx.stroke();
+  const pad=w*.075;ctx.fillStyle='#ffffff';ctx.font='500 25px monospace';ctx.fillText(($('post-brand').value||'SUA MARCA').toUpperCase()+' / CREATIVE STUDIO',pad,pad+15);
+  ctx.fillStyle='#f7d7ad';ctx.font='500 24px monospace';ctx.fillText('IDEA / IMAGE / IMPACT',pad,h*.53);
+  const title=$('post-title').value.trim()||'SUA IDEIA';
+  let fontSize=100;ctx.font='800 '+fontSize+'px Arial';while(ctx.measureText(title.toUpperCase()).width>w-pad*2&&fontSize>42){fontSize-=4;ctx.font='800 '+fontSize+'px Arial'}
+  ctx.textBaseline='top';const words=title.toUpperCase().split(' ');let lines=[],line='';
+  words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>w-pad*2&&line){lines.push(line);line=word}else line=test});if(line)lines.push(line);
+  let y=h*.57;ctx.fillStyle='#fff';ctx.font='800 '+fontSize+'px Arial';lines.slice(0,4).forEach(l=>{ctx.fillText(l,pad,y);y+=fontSize*.92});
+  ctx.fillStyle='#ffffffdd';ctx.font='32px Arial';const words2=($('post-subtitle').value||'').split(' ');let sub='',sy=y+35;words2.forEach(word=>{const test=sub?sub+' '+word:word;if(ctx.measureText(test).width>w-pad*2&&sub){ctx.fillText(sub,pad,sy);sy+=43;sub=word}else sub=test});if(sub)ctx.fillText(sub,pad,sy);
+  ctx.strokeStyle='#ffffff77';ctx.beginPath();ctx.moveTo(pad,h-pad-42);ctx.lineTo(w-pad,h-pad-42);ctx.stroke();ctx.fillStyle='#ffffffcc';ctx.font='20px monospace';ctx.fillText('STORIES BECOME EXPERIENCES',pad,h-pad);
+  const a=document.createElement('a');a.download='ia-academy-post.png';a.href=ctx.canvas.toDataURL('image/png');a.click();
  });
  update();
 })();
