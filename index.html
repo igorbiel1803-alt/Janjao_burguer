@@ -257,6 +257,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:760px){.product-head{grid-template-columns:1fr;gap:20px}.studio-app{grid-template-columns:1fr}.studio-nav{border-right:0;border-bottom:1px solid #55584e;display:grid;grid-template-columns:repeat(2,1fr)}.studio-nav-label,.studio-nav-note{grid-column:1/-1}.studio-nav-note{margin-top:8px}.studio-tab{padding:12px 9px;font-size:9px}.studio-workspace{padding:23px 17px}.studio-learning{grid-template-columns:1fr}.studio-learning article{border-right:0;border-bottom:1px solid #55584e}.studio-learning article:last-child{border-bottom:0}}
 @media(max-width:440px){.studio-form{grid-template-columns:1fr}.studio-field.full{grid-column:auto}.studio-workspace-top{font-size:8px}.studio-generate button{width:100%}}
 
+
+/* ACADEMY LEARNING PATH — trilha e progresso */
+.learning-path{background:#e9e6dc;color:#171815;padding:clamp(75px,9vw,125px) 8vw}
+.learning-heading{display:grid;grid-template-columns:1fr .8fr;gap:6vw;align-items:end;margin-bottom:38px}
+.learning-heading h2{font:400 clamp(40px,6vw,76px)/.93 var(--display);letter-spacing:-.07em;text-transform:uppercase;margin:15px 0 0}
+.learning-heading p{font-size:12px;line-height:1.9;color:#66675f;max-width:470px;margin:0}
+.learning-progress{border:1px solid #171815;padding:18px 20px;margin-bottom:22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.learning-progress strong{font:10px var(--mono);letter-spacing:.1em}
+.learning-track{height:7px;background:#c8c6bb;overflow:hidden}
+.learning-track span{height:100%;width:0;display:block;background:#ff5738;transition:width .3s}
+.learning-count{font:10px var(--mono);white-space:nowrap}
+.learning-modules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.learning-module{border:1px solid #171815;background:#f1efe7}
+.learning-module summary{list-style:none;cursor:pointer;padding:22px;display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center}
+.learning-module summary::-webkit-details-marker{display:none}
+.learning-number{font:12px var(--mono);color:#ff5738}
+.learning-module h3{font:400 22px var(--display);text-transform:uppercase;letter-spacing:-.04em;margin:0 0 5px}
+.learning-module summary p{font-size:10px;color:#6b6c63;line-height:1.6;margin:0}
+.learning-toggle{font:18px var(--mono)}
+.learning-lessons{border-top:1px solid #c8c6bb;padding:10px 22px 20px}
+.learning-lesson{padding:15px 0;border-bottom:1px solid #d5d2c8;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.learning-lesson:last-child{border-bottom:0}
+.learning-lesson strong{font:11px var(--mono);display:block;margin-bottom:5px}
+.learning-lesson p{font-size:10px;line-height:1.75;color:#66675f;margin:0;max-width:530px}
+.learning-done{font:9px var(--mono);display:flex;gap:7px;align-items:center;white-space:nowrap;cursor:pointer}
+.learning-done input{accent-color:#ff5738;width:15px;height:15px}
+.learning-note{font-size:10px;line-height:1.8;color:#66675f;margin:22px 0 0}
+@media(max-width:680px){.learning-heading{grid-template-columns:1fr;gap:16px}.learning-modules{grid-template-columns:1fr}.learning-progress{grid-template-columns:1fr auto;gap:10px}.learning-track{grid-column:1/-1;grid-row:2}.learning-count{grid-column:2;grid-row:1}.learning-module summary{padding:18px;grid-template-columns:36px 1fr auto}.learning-lessons{padding:8px 17px 16px}.learning-lesson{grid-template-columns:1fr}.learning-done{justify-self:start}}
+
 </style>
 </head>
 <body>
@@ -464,6 +493,40 @@ Liste riscos e correções recomendadas. Não declare conformidade legal definit
     <article><b>PRATICAR / 02</b><h4>Teste e compare</h4><p>Leve o prompt ao assistente de IA, observe o resultado e refine as instruções.</p></article>
     <article><b>EVOLUIR / 03</b><h4>Construa consistência</h4><p>Registre decisões visuais e narrativas para manter uma linha coerente entre conteúdos.</p></article>
   </div>
+</section>
+
+
+<section class="learning-path" id="formacao">
+ <div class="learning-heading reveal"><div><div class="eyebrow">IA ACADEMY / FORMAÇÃO</div><h2>Aprenda fazendo.</h2></div><p>Uma trilha prática para sair dos fundamentos e chegar a um fluxo de criação organizado. Abra um módulo, estude cada aula e marque o que concluiu. Seu progresso fica salvo neste navegador.</p></div>
+ <div class="learning-progress reveal" aria-live="polite"><strong>SEU PROGRESSO</strong><div class="learning-track"><span id="learning-progress-fill"></span></div><span class="learning-count" id="learning-progress-count">0 / 15 AULAS</span></div>
+ <div class="learning-modules reveal">
+  <details class="learning-module" open><summary><span class="learning-number">01</span><div><h3>Fundamentos de IA</h3><p>Entenda as ferramentas e aprenda a orientar resultados.</p></div><span class="learning-toggle">+</span></summary><div class="learning-lessons">
+   <div class="learning-lesson"><div><strong>O que a IA faz — e o que não faz</strong><p>Diferença entre modelos, ferramentas, automação e revisão humana.</p></div><label class="learning-done"><input type="checkbox" data-lesson="1"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Como escrever instruções claras</strong><p>Contexto, objetivo, formato, critérios e limites de uma boa solicitação.</p></div><label class="learning-done"><input type="checkbox" data-lesson="2"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Como avaliar respostas</strong><p>Verificação de fatos, revisão e identificação de erros ou invenções.</p></div><label class="learning-done"><input type="checkbox" data-lesson="3"> CONCLUÍDA</label></div>
+  </div></details>
+  <details class="learning-module"><summary><span class="learning-number">02</span><div><h3>Identidade visual</h3><p>Crie uma linguagem visual que possa ser repetida.</p></div><span class="learning-toggle">+</span></summary><div class="learning-lessons">
+   <div class="learning-lesson"><div><strong>Conceito e direção de arte</strong><p>Defina propósito, público, referências e personalidade visual.</p></div><label class="learning-done"><input type="checkbox" data-lesson="4"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Personagem e consistência</strong><p>Documente traços, figurino, paleta e elementos que não devem mudar.</p></div><label class="learning-done"><input type="checkbox" data-lesson="5"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Imagem e composição</strong><p>Trabalhe enquadramento, luz, cenário, contraste e hierarquia.</p></div><label class="learning-done"><input type="checkbox" data-lesson="6"> CONCLUÍDA</label></div>
+  </div></details>
+  <details class="learning-module"><summary><span class="learning-number">03</span><div><h3>Roteiro e narrativa</h3><p>Transforme uma ideia em uma história clara.</p></div><span class="learning-toggle">+</span></summary><div class="learning-lessons">
+   <div class="learning-lesson"><div><strong>Ideia, público e mensagem</strong><p>Escolha um objetivo por conteúdo e uma mensagem central.</p></div><label class="learning-done"><input type="checkbox" data-lesson="7"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Gancho e desenvolvimento</strong><p>Organize abertura, progressão, ritmo e encerramento.</p></div><label class="learning-done"><input type="checkbox" data-lesson="8"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Roteiro por cenas</strong><p>Converta o texto em planos, falas, ações e indicações visuais.</p></div><label class="learning-done"><input type="checkbox" data-lesson="9"> CONCLUÍDA</label></div>
+  </div></details>
+  <details class="learning-module"><summary><span class="learning-number">04</span><div><h3>Imagem e vídeo</h3><p>Planeje cenas e dê instruções visuais precisas.</p></div><span class="learning-toggle">+</span></summary><div class="learning-lessons">
+   <div class="learning-lesson"><div><strong>Prompts visuais</strong><p>Descreva sujeito, ambiente, ação, composição e iluminação.</p></div><label class="learning-done"><input type="checkbox" data-lesson="10"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Movimento e continuidade</strong><p>Planeje câmera, ação, duração e consistência entre planos.</p></div><label class="learning-done"><input type="checkbox" data-lesson="11"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Montagem e acabamento</strong><p>Revise ritmo, áudio, legendas e coerência do material final.</p></div><label class="learning-done"><input type="checkbox" data-lesson="12"> CONCLUÍDA</label></div>
+  </div></details>
+  <details class="learning-module"><summary><span class="learning-number">05</span><div><h3>Publicação responsável</h3><p>Prepare, revise e publique com consciência.</p></div><span class="learning-toggle">+</span></summary><div class="learning-lessons">
+   <div class="learning-lesson"><div><strong>Calendário e formatos</strong><p>Adapte o conteúdo ao canal e organize uma rotina sustentável.</p></div><label class="learning-done"><input type="checkbox" data-lesson="13"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Direitos, privacidade e transparência</strong><p>Respeite direitos de imagem, autoria e regras de identificação de conteúdo sintético.</p></div><label class="learning-done"><input type="checkbox" data-lesson="14"> CONCLUÍDA</label></div>
+   <div class="learning-lesson"><div><strong>Análise e melhoria</strong><p>Leia resultados com senso crítico e teste melhorias sem promessas de alcance.</p></div><label class="learning-done"><input type="checkbox" data-lesson="15"> CONCLUÍDA</label></div>
+  </div></details>
+ </div>
+ <p class="learning-note">Esta é a estrutura inicial do currículo. As aulas completas, exercícios avaliativos e sincronização de progresso entre dispositivos serão desenvolvidos nas próximas versões.</p>
 </section>
 
 <section class="atlas" id="atlas-experience">
@@ -684,6 +747,29 @@ document.querySelectorAll('.copy-prompt').forEach(button=>{
  $('studio-clear').addEventListener('click',()=>{
   $('academy-form').reset();latest='';$('studio-result').textContent='Seu briefing aparecerá aqui. Preencha a ideia do projeto e selecione “Gerar meu briefing”.';$('studio-result').classList.add('studio-output-empty');$('studio-output-state').textContent='AGUARDANDO ENTRADA';$('studio-status').textContent='Campos limpos.';
  });
+})();
+
+
+/* Progresso da formação — armazenamento local do navegador */
+(()=>{
+ const boxes=[...document.querySelectorAll('.learning-done input[data-lesson]')];
+ const key='ia-academy-learning-v1';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){saved={}}
+ const update=()=>{
+  const done=boxes.filter(b=>b.checked).length,total=boxes.length;
+  const fill=document.getElementById('learning-progress-fill'),count=document.getElementById('learning-progress-count');
+  if(fill)fill.style.width=(total?done/total*100:0)+'%';
+  if(count)count.textContent=done+' / '+total+' AULAS';
+  try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.dataset.lesson,b.checked]))))}catch(e){}
+ };
+ boxes.forEach(b=>{b.checked=saved[b.dataset.lesson]===true;b.addEventListener('change',update)});
+ document.querySelectorAll('.learning-module').forEach(d=>{
+  const icon=d.querySelector('.learning-toggle');
+  const sync=()=>{if(icon)icon.textContent=d.open?'−':'+'};
+  d.addEventListener('toggle',sync);sync();
+ });
+ update();
 })();
 
 </script>
