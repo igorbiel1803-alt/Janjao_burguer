@@ -211,6 +211,52 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:430px){.atlas-grid{grid-template-columns:1fr}.atlas-card:nth-child(n){grid-column:span 1;min-height:245px}.atlas-card:nth-child(1),.atlas-card:nth-child(4),.atlas-card:nth-child(7){min-height:285px}.atlas-card .atlas-symbol{width:95px}.atlas-card h3{max-width:75%}}
 @media(prefers-reduced-motion:reduce){.atlas-card,.atlas-symbol{transition:none!important}}
 
+
+/* IA ACADEMY STUDIO — PRODUCT MVP */
+.product-studio{background:#11120f;color:#f1eee5;padding:clamp(72px,9vw,125px) 7vw;position:relative}
+.product-studio .eyebrow{color:#d9ff55}
+.product-head{display:grid;grid-template-columns:1.05fr .95fr;gap:7vw;align-items:end;margin-bottom:46px}
+.product-head h2{font:400 clamp(42px,6vw,82px)/.92 var(--display);letter-spacing:-.075em;text-transform:uppercase;margin:15px 0 0;max-width:740px}
+.product-head p{font-size:13px;line-height:1.85;color:#b5b7ad;max-width:470px;margin:0}
+.studio-app{display:grid;grid-template-columns:270px 1fr;border:1px solid #55584e;min-height:600px;background:#1b1d19}
+.studio-nav{border-right:1px solid #55584e;padding:22px;display:flex;flex-direction:column;gap:9px}
+.studio-nav-label{font:9px var(--mono);letter-spacing:.15em;color:#999d91;margin:0 0 12px}
+.studio-tab{border:1px solid transparent;background:transparent;color:#e9e8df;text-align:left;padding:15px 13px;display:flex;align-items:center;gap:12px;cursor:pointer;font:11px var(--mono);letter-spacing:.04em;transition:.2s}
+.studio-tab span{color:#ff6848;font-size:10px}
+.studio-tab:hover,.studio-tab[aria-selected="true"]{background:#d9ff55;color:#151612;border-color:#d9ff55}
+.studio-tab[aria-selected="true"] span{color:#151612}
+.studio-nav-note{margin-top:auto;border-top:1px solid #55584e;padding-top:18px;color:#aeb0a6;font-size:10px;line-height:1.8}
+.studio-workspace{padding:clamp(22px,4vw,44px);min-width:0}
+.studio-workspace-top{display:flex;justify-content:space-between;gap:15px;align-items:center;font:9px var(--mono);letter-spacing:.13em;color:#aeb0a6}
+.studio-live{display:inline-flex;align-items:center;gap:8px;color:#d9ff55}
+.studio-live:before{content:'';width:7px;height:7px;border-radius:50%;background:#d9ff55;box-shadow:0 0 12px #d9ff55}
+.studio-workspace h3{font:400 clamp(27px,4vw,43px)/.98 var(--display);letter-spacing:-.06em;text-transform:uppercase;margin:34px 0 10px}
+.studio-workspace-intro{font-size:12px;line-height:1.8;color:#b5b7ad;max-width:620px;margin:0 0 28px}
+.studio-form{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.studio-field{display:flex;flex-direction:column;gap:8px}
+.studio-field.full{grid-column:1/-1}
+.studio-field label{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#d9ff55}
+.studio-field input,.studio-field select,.studio-field textarea{width:100%;border:1px solid #55584e;background:#11120f;color:#f1eee5;padding:13px 14px;border-radius:0;font:12px var(--body);outline:none}
+.studio-field textarea{min-height:88px;resize:vertical;line-height:1.6}
+.studio-field input:focus,.studio-field select:focus,.studio-field textarea:focus{border-color:#d9ff55;box-shadow:0 0 0 2px #d9ff5530}
+.studio-generate{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.studio-generate button{border:1px solid #d9ff55;background:#d9ff55;color:#11120f;padding:15px 18px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.studio-generate button:hover{background:#ff6848;border-color:#ff6848}
+.studio-generate .studio-secondary{background:transparent;color:#f1eee5;border-color:#77796f}
+.studio-output{margin-top:30px;border:1px solid #55584e;background:#11120f;padding:20px}
+.studio-output-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font:9px var(--mono);letter-spacing:.12em;color:#d9ff55}
+.studio-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#e7e6dc;font:11px/1.85 var(--mono);margin:18px 0 0;min-height:110px}
+.studio-output-empty{color:#9da095!important}
+.studio-status{font:10px var(--mono);color:#d9ff55;min-height:15px;margin-top:10px}
+.studio-learning{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #55584e;border-top:0}
+.studio-learning article{padding:22px;border-right:1px solid #55584e}
+.studio-learning article:last-child{border-right:0}
+.studio-learning b{font:10px var(--mono);color:#ff6848}
+.studio-learning h4{font:400 18px var(--display);text-transform:uppercase;margin:18px 0 8px}
+.studio-learning p{font-size:10px;line-height:1.8;color:#b5b7ad;margin:0}
+@media(max-width:760px){.product-head{grid-template-columns:1fr;gap:20px}.studio-app{grid-template-columns:1fr}.studio-nav{border-right:0;border-bottom:1px solid #55584e;display:grid;grid-template-columns:repeat(2,1fr)}.studio-nav-label,.studio-nav-note{grid-column:1/-1}.studio-nav-note{margin-top:8px}.studio-tab{padding:12px 9px;font-size:9px}.studio-workspace{padding:23px 17px}.studio-learning{grid-template-columns:1fr}.studio-learning article{border-right:0;border-bottom:1px solid #55584e}.studio-learning article:last-child{border-bottom:0}}
+@media(max-width:440px){.studio-form{grid-template-columns:1fr}.studio-field.full{grid-column:auto}.studio-workspace-top{font-size:8px}.studio-generate button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -375,6 +421,50 @@ Liste riscos e correções recomendadas. Não declare conformidade legal definit
 </section>
 
 
+
+
+<section class="product-studio" id="studio-produto">
+  <div class="product-head reveal">
+    <div><div class="eyebrow">IA ACADEMY / STUDIO 001</div><h2>Da ideia ao primeiro material.</h2></div>
+    <p>Um espaço de prática para transformar uma intenção em um briefing claro. Escolha uma ferramenta, preencha os campos e gere um comando estruturado para trabalhar com seu assistente de IA.</p>
+  </div>
+  <div class="studio-app reveal">
+    <nav class="studio-nav" aria-label="Ferramentas do Studio">
+      <p class="studio-nav-label">FERRAMENTAS DE CRIAÇÃO</p>
+      <button class="studio-tab" type="button" data-studio="identity" aria-selected="true"><span>01</span> IDENTIDADE</button>
+      <button class="studio-tab" type="button" data-studio="script" aria-selected="false"><span>02</span> ROTEIRO</button>
+      <button class="studio-tab" type="button" data-studio="video" aria-selected="false"><span>03</span> PROMPT DE VÍDEO</button>
+      <div class="studio-nav-note">STUDIO / VERSÃO 0.1<br>Briefings montados no navegador. Você controla e revisa o conteúdo antes de usar.</div>
+    </nav>
+    <div class="studio-workspace">
+      <div class="studio-workspace-top"><span id="studio-counter">FERRAMENTA 01 / 03</span><span class="studio-live">PRONTO PARA CRIAR</span></div>
+      <h3 id="studio-title">Construa uma identidade.</h3>
+      <p class="studio-workspace-intro" id="studio-description">Defina a base de um personagem original e organize os elementos que precisam permanecer consistentes em diferentes imagens e cenas.</p>
+      <form id="academy-form" autocomplete="off">
+        <div class="studio-form">
+          <div class="studio-field full"><label for="studio-idea">IDEIA OU TEMA DO PROJETO</label><input id="studio-idea" name="idea" placeholder="Ex.: personagem educador sobre tecnologia" required></div>
+          <div class="studio-field"><label for="studio-audience">PÚBLICO</label><input id="studio-audience" name="audience" placeholder="Ex.: iniciantes em tecnologia"></div>
+          <div class="studio-field"><label for="studio-style">ESTILO / TOM</label><input id="studio-style" name="style" placeholder="Ex.: cinematográfico, acolhedor"></div>
+          <div class="studio-field"><label for="studio-platform">PLATAFORMA</label><select id="studio-platform" name="platform"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Uso geral</option></select></div>
+          <div class="studio-field"><label for="studio-format">FORMATO</label><select id="studio-format" name="format"><option>Conteúdo curto</option><option>Vídeo vertical</option><option>Vídeo horizontal</option><option>Imagem estática</option><option>Série de conteúdos</option></select></div>
+          <div class="studio-field full"><label for="studio-details">DETALHES IMPORTANTES</label><textarea id="studio-details" name="details" placeholder="Descreva referências, mensagem principal, características ou restrições..."></textarea></div>
+        </div>
+        <div class="studio-generate"><button type="submit" id="studio-create">GERAR MEU BRIEFING ↗</button><button type="button" class="studio-secondary" id="studio-clear">LIMPAR CAMPOS</button></div>
+      </form>
+      <div class="studio-output" aria-live="polite">
+        <div class="studio-output-head"><span>SEU MATERIAL / PROMPT</span><span id="studio-output-state">AGUARDANDO ENTRADA</span></div>
+        <pre id="studio-result" class="studio-output-empty">Seu briefing aparecerá aqui. Preencha a ideia do projeto e selecione “Gerar meu briefing”.</pre>
+        <div class="studio-generate"><button type="button" id="studio-copy" class="studio-secondary">COPIAR RESULTADO</button><button type="button" id="studio-open">ABRIR CHATGPT ↗</button></div>
+        <div class="studio-status" id="studio-status" role="status"></div>
+      </div>
+    </div>
+  </div>
+  <div class="studio-learning">
+    <article><b>APRENDER / 01</b><h4>Entenda o briefing</h4><p>Aprenda a transformar uma ideia vaga em objetivo, público, formato e direção criativa.</p></article>
+    <article><b>PRATICAR / 02</b><h4>Teste e compare</h4><p>Leve o prompt ao assistente de IA, observe o resultado e refine as instruções.</p></article>
+    <article><b>EVOLUIR / 03</b><h4>Construa consistência</h4><p>Registre decisões visuais e narrativas para manter uma linha coerente entre conteúdos.</p></article>
+  </div>
+</section>
 
 <section class="atlas" id="atlas-experience">
   <div class="atlas-head reveal"><div><div class="eyebrow">IA ACADEMY / MAPA DE EXPERIÊNCIAS</div><h2>Sete capítulos.<br>Uma nova linguagem.</h2></div><p>A Academy não é uma coleção de ferramentas soltas. É uma jornada criativa: da primeira ideia à publicação, com intenção visual, narrativa e responsabilidade.</p></div>
@@ -551,6 +641,50 @@ document.querySelectorAll('.copy-prompt').forEach(button=>{
   window.setTimeout(()=>button.textContent=original,1800);
  });
 });
+
+
+/* IA ACADEMY STUDIO — gerador de briefings local */
+(()=>{
+ const modes={
+  identity:{counter:'FERRAMENTA 01 / 03',title:'Construa uma identidade.',desc:'Defina a base de um personagem original e organize os elementos que precisam permanecer consistentes em diferentes imagens e cenas.',label:'IDENTIDADE DE PERSONAGEM'},
+  script:{counter:'FERRAMENTA 02 / 03',title:'Transforme a ideia em roteiro.',desc:'Organize a mensagem em uma narrativa com gancho, desenvolvimento, cenas e encerramento.',label:'ROTEIRO DE CONTEÚDO'},
+  video:{counter:'FERRAMENTA 03 / 03',title:'Descreva o vídeo que imagina.',desc:'Estruture cenário, ação, câmera, iluminação e continuidade para orientar uma ferramenta de geração de vídeo.',label:'PROMPT DE VÍDEO'}
+ };
+ let mode='identity',latest='';
+ const $=id=>document.getElementById(id);
+ const tabs=[...document.querySelectorAll('.studio-tab')];
+ const switchMode=next=>{
+  mode=next;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.studio===mode)));
+  $('studio-counter').textContent=modes[mode].counter;$('studio-title').textContent=modes[mode].title;$('studio-description').textContent=modes[mode].desc;
+  $('studio-result').textContent='Preencha a ideia do projeto e gere seu briefing.';$('studio-result').classList.add('studio-output-empty');$('studio-output-state').textContent='AGUARDANDO ENTRADA';$('studio-status').textContent='';latest='';
+ };
+ tabs.forEach(t=>t.addEventListener('click',()=>switchMode(t.dataset.studio)));
+ $('academy-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=Object.fromEntries(new FormData(e.currentTarget).entries());
+  const clean=x=>(x||'Não especificado').trim()||'Não especificado';
+  const common='Projeto: '+clean(v.idea)+'\nPúblico: '+clean(v.audience)+'\nPlataforma: '+clean(v.platform)+'\nFormato: '+clean(v.format)+'\nDireção de estilo/tom: '+clean(v.style)+'\nDetalhes e referências: '+clean(v.details);
+  const instructions={
+   identity:'Atue como diretor de criação e especialista em design de personagens. Com base no briefing, desenvolva um personagem original. Entregue: conceito e propósito, descrição visual objetiva, personalidade e voz, paleta e figurino, elementos invariáveis para manter consistência, guia de continuidade e três ideias de aplicação. Evite imitar pessoas reais ou personagens protegidos.',
+   script:'Atue como roteirista e estrategista de conteúdo. Com base no briefing, crie um roteiro original com: objetivo, gancho inicial, desenvolvimento em cenas, falas ou narração, indicação visual por cena, encerramento e chamada para ação adequada. Inclua uma versão alternativa de gancho. Não invente fatos; sinalize pontos que precisam de verificação.',
+   video:'Atue como diretor audiovisual e especialista em prompts para vídeo generativo. Converta o briefing em um prompt visual claro, incluindo sujeito, ambiente, ação, composição, movimento de câmera, iluminação, atmosfera, duração sugerida e continuidade. Acrescente uma lista de elementos a evitar e divida a sequência em planos quando necessário. Não prometa compatibilidade com uma ferramenta específica.'
+  };
+  latest=modes[mode].label+'\n\n'+common+'\n\nINSTRUÇÕES PARA A IA:\n'+instructions[mode]+'\n\nAntes de finalizar, apresente uma versão resumida e liste as decisões que ainda precisam da minha aprovação.';
+  $('studio-result').textContent=latest;$('studio-result').classList.remove('studio-output-empty');$('studio-output-state').textContent='BRIEFING GERADO';$('studio-status').textContent='Material criado localmente. Revise antes de utilizar.';
+ });
+ $('studio-copy').addEventListener('click',async()=>{
+  if(!latest){$('studio-status').textContent='Gere um briefing antes de copiar.';return}
+  try{await navigator.clipboard.writeText(latest);$('studio-status').textContent='Briefing copiado.'}
+  catch(e){const range=document.createRange();range.selectNodeContents($('studio-result'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('studio-status').textContent='Selecione e copie o texto exibido.'}
+ });
+ $('studio-open').addEventListener('click',()=>{
+  if(!latest){$('studio-status').textContent='Gere um briefing antes de abrir o ChatGPT.';return}
+  window.open('https://chatgpt.com/','_blank','noopener');
+ });
+ $('studio-clear').addEventListener('click',()=>{
+  $('academy-form').reset();latest='';$('studio-result').textContent='Seu briefing aparecerá aqui. Preencha a ideia do projeto e selecione “Gerar meu briefing”.';$('studio-result').classList.add('studio-output-empty');$('studio-output-state').textContent='AGUARDANDO ENTRADA';$('studio-status').textContent='Campos limpos.';
+ });
+})();
 
 </script>
 </body>
