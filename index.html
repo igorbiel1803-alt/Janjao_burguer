@@ -151,6 +151,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:560px){.cinema{padding:72px 6vw}.cinema-grid{grid-template-columns:1fr;gap:34px}.cinema-card:last-child{grid-column:auto}.cinema-image,.cinema-card:last-child .cinema-image{height:390px}.cinema-card h3{font-size:27px}.cinema-footer{font-size:8px;flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){.cinema-card,.cinema-image img,.cinema-image:after{transition:none!important}.cinema-card.reveal{filter:none!important}}
 
+
+/* ACADEMY STUDIO — destinos clicáveis e modelos práticos */
+.tool{cursor:pointer;color:var(--ink)}
+.tool-go{font:9px var(--mono);letter-spacing:.12em;color:var(--orange);margin-top:18px}
+.tool:focus-visible,.studio-actions a:focus-visible,.copy-prompt:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.studio-hub{margin-top:86px;border-top:1px solid var(--ink);padding-top:65px}
+.studio-intro{display:grid;grid-template-columns:1fr 1fr;gap:20px 8vw;align-items:end;margin-bottom:42px}
+.studio-intro .eyebrow{grid-column:1/-1}
+.studio-intro h2{margin:0}
+.studio-intro p{font-size:12px;line-height:1.85;color:var(--muted);max-width:430px;margin:0}
+.studio-module{scroll-margin-top:90px;background:#e5e1d7;border:1px solid var(--ink);padding:clamp(22px,4vw,42px);margin:0 0 22px}
+.studio-module:target{background:#eaff83;box-shadow:8px 8px 0 var(--ink)}
+.studio-module-head{display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);letter-spacing:.13em;color:var(--orange)}
+.studio-module h3{font:400 clamp(26px,4vw,42px)/.98 var(--display);letter-spacing:-.06em;text-transform:uppercase;max-width:700px;margin:32px 0 12px}
+.studio-module>p{font-size:12px;line-height:1.8;color:var(--muted);max-width:650px}
+.studio-prompt{white-space:pre-wrap;overflow-wrap:anywhere;background:#191a18;color:#f1eee5;padding:22px;font:11px/1.8 var(--mono);margin:25px 0 18px;max-width:100%;overflow-x:auto}
+.studio-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.studio-actions button,.studio-actions a{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:12px 15px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.studio-actions button:hover,.studio-actions a:hover{background:var(--ink);color:var(--paper)}
+.studio-actions a{border:0;border-bottom:1px solid var(--ink);padding-inline:0}
+@media(max-width:560px){.studio-hub{margin-top:62px;padding-top:48px}.studio-intro{grid-template-columns:1fr;gap:15px}.studio-module{padding:21px 17px}.studio-module-head{font-size:8px}.studio-prompt{font-size:10px;padding:16px}.studio-actions{gap:14px}}
+
 </style>
 </head>
 <body>
@@ -228,12 +250,89 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <section class="section toolkit">
   <div class="section-top reveal"><div><div class="eyebrow">05 / CAIXA DE FERRAMENTAS</div><h2>Peças diferentes. Um processo com direção.</h2></div><p class="section-note">Os recursos abaixo representam frentes de trabalho abordadas na proposta da Academy — não uma promessa de resultados automáticos.</p></div>
   <div class="tool-grid reveal">
-    <article class="tool"><span class="tag">01 / CONCEITO</span><div><h3>Identidade do personagem</h3><p>Definição de conceito, referências e características visuais.</p></div></article>
-    <article class="tool"><span class="tag">02 / NARRATIVA</span><div><h3>Roteiros</h3><p>Organização de ideias em histórias curtas e conteúdo audiovisual.</p></div></article>
-    <article class="tool"><span class="tag">03 / GERAÇÃO</span><div><h3>Imagem e vídeo</h3><p>Experimentação com ferramentas de criação generativa.</p></div></article>
-    <article class="tool"><span class="tag">04 / SISTEMA</span><div><h3>Agentes GPT</h3><p>Assistência para pesquisa, planejamento e tarefas repetitivas.</p></div></article>
-    <article class="tool"><span class="tag">05 / REFINAMENTO</span><div><h3>Biblioteca de prompts</h3><p>Estruturas de instruções para testar, comparar e aprimorar resultados.</p></div></article>
-    <article class="tool"><span class="tag">06 / PUBLICAÇÃO</span><div><h3>Conteúdo responsável</h3><p>Cuidados com transparência, direitos de imagem e regras das plataformas.</p></div></article>
+    <a class="tool" href="#studio-identidade"><span class="tag">01 / CONCEITO</span><div><h3>Identidade do personagem</h3><p>Definição de conceito, referências e características visuais.</p></div><span class="tool-go">ABRIR ÁREA ↗</span></a>
+    <a class="tool" href="#studio-roteiros"><span class="tag">02 / NARRATIVA</span><div><h3>Roteiros</h3><p>Organização de ideias em histórias curtas e conteúdo audiovisual.</p></div><span class="tool-go">ABRIR ÁREA ↗</span></a>
+    <a class="tool" href="#studio-video"><span class="tag">03 / GERAÇÃO</span><div><h3>Imagem e vídeo</h3><p>Preparação de cenas, movimentos e prompts para vídeo.</p></div><span class="tool-go">ABRIR ÁREA ↗</span></a>
+    <a class="tool" href="#studio-agentes"><span class="tag">04 / SISTEMA</span><div><h3>Agentes GPT</h3><p>Assistência para pesquisa, planejamento e tarefas criativas.</p></div><span class="tool-go">ABRIR ÁREA ↗</span></a>
+    <a class="tool" href="#studio-prompts"><span class="tag">05 / REFINAMENTO</span><div><h3>Biblioteca de prompts</h3><p>Comandos estruturados para testar, comparar e aprimorar resultados.</p></div><span class="tool-go">ABRIR ÁREA ↗</span></a>
+    <a class="tool" href="#studio-publicacao"><span class="tag">06 / PUBLICAÇÃO</span><div><h3>Conteúdo responsável</h3><p>Checklist de transparência, direitos de imagem e revisão.</p></div><span class="tool-go">ABRIR ÁREA ↗</span></a>
+  </div>
+  <div class="studio-hub reveal">
+    <div class="studio-intro"><span class="eyebrow">ACADEMY / ÁREAS DE PRÁTICA</span><h2>Escolha uma etapa.<br>Comece a criar.</h2><p>Modelos editáveis para organizar ideias e levar seus projetos às ferramentas de IA. Copie um briefing e adapte os campos entre colchetes.</p></div>
+    <article class="studio-module" id="studio-identidade"><div class="studio-module-head"><span>01 / CONCEITO</span><span>IDENTIDADE</span></div><h3>Construa um personagem consistente.</h3><p>Defina quem é, como se apresenta e quais características devem permanecer iguais em todas as imagens e cenas.</p><pre class="studio-prompt">Crie uma ficha de personagem virtual original para um projeto de conteúdo.
+
+Tema: [tema]
+Público: [público]
+Personalidade: [3 características]
+Estilo visual: [referências de estilo]
+Figurino e elementos marcantes: [detalhes]
+Paleta de cores: [cores]
+Tom de comunicação: [tom]
+
+Entregue: descrição do personagem, guia visual, traços que não podem mudar e 5 ideias de cenas que preservem sua identidade. Não imite uma pessoa real.</pre><div class="studio-actions"><button class="copy-prompt" type="button">COPIAR BRIEFING ↗</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ABRIR CHATGPT ↗</a></div></article>
+    <article class="studio-module" id="studio-roteiros"><div class="studio-module-head"><span>02 / NARRATIVA</span><span>ROTEIROS</span></div><h3>Transforme uma ideia em história.</h3><p>Estruture vídeos curtos com gancho, desenvolvimento, virada e encerramento — sem prometer resultados ou inventar fatos.</p><pre class="studio-prompt">Atue como roteirista de vídeos curtos.
+
+Assunto: [assunto]
+Objetivo do vídeo: [objetivo]
+Público: [público]
+Duração aproximada: [15 / 30 / 60 segundos]
+Estilo: [educativo / narrativo / demonstração]
+
+Crie:
+1. Três opções de abertura que despertem curiosidade sem clickbait.
+2. Roteiro com falas e ações por cena.
+3. Sugestões de enquadramento e imagens de apoio.
+4. Texto na tela e legenda.
+5. Uma chamada final clara e honesta.
+
+Não invente dados, depoimentos ou resultados.</pre><div class="studio-actions"><button class="copy-prompt" type="button">COPIAR BRIEFING ↗</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ABRIR CHATGPT ↗</a></div></article>
+    <article class="studio-module" id="studio-video"><div class="studio-module-head"><span>03 / GERAÇÃO</span><span>IMAGEM + VÍDEO</span></div><h3>Planeje cada cena antes de gerar.</h3><p>Use o roteiro como base e descreva sujeito, ambiente, ação, câmera, luz e continuidade. Depois leve o prompt a uma ferramenta compatível com geração de vídeo.</p><pre class="studio-prompt">Converta esta ideia em um prompt de vídeo:
+
+Cena: [o que acontece]
+Personagem: [descrição consistente]
+Ambiente: [local e horário]
+Ação: [movimento principal]
+Câmera: [plano e movimento]
+Iluminação: [tipo de luz]
+Estética: [linguagem visual]
+Duração e formato: [duração / vertical ou horizontal]
+Continuidade: preserve rosto, figurino, cenário e objetos entre os quadros.
+
+Entregue o prompt final em português e inglês, mais uma lista de elementos que devem permanecer consistentes. Não inclua marcas d'água nem imite pessoas reais.</pre><div class="studio-actions"><button class="copy-prompt" type="button">COPIAR PROMPT DE VÍDEO ↗</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">PREPARAR NO CHATGPT ↗</a></div></article>
+    <article class="studio-module" id="studio-agentes"><div class="studio-module-head"><span>04 / SISTEMA</span><span>AGENTES GPT</span></div><h3>Organize assistentes por função.</h3><p>Separe tarefas para que cada assistente tenha objetivo, contexto, limites e formato de entrega definidos.</p><pre class="studio-prompt">Você é meu assistente de produção para IA Academy.
+
+Sua função: [pesquisador / roteirista / revisor / planejador]
+Projeto: [descreva o projeto]
+Público: [público]
+Tom: [tom desejado]
+
+Antes de responder, identifique informações ausentes. Não invente fontes, fatos ou capacidades de ferramentas. Entregue respostas organizadas em etapas, com uma lista de verificação ao final. Quando houver dúvida, sinalize em vez de presumir.</pre><div class="studio-actions"><button class="copy-prompt" type="button">COPIAR CONFIGURAÇÃO ↗</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ABRIR CHATGPT ↗</a></div></article>
+    <article class="studio-module" id="studio-prompts"><div class="studio-module-head"><span>05 / REFINAMENTO</span><span>BIBLIOTECA</span></div><h3>Prompts melhores começam com contexto.</h3><p>Inclua objetivo, referência, restrições e formato de saída. Teste uma variável por vez para comparar versões.</p><pre class="studio-prompt">OBJETIVO: [o que você quer obter]
+CONTEXTO: [onde e como será usado]
+SUJEITO: [pessoa/personagem/objeto]
+REFERÊNCIAS: [estilo ou características]
+AÇÃO: [o que deve acontecer]
+CENÁRIO: [local e elementos]
+CÂMERA: [plano, ângulo e movimento]
+LUZ E COR: [descrição]
+FORMATO: [proporção e duração]
+RESTRIÇÕES: [o que evitar]
+RESULTADO ESPERADO: [como avaliar a resposta]</pre><div class="studio-actions"><button class="copy-prompt" type="button">COPIAR MODELO ↗</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ABRIR CHATGPT ↗</a></div></article>
+    <article class="studio-module" id="studio-publicacao"><div class="studio-module-head"><span>06 / PUBLICAÇÃO</span><span>REVISÃO</span></div><h3>Publique com clareza e responsabilidade.</h3><p>Antes de compartilhar, revise direitos, transparência, privacidade e as regras atuais da plataforma utilizada.</p><pre class="studio-prompt">Revise este conteúdo antes da publicação.
+
+Conteúdo: [cole o roteiro ou descreva a peça]
+Origem dos materiais: [próprios / licenciados / autorizados]
+Uso de imagem e voz: [descreva as autorizações]
+Plataforma: [plataforma]
+
+Verifique:
+- Se há informação enganosa ou promessa sem comprovação.
+- Se imagens, vozes, músicas e marcas têm uso autorizado.
+- Se é necessário identificar conteúdo gerado ou alterado por IA.
+- Se dados pessoais foram expostos.
+- Se o conteúdo respeita as regras da plataforma.
+
+Liste riscos e correções recomendadas. Não declare conformidade legal definitiva.</pre><div class="studio-actions"><button class="copy-prompt" type="button">COPIAR CHECKLIST ↗</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">REVISAR NO CHATGPT ↗</a></div></article>
   </div>
 </section>
 
@@ -379,6 +478,26 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefe
   card.style.transitionDelay=(index%7)*55+'ms';
  });
 })();
+
+
+/* Copiar os briefings e prompts da Academy */
+document.querySelectorAll('.copy-prompt').forEach(button=>{
+ button.addEventListener('click',async()=>{
+  const prompt=button.closest('.studio-module').querySelector('.studio-prompt').textContent;
+  const original=button.textContent;
+  try{
+   await navigator.clipboard.writeText(prompt);
+   button.textContent='COPIADO ✓';
+  }catch(error){
+   const area=document.createElement('textarea');
+   area.value=prompt;area.style.position='fixed';area.style.opacity='0';
+   document.body.appendChild(area);area.select();
+   const copied=document.execCommand('copy');area.remove();
+   button.textContent=copied?'COPIADO ✓':'SELECIONE O TEXTO';
+  }
+  window.setTimeout(()=>button.textContent=original,1800);
+ });
+});
 
 </script>
 </body>
