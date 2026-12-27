@@ -125,11 +125,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:640px){.chapter-meter{left:12px;bottom:12px;padding:8px 10px;gap:8px}.chapter-meter i{width:28px}.motion-toggle{right:12px;bottom:56px;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.chapter-meter i b{transition:none!important}.lesson,.tool{transition:none!important}}
 
+/* React Bits inspired: Blur Text, Halftone Reveal and depth hover, adapted to static HTML */
+.cinema{padding:108px 8vw;background:#171817;color:#f1eee5;overflow:hidden}
+.cinema-heading{display:flex;justify-content:space-between;align-items:end;gap:42px;margin-bottom:48px}
+.cinema-heading .eyebrow{color:#b9f4d1}.cinema-heading h2{max-width:760px}
+.cinema-heading>p{max-width:315px;font-size:12px;line-height:1.85;color:#b7b8af;margin:0 0 5px}
+.cinema-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cinema-card{min-width:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.75,.25,1),opacity .8s ease,filter .8s ease}
+.cinema-card.reveal{filter:blur(7px)}.cinema-card.reveal.in{filter:blur(0)}
+.cinema-image{height:clamp(240px,30vw,430px);position:relative;overflow:hidden;background:#343630;border:1px solid #66685f;isolation:isolate}
+.cinema-image:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,transparent 60%,rgba(0,0,0,.45)),radial-gradient(rgba(241,238,229,.17) .7px,transparent .7px);background-size:auto,5px 5px;mix-blend-mode:screen;pointer-events:none}
+.cinema-image:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(230,255,87,.23),transparent 38%);opacity:0;transition:opacity .35s;pointer-events:none}
+.cinema-card:hover .cinema-image:after{opacity:1}
+.cinema-image img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(100%) contrast(1.08) brightness(.78);transform:scale(1.025);transition:transform 1s cubic-bezier(.2,.75,.25,1),filter .8s ease}
+.cinema-card:hover .cinema-image img{transform:scale(1.1);filter:grayscale(0%) contrast(1.04) brightness(.95)}
+.cinema-index{position:absolute;z-index:3;left:15px;top:15px;font:9px var(--mono);letter-spacing:.13em;color:#fff}
+.cinema-crosshair{position:absolute;z-index:3;width:42px;height:42px;right:16px;bottom:16px;border:1px solid rgba(255,255,255,.8);border-radius:50%;opacity:.8}
+.cinema-crosshair:before,.cinema-crosshair:after{content:"";position:absolute;background:#fff}.cinema-crosshair:before{width:58px;height:1px;left:-9px;top:20px}.cinema-crosshair:after{height:58px;width:1px;top:-9px;left:20px}
+.cinema-meta{display:flex;justify-content:space-between;border-bottom:1px solid #555950;padding:17px 0 11px;font:9px var(--mono);letter-spacing:.12em;color:#b9f4d1}
+.cinema-card h3{font:400 clamp(23px,2.6vw,34px)/.95 var(--display);letter-spacing:-.06em;text-transform:uppercase;margin:18px 0 10px}
+.cinema-card p{font-size:11px;line-height:1.8;color:#b7b8af;max-width:360px;margin:0}
+.cinema-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #555950;margin-top:44px;padding-top:15px;font:9px var(--mono);letter-spacing:.13em;color:#9b9d93}
+.cinema-card:nth-child(2){transition-delay:.1s}.cinema-card:nth-child(3){transition-delay:.2s}
+@media(max-width:850px){.cinema{padding:85px 7vw}.cinema-heading{display:grid;gap:15px}.cinema-grid{grid-template-columns:1fr 1fr}.cinema-card:last-child{grid-column:1/-1}.cinema-card:last-child .cinema-image{height:330px}}
+@media(max-width:560px){.cinema{padding:72px 6vw}.cinema-grid{grid-template-columns:1fr;gap:34px}.cinema-card:last-child{grid-column:auto}.cinema-image,.cinema-card:last-child .cinema-image{height:390px}.cinema-card h3{font-size:27px}.cinema-footer{font-size:8px;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){.cinema-card,.cinema-image img,.cinema-image:after{transition:none!important}.cinema-card.reveal{filter:none!important}}
+
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
-<div class="chapter-meter" aria-live="polite" aria-atomic="true"><strong>CAPÍTULO <span id="chapter-number">01</span>/06</strong><i aria-hidden="true"><b id="chapter-progress"></b></i><span id="chapter-name">A ideia central</span></div>
+<div class="chapter-meter" aria-live="polite" aria-atomic="true"><strong>CAPÍTULO <span id="chapter-number">01</span>/07</strong><i aria-hidden="true"><b id="chapter-progress"></b></i><span id="chapter-name">A ideia central</span></div>
 <header class="top">
   <a class="wordmark" href="#inicio">IA<span>•</span>ACADEMY</a>
   <div class="top-meta">ESTÚDIO DE CRIAÇÃO DIGITAL / 2026</div>
@@ -171,8 +197,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 
+<section class="cinema" id="linguagem">
+  <div class="cinema-heading reveal">
+    <div><div class="eyebrow">03 / IDENTIDADE, VOZ E CINEMA</div><h2>Não basta parecer. Precisa comunicar.</h2></div>
+    <p>Um personagem ganha presença quando imagem, voz e linguagem visual contam a mesma história. Explore essas três camadas.</p>
+  </div>
+  <div class="cinema-grid">
+    <article class="cinema-card reveal"><div class="cinema-image"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=85" alt="Retrato fotográfico usado como referência de identidade visual" loading="lazy" decoding="async"><span class="cinema-index">01 / VISUAL IDENTITY</span><span class="cinema-crosshair" aria-hidden="true"></span></div><div class="cinema-meta"><span>CAMADA 01</span><span>IMAGEM</span></div><h3>Identidade visual</h3><p>Referências, paleta, figurino, expressões e continuidade. Um sistema visual que faz o personagem ser reconhecido em diferentes cenas.</p></article>
+    <article class="cinema-card reveal"><div class="cinema-image"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1100&q=85" alt="Estúdio de gravação com microfones e equipamentos de áudio" loading="lazy" decoding="async"><span class="cinema-index">02 / VOICE DESIGN</span><span class="cinema-crosshair" aria-hidden="true"></span></div><div class="cinema-meta"><span>CAMADA 02</span><span>VOZ</span></div><h3>Voz e personalidade</h3><p>Tom de fala, ritmo, vocabulário e intenção. A voz precisa combinar com a personalidade e com o contexto de cada mensagem.</p></article>
+    <article class="cinema-card reveal"><div class="cinema-image"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1100&q=85" alt="Equipamento e ambiente de produção cinematográfica" loading="lazy" decoding="async"><span class="cinema-index">03 / FILM LANGUAGE</span><span class="cinema-crosshair" aria-hidden="true"></span></div><div class="cinema-meta"><span>CAMADA 03</span><span>CINEMA</span></div><h3>Linguagem cinematográfica</h3><p>Enquadramento, luz, movimento de câmera, ritmo de edição e composição. Cada escolha visual ajuda a conduzir a atenção para a história.</p></article>
+  </div>
+  <div class="cinema-footer"><span>FRAME / 001—003</span><span>IMAGEM + VOZ + NARRATIVA = PRESENÇA</span></div>
+</section>
+
 <section class="section program" id="programa">
-  <div class="section-top reveal"><div><div class="eyebrow">03 / A TRILHA</div><h2>Da primeira ideia ao fluxo de produção.</h2></div><p class="section-note">Uma visão organizada dos assuntos apresentados no treinamento. Consulte a plataforma de venda para confirmar aulas, bônus e atualizações disponíveis.</p></div>
+  <div class="section-top reveal"><div><div class="eyebrow">04 / A TRILHA</div><h2>Da primeira ideia ao fluxo de produção.</h2></div><p class="section-note">Uma visão organizada dos assuntos apresentados no treinamento. Consulte a plataforma de venda para confirmar aulas, bônus e atualizações disponíveis.</p></div>
   <div class="program-grid">
     <aside class="program-aside reveal">ESTRUTURA DO CONTEÚDO<strong>07<br>ETAPAS</strong>Uma jornada de criação, experimentação e refinamento.</aside>
     <div class="lessons reveal">
@@ -187,7 +226,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 <section class="section toolkit">
-  <div class="section-top reveal"><div><div class="eyebrow">03 / CAIXA DE FERRAMENTAS</div><h2>Peças diferentes. Um processo com direção.</h2></div><p class="section-note">Os recursos abaixo representam frentes de trabalho abordadas na proposta da Academy — não uma promessa de resultados automáticos.</p></div>
+  <div class="section-top reveal"><div><div class="eyebrow">05 / CAIXA DE FERRAMENTAS</div><h2>Peças diferentes. Um processo com direção.</h2></div><p class="section-note">Os recursos abaixo representam frentes de trabalho abordadas na proposta da Academy — não uma promessa de resultados automáticos.</p></div>
   <div class="tool-grid reveal">
     <article class="tool"><span class="tag">01 / CONCEITO</span><div><h3>Identidade do personagem</h3><p>Definição de conceito, referências e características visuais.</p></div></article>
     <article class="tool"><span class="tag">02 / NARRATIVA</span><div><h3>Roteiros</h3><p>Organização de ideias em histórias curtas e conteúdo audiovisual.</p></div></article>
@@ -201,7 +240,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 <section class="faq" id="duvidas">
   <div class="faq-grid">
-    <div class="reveal"><div class="eyebrow">05 / PERGUNTAS DIRETAS</div><h2>Antes de continuar, entenda a proposta.</h2></div>
+    <div class="reveal"><div class="eyebrow">06 / PERGUNTAS DIRETAS</div><h2>Antes de continuar, entenda a proposta.</h2></div>
     <div class="faq-list reveal">
       <details class="faq-item"><summary>O que é a IA Academy?</summary><p>É uma formação introdutória sobre criação de personagens virtuais, roteiros e produção de conteúdo audiovisual com ferramentas de inteligência artificial.</p></details>
       <details class="faq-item"><summary>Preciso já saber trabalhar com IA?</summary><p>A proposta é apresentar o processo desde o início. Confira a descrição e os requisitos atualizados na página oficial da formação antes de decidir.</p></details>
@@ -213,7 +252,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 </section>
 
 <section class="notice">
-  <div class="reveal"><div class="eyebrow">06 / TRANSPARÊNCIA</div><h2>Criação com IA também exige responsabilidade.</h2></div>
+  <div class="reveal"><div class="eyebrow">07 / TRANSPARÊNCIA</div><h2>Criação com IA também exige responsabilidade.</h2></div>
   <div class="notice-copy reveal"><p><strong>Resultados:</strong> o treinamento apresenta ferramentas e processos de criação. Não há garantia de visualizações, vendas, renda ou aprovação em programas de afiliados.</p><p><strong>Plataformas:</strong> recursos comerciais como TikTok Shop possuem requisitos próprios, incluindo idade mínima de 18 anos em determinadas modalidades, além de critérios de conta, região e documentação. Consulte as regras oficiais. Menores de 18 anos não devem tentar se cadastrar ou contornar restrições.</p><p><strong>Conteúdo:</strong> respeite direitos autorais, direitos de imagem, privacidade e as regras de identificação de conteúdo gerado ou alterado por IA.</p></div>
 </section>
 </main>
@@ -275,11 +314,26 @@ if(art && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia(
 }
 
 
+/* Inclinação cinematográfica sutil nos três frames — sem biblioteca externa. */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.querySelectorAll('.cinema-card').forEach(card=>{
+  const frame=card.querySelector('.cinema-image');
+  card.addEventListener('pointermove',event=>{
+   const r=card.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+   frame.style.setProperty('--mx',((x+.5)*100)+'%');
+   frame.style.setProperty('--my',((y+.5)*100)+'%');
+   card.style.transform='perspective(900px) rotateX('+(-y*2.4)+'deg) rotateY('+(x*2.8)+'deg) translateY(-3px)';
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform='';frame.style.setProperty('--mx','50%');frame.style.setProperty('--my','50%')});
+ });
+}
+
 /* PROGRESSO DE LEITURA E CAPÍTULOS */
 (()=>{
  const chapters=[
   {id:'conteudo',name:'A ideia central'},
   {id:'laboratorio',name:'A descoberta'},
+  {id:'linguagem',name:'Imagem, voz e cinema'},
   {id:'programa',name:'A construção'},
   {id:'',name:'As ferramentas'},
   {id:'duvidas',name:'As perguntas'},
@@ -288,6 +342,7 @@ if(art && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia(
  const sections=[
   document.querySelector('#conteudo'),
   document.querySelector('#laboratorio'),
+  document.querySelector('#linguagem'),
   document.querySelector('#programa'),
   document.querySelector('.toolkit'),
   document.querySelector('#duvidas'),
